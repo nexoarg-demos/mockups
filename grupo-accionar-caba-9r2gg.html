@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grupo Accionar — Demo NEXO-ARG</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600&display=swap" rel="stylesheet">
+<style>
+/* ——— Design tokens (Automotores YB baseline) ——— */
+:root{
+  --primary:#684e42;
+  --bg:#111318;
+  --surface:#171b26;
+  --card:#1b2030;
+  --border:#2a3347;
+  --secondary-bg:#1f2638;
+  --muted:#8b93a9;
+  --fg:#f5f6fa;
+  --radius:8px;
+  --tr:220ms cubic-bezier(0.16,1,0.3,1);
+  --shadow-el:0 20px 45px -25px rgba(0,0,0,.9);
+  --font-display:'Space Grotesk',sans-serif;
+  --font-body:'DM Sans',system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--bg);color:var(--fg);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+h1,h2,h3,h4{font-family:var(--font-display);letter-spacing:-.02em}
+
+/* ——— NAVBAR ——— */
+.navbar{position:sticky;top:0;z-index:100;height:64px;background:rgba(17,19,24,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);display:flex;align-items:center}
+.navbar-inner{max-width:1280px;width:100%;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;gap:1rem}
+.nav-brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;flex-shrink:0}
+.nav-logo-img{width:40px;height:40px;border-radius:var(--radius);object-fit:cover;border:2px solid var(--primary)}
+.nav-logo-init{width:40px;height:40px;border-radius:var(--radius);background:var(--primary);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:.9rem;font-weight:700;flex-shrink:0}
+.nav-name{font-family:var(--font-display);font-size:.95rem;font-weight:700;color:var(--fg);letter-spacing:.04em;text-transform:uppercase}
+.nav-links{margin-left:1rem;display:flex;align-items:center;gap:.25rem}
+.nav-link{padding:.45rem .75rem;border-radius:6px;font-size:.82rem;font-weight:500;color:var(--muted);transition:color var(--tr),background var(--tr)}
+.nav-link:hover{color:var(--fg);background:var(--secondary-bg)}
+.nav-actions{margin-left:auto;display:flex;align-items:center;gap:.5rem}
+.btn-nav-wa{display:inline-flex;align-items:center;gap:.4rem;padding:.5rem 1.1rem;background:var(--primary);color:#fff;border-radius:var(--radius);font-size:.8rem;font-weight:600;transition:opacity var(--tr)}
+.btn-nav-wa:hover{opacity:.88}
+.nav-icon-btn{width:36px;height:36px;border-radius:6px;background:transparent;border:1px solid var(--border);display:inline-flex;align-items:center;justify-content:center;color:var(--muted);cursor:pointer;transition:all var(--tr)}
+.nav-icon-btn:hover{color:var(--fg);border-color:var(--muted)}
+
+/* ——— HERO ——— */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--border);min-height:88vh;display:flex;align-items:center}
+.hero-bg{position:absolute;inset:0;overflow:hidden}
+.hero-bg img{width:100%;height:100%;object-fit:cover;opacity:.45}
+.hero-bg-init,.hero-bg .hero-initials{width:100%;height:100%;background:linear-gradient(135deg,#0d1017 0%,#1a2035 100%);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:min(22rem,32vw);color:rgba(255,255,255,.04);font-weight:700;letter-spacing:-.05em}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to right,rgba(17,19,24,.96) 38%,rgba(17,19,24,.7))}
+.hero-content{position:relative;z-index:1;max-width:1280px;width:100%;margin:0 auto;padding:5rem 1.5rem 4rem}
+.eyebrow{font-family:var(--font-display);font-size:.7rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--primary);margin-bottom:1rem;display:block}
+.hero h1{font-size:clamp(2.2rem,5vw,4rem);font-weight:700;line-height:1.05;max-width:680px;margin-bottom:1.2rem}
+.hero-desc{color:var(--muted);font-size:1rem;max-width:520px;margin-bottom:2rem;line-height:1.8;font-weight:300}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-bottom:2rem}
+.btn-primary{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.75rem;background:var(--primary);color:#fff;border-radius:var(--radius);font-weight:600;font-size:.9rem;transition:opacity var(--tr)}
+.btn-primary:hover{opacity:.88}
+.btn-secondary{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.75rem;background:var(--secondary-bg);border:1px solid var(--border);color:var(--fg);border-radius:var(--radius);font-weight:500;font-size:.9rem;transition:all var(--tr)}
+.btn-secondary:hover{border-color:var(--muted);background:var(--card)}
+.hero-stat{display:flex;align-items:center;gap:.5rem;font-size:.82rem;color:var(--muted)}
+.hero-stat svg{width:16px;height:16px;color:var(--primary)}
+
+/* ——— QUICK LINKS ——— */
+.quick-links{max-width:1280px;margin:0 auto;padding:2.5rem 1.5rem}
+.quick-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.75rem}
+@media(min-width:1024px){.quick-grid{grid-template-columns:repeat(4,1fr)}}
+.quick-card{display:flex;align-items:center;gap:.75rem;padding:1rem;background:var(--surface);border:1px solid var(--border);border-radius:calc(var(--radius)+4px);transition:transform var(--tr),border-color var(--tr),box-shadow var(--tr);cursor:pointer}
+.quick-card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--primary) 55%,transparent);box-shadow:var(--shadow-el)}
+.quick-icon{width:36px;height:36px;border-radius:6px;background:var(--secondary-bg);display:flex;align-items:center;justify-content:center;color:var(--primary);flex-shrink:0}
+.quick-icon svg{width:18px;height:18px}
+.quick-label{font-size:.85rem;font-weight:600}
+.quick-arrow{margin-left:auto;color:var(--muted);flex-shrink:0}
+.quick-arrow svg{width:16px;height:16px}
+
+/* ——— SECTION HEADER ——— */
+.section-header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1rem;margin-bottom:2rem}
+.section-eyebrow{margin-bottom:.5rem}
+.section-title{font-size:clamp(1.5rem,2.5vw,2rem);font-weight:700}
+.btn-outline{display:inline-flex;align-items:center;gap:.4rem;padding:.6rem 1.2rem;border:1px solid var(--border);color:var(--fg);border-radius:var(--radius);font-size:.82rem;font-weight:500;transition:all var(--tr)}
+.btn-outline:hover{border-color:var(--muted);background:var(--surface)}
+
+/* ——— VEHICLE CARDS ——— */
+.vehicles-section{max-width:1280px;margin:0 auto;padding:3rem 1.5rem}
+.vehicles-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.25rem}
+.vcard{background:var(--card);border:1px solid var(--border);border-radius:calc(var(--radius)+4px);overflow:hidden;position:relative;transition:transform var(--tr),border-color var(--tr),box-shadow var(--tr)}
+.vcard:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--primary) 55%,transparent);box-shadow:var(--shadow-el)}
+.vcard-img{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--secondary-bg)}
+.vcard-img img{width:100%;height:100%;object-fit:cover;transition:transform 500ms}
+.vcard:hover .vcard-img img{transform:scale(1.05)}
+.vcard-badges{position:absolute;top:.75rem;left:.75rem;display:flex;flex-wrap:wrap;gap:.35rem}
+.badge{display:inline-flex;align-items:center;gap:.25rem;padding:.2rem .6rem;border-radius:4px;font-size:.7rem;font-weight:600;line-height:1}
+.badge-primary{background:var(--primary);color:#fff}
+.badge-secondary{background:var(--secondary-bg);border:1px solid var(--border);color:var(--fg)}
+.badge-warning{background:#ca8a04;color:#fff}
+.vcard-actions{position:absolute;top:.75rem;right:.75rem;display:flex;flex-direction:column;gap:.35rem}
+.vcard-action-btn{width:32px;height:32px;border-radius:50%;background:rgba(17,19,24,.8);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;color:var(--muted);border:none;cursor:pointer;transition:color var(--tr),background var(--tr)}
+.vcard-action-btn:hover{color:var(--primary);background:rgba(17,19,24,.95)}
+.vcard-action-btn svg{width:16px;height:16px}
+.vcard-body{padding:1rem}
+.vcard-brand{font-family:var(--font-display);font-size:.68rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--primary);margin-bottom:.25rem}
+.vcard-title{font-size:.95rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:.75rem}
+.vcard-meta{display:flex;flex-wrap:wrap;gap:.75rem .9rem;font-size:.75rem;color:var(--muted);margin-bottom:1rem}
+.vcard-meta span{display:flex;align-items:center;gap:.3rem}
+.vcard-meta svg{width:13px;height:13px}
+.vcard-footer{display:flex;align-items:flex-end;justify-content:space-between;gap:.5rem}
+.vcard-price{font-size:1.1rem;font-weight:700}
+.btn-sm{padding:.45rem 1rem;background:var(--primary);color:#fff;border-radius:6px;font-size:.78rem;font-weight:600;white-space:nowrap;transition:opacity var(--tr)}
+.btn-sm:hover{opacity:.88}
+
+/* ——— SELL WITH US ——— */
+.sell-section{max-width:1280px;margin:0 auto;padding:3rem 1.5rem}
+.sell-panel{background:linear-gradient(180deg,var(--surface) 0%,rgba(23,27,38,.7) 100%);border:1px solid var(--border);border-radius:calc(var(--radius)+4px);padding:3rem;display:grid;gap:2.5rem}
+@media(min-width:768px){.sell-panel{grid-template-columns:1fr 1fr;padding:3rem 3.5rem;align-items:start}}
+.sell-cta{margin-top:1.5rem}
+.sell-highlights{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.highlight{background:rgba(var(--primary-rgb,59,127,232),.08);border:1px solid rgba(var(--primary-rgb,59,127,232),.15);border-radius:var(--radius);padding:1rem}
+.highlight-title{font-size:.82rem;font-weight:600;margin-bottom:.35rem}
+.highlight-text{font-size:.75rem;color:var(--muted);line-height:1.6}
+
+/* ——— CONTACT SECTION ——— */
+.contact{background:var(--bg);border-top:1px solid var(--border);padding:5rem 1.5rem;text-align:center}
+.contact-inner{max-width:560px;margin:0 auto}
+.contact-label{font-size:.68rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:.75rem}
+.contact h2{font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:700;margin-bottom:.6rem}
+.contact-desc{color:var(--muted);margin-bottom:2rem;font-size:.95rem;line-height:1.8}
+.contact-meta-row{margin-top:1.5rem;display:flex;flex-wrap:wrap;justify-content:center;gap:1.25rem;font-size:.78rem;color:var(--muted)}
+.contact-meta-row span{display:flex;align-items:center;gap:.3rem}
+
+/* ——— MAPS ——— */
+.maps-section{background:var(--surface);border-top:1px solid var(--border);padding:4rem 1.5rem}
+.maps-inner{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1fr 2fr;gap:3rem;align-items:start}
+.maps-eyebrow{font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--primary);margin-bottom:.75rem}
+.maps-address{font-size:.9rem;color:var(--fg);line-height:1.7}
+.maps-embed-wrap{border-radius:var(--radius);overflow:hidden;height:280px;border:1px solid var(--border)}
+@media(max-width:768px){.maps-inner{grid-template-columns:1fr}}
+
+/* ——— FOOTER ——— */
+.site-footer{background:var(--surface);border-top:1px solid var(--border);margin-top:0;padding-bottom:0}
+.footer-grid{max-width:1280px;margin:0 auto;padding:3.5rem 1.5rem 2rem;display:grid;gap:2.5rem}
+@media(min-width:768px){.footer-grid{grid-template-columns:1.2fr 1fr 1fr}}
+.footer-brand{display:flex;align-items:center;gap:.6rem;margin-bottom:1rem}
+.footer-desc{font-size:.82rem;color:var(--muted);max-width:260px;line-height:1.7;margin-bottom:1.25rem}
+.footer-socials{display:flex;gap:.5rem}
+.soc-btn{width:32px;height:32px;border-radius:6px;background:var(--secondary-bg);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--muted);transition:all var(--tr)}
+.soc-btn:hover{color:var(--primary);border-color:var(--primary)}
+.soc-btn svg{width:14px;height:14px}
+.footer-col h4{font-size:.82rem;font-weight:600;margin-bottom:1rem;color:var(--fg)}
+.footer-links{display:flex;flex-direction:column;gap:.6rem}
+.footer-link{font-size:.82rem;color:var(--muted);transition:color var(--tr)}
+.footer-link:hover{color:var(--fg)}
+.footer-contact-list{display:flex;flex-direction:column;gap:.75rem}
+.footer-contact-item{display:flex;gap:.5rem;font-size:.82rem;color:var(--muted);align-items:flex-start}
+.footer-contact-item svg{width:14px;height:14px;color:var(--primary);margin-top:3px;flex-shrink:0}
+.footer-bottom{border-top:1px solid var(--border)}
+.footer-bottom-inner{max-width:1280px;margin:0 auto;padding:1.25rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;font-size:.75rem;color:var(--muted);flex-wrap:wrap}
+.footer-bottom a{color:var(--muted);transition:color var(--tr)}
+.footer-bottom a:hover{color:var(--fg)}
+
+/* ——— STATS STRIP ——— */
+.stats-strip{background:var(--card);border-bottom:1px solid var(--border)}
+.stats-inner{max-width:1280px;margin:0 auto;padding:1.5rem;display:grid;grid-template-columns:repeat(4,1fr);text-align:center;gap:.5rem;divide-x:1px solid var(--border)}
+.stat-item{padding:.75rem;border-right:1px solid var(--border)}
+.stat-item:last-child{border-right:none}
+.stat-num{font-family:var(--font-display);font-size:1.75rem;font-weight:700;color:var(--primary);line-height:1}
+.stat-lbl{font-size:.68rem;color:var(--muted);margin-top:.3rem;font-weight:500;text-transform:uppercase;letter-spacing:.1em}
+@media(max-width:600px){.stats-inner{grid-template-columns:repeat(2,1fr);gap:0}.stat-item{border-right:none;border-bottom:1px solid var(--border)}}
+
+/* ——— SCROLL REVEAL ——— */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s cubic-bezier(.16,1,.3,1),transform .6s cubic-bezier(.16,1,.3,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ——— FAB ——— */
+.fab{position:fixed;bottom:1.5rem;right:1.5rem;z-index:200;width:52px;height:52px;border-radius:50%;background:#25D366;color:#fff;display:none;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,.4);transition:transform var(--tr)}
+.fab:hover{transform:scale(1.08)}
+.fab svg{width:26px;height:26px}
+
+/* ——— RESPONSIVE ——— */
+@media(max-width:768px){
+  .nav-links{display:none}
+  .hero{min-height:auto;padding-top:0}
+  .hero-content{padding:4rem 1rem 3rem}
+  .quick-grid{grid-template-columns:1fr 1fr}
+  .vehicles-grid{grid-template-columns:1fr}
+  .sell-highlights{grid-template-columns:1fr}
+  .navbar-inner{padding:0 1rem}
+  .fab{display:flex}
+}
+@media(max-width:480px){
+  .quick-grid{grid-template-columns:1fr}
+  .hero-actions{flex-direction:column}
+  .btn-primary,.btn-secondary{width:100%;justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<!-- ——— NAVBAR ——— -->
+<header class="navbar">
+  <div class="navbar-inner">
+    <a href="#inicio" class="nav-brand">
+      <img src="data:image/png;base64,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" class="nav-logo-img" alt="Grupo Accionar">
+      <span class="nav-name">Grupo Accionar</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#vehiculos" class="nav-link">Vehículos</a>
+      <a href="#vender" class="nav-link">Vender mi auto</a>
+      <a href="#financiacion" class="nav-link">Financiación</a>
+      <a href="#contacto" class="nav-link">Contacto</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="nav-icon-btn" aria-label="Comparar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M8 3H3v5M3 16v5h5M21 16v5h-5M3 12h18"/></svg>
+      </button>
+      <button class="nav-icon-btn" aria-label="Favoritos">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      </button>
+      <a href="https://wa.me/5491147777147" target="_blank" rel="noopener" class="btn-nav-wa">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15"><path d="M20.5 3.5A11.9 11.9 0 0 0 12 .02C5.4.02.04 5.38.04 11.98c0 2.1.55 4.15 1.6 5.96L0 24l6.2-1.63a11.98 11.98 0 0 0 5.8 1.48h.01c6.6 0 11.97-5.36 11.98-11.96a11.9 11.9 0 0 0-3.5-8.4Z"/></svg>
+        Consultar por WhatsApp
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- ——— HERO ——— -->
+<section class="hero" id="inicio">
+  <div class="hero-bg"><img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=800&photo_reference=Af18TIrwM1Sa_onqxTXv6feTWwWMjshZpWVlYQyQPfUSG24Hc-F3H_uwSM-pBvJKhvd0R1DfYhVSujDqkA6noc410wC_sxo7u8vK41A86QNMzVh94z89TWADJMZ_wVDpu8uzDqnOCgYmCPhiewGeGVIWcS4Be7tmod4ii3ifRRhixycrIqVwgmyUHgJ_uJjPqKY7rhNKNmxUlUwq7R04WkREP_w9iQCrISaUAiQVoUEsej5B8NuP8wuolfzaYefU_8K8F0UJnpe_D9J8TMyM5teWhQTR2FlwueB9jtUl5qFHtJA1q9FyDyixW4jlNFn1eb4YTAyyzltIF9SDpBIqS9FMPyM0eNqcb1Q84SAHje2E1q5HIczr9MiPpOxeF87PuHplA7xsqyPy6FnOtFizqnngA7CzRsfcyhI&key=AIzaSyD3j_Hiu79CXK7Y2WOScaclx05wFy0dpp0" alt="" loading="lazy"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <span class="eyebrow">Concesionaria multimarca</span>
+    <h1>Subite a tu próximo auto con total confianza</h1>
+    <p class="hero-desc">En Grupo Accionar nos dedicamos a hacer realidad la elección de tu próximo vehículo en pleno corazón de CABA. Te ofrecemos un asesoramiento integral para la compra, venta y consignación de autos seleccionados con la mejor financiación del mercado. Valoramos tu tiempo y tomamos tu usado en parte de pago, garantizando operaciones transparentes y seguras.</p>
+    <div class="hero-actions">
+      <a href="#vehiculos" class="btn-primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        Ver vehículos disponibles
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+      <a href="https://wa.me/5491147777147" target="_blank" rel="noopener" class="btn-primary"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M20.5 3.5A11.9 11.9 0 0 0 12 .02C5.4.02.04 5.38.04 11.98c0 2.1.55 4.15 1.6 5.96L0 24l6.2-1.63a11.98 11.98 0 0 0 5.8 1.48h.01c6.6 0 11.97-5.36 11.98-11.96a11.9 11.9 0 0 0-3.5-8.4Z"/></svg> Escribinos por WhatsApp</a>
+    </div>
+    <div class="hero-stat">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      Vehículos disponibles · Documentación al día
+    </div>
+  </div>
+</section>
+
+<!-- ——— STATS STRIP ——— -->
+<div class="stats-strip">
+  <div class="stats-inner">
+    <div class="stat-item"><p class="stat-num">120+</p><p class="stat-lbl">Vehículos disponibles</p></div>
+    <div class="stat-item"><p class="stat-num">15</p><p class="stat-lbl">Años en el mercado</p></div>
+    <div class="stat-item"><p class="stat-num">24 hs</p><p class="stat-lbl">Respuesta garantizada</p></div>
+    <div class="stat-item"><p class="stat-num">100%</p><p class="stat-lbl">Doc. al día</p></div>
+  </div>
+</div>
+
+<!-- ——— QUICK LINKS ——— -->
+<div class="quick-links">
+  <div class="quick-grid">
+    <a href="#vehiculos" class="quick-card">
+      <div class="quick-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+      </div>
+      <span class="quick-label">Ver vehículos</span>
+      <span class="quick-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+    </a>
+    <a href="#vender" class="quick-card">
+      <div class="quick-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+      </div>
+      <span class="quick-label">Vender mi auto</span>
+      <span class="quick-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+    </a>
+    <a href="#financiacion" class="quick-card">
+      <div class="quick-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+      </div>
+      <span class="quick-label">Consultar financiación</span>
+      <span class="quick-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+    </a>
+    <a href="#contacto" class="quick-card">
+      <div class="quick-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+      </div>
+      <span class="quick-label">Quiero entregar mi auto</span>
+      <span class="quick-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+    </a>
+  </div>
+</div>
+
+<!-- ——— FEATURED VEHICLES ——— -->
+<section class="vehicles-section" id="vehiculos">
+  <div class="section-header">
+    <div>
+      <span class="eyebrow section-eyebrow">Selección del mes</span>
+      <h2 class="section-title">Vehículos destacados</h2>
+    </div>
+    <a href="#vehiculos" class="btn-outline">
+      Ver todo el catálogo
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </a>
+  </div>
+
+  <div class="vehicles-grid">
+
+    <!-- VW Amarok -->
+    <article class="vcard">
+      <div class="vcard-img">
+        <img src="https://images.pexels.com/photos/20137063/pexels-photo-20137063.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&dpr=1" alt="Volkswagen Amarok" loading="lazy">
+        <div class="vcard-badges">
+          <span class="badge badge-secondary">Financiación</span>
+        </div>
+      </div>
+      <div class="vcard-actions">
+        <button class="vcard-action-btn" aria-label="Favoritos">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+        <button class="vcard-action-btn" aria-label="Comparar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3h5v5M8 3H3v5M3 16v5h5M21 16v5h-5M3 12h18"/></svg>
+        </button>
+      </div>
+      <div class="vcard-body">
+        <p class="vcard-brand">Volkswagen</p>
+        <h3 class="vcard-title">Amarok V6 Highline</h3>
+        <div class="vcard-meta">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> 2019</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg> 85.000 km</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg> Diesel</span>
+        </div>
+        <div class="vcard-footer">
+          <p class="vcard-price">$ 52.000.000</p>
+          <a href="https://wa.me/5491147777147" target="_blank" class="btn-sm">Ver vehículo</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Ford Ranger -->
+    <article class="vcard">
+      <div class="vcard-img">
+        <img src="https://images.pexels.com/photos/18240248/pexels-photo-18240248.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&dpr=1" alt="Ford Ranger" loading="lazy">
+        <div class="vcard-badges">
+          <span class="badge badge-secondary">Financiación</span>
+        </div>
+      </div>
+      <div class="vcard-actions">
+        <button class="vcard-action-btn" aria-label="Favoritos">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+        <button class="vcard-action-btn" aria-label="Comparar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3h5v5M8 3H3v5M3 16v5h5M21 16v5h-5M3 12h18"/></svg>
+        </button>
+      </div>
+      <div class="vcard-body">
+        <p class="vcard-brand">Ford</p>
+        <h3 class="vcard-title">Ranger XLT 4x4</h3>
+        <div class="vcard-meta">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> 2021</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg> 42.000 km</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg> Diesel</span>
+        </div>
+        <div class="vcard-footer">
+          <p class="vcard-price">$ 44.500.000</p>
+          <a href="https://wa.me/5491147777147" target="_blank" class="btn-sm">Ver vehículo</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Jeep Compass -->
+    <article class="vcard">
+      <div class="vcard-img">
+        <img src="https://images.pexels.com/photos/6335964/pexels-photo-6335964.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&dpr=1" alt="Jeep Compass" loading="lazy">
+        <div class="vcard-badges"></div>
+      </div>
+      <div class="vcard-actions">
+        <button class="vcard-action-btn" aria-label="Favoritos">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+        <button class="vcard-action-btn" aria-label="Comparar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3h5v5M8 3H3v5M3 16v5h5M21 16v5h-5M3 12h18"/></svg>
+        </button>
+      </div>
+      <div class="vcard-body">
+        <p class="vcard-brand">Jeep</p>
+        <h3 class="vcard-title">Compass Sport 4x2</h3>
+        <div class="vcard-meta">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> 2021</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg> 38.000 km</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg> Nafta</span>
+        </div>
+        <div class="vcard-footer">
+          <p class="vcard-price">$ 46.800.000</p>
+          <a href="https://wa.me/5491147777147" target="_blank" class="btn-sm">Ver vehículo</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Toyota Hilux -->
+    <article class="vcard">
+      <div class="vcard-img">
+        <img src="https://images.pexels.com/photos/18029606/pexels-photo-18029606.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&dpr=1" alt="Toyota Hilux" loading="lazy">
+        <div class="vcard-badges">
+          <span class="badge badge-warning">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="10" height="10"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            Oportunidad
+          </span>
+          <span class="badge badge-secondary">Financiación</span>
+        </div>
+      </div>
+      <div class="vcard-actions">
+        <button class="vcard-action-btn" aria-label="Favoritos">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+        <button class="vcard-action-btn" aria-label="Comparar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3h5v5M8 3H3v5M3 16v5h5M21 16v5h-5M3 12h18"/></svg>
+        </button>
+      </div>
+      <div class="vcard-body">
+        <p class="vcard-brand">Toyota</p>
+        <h3 class="vcard-title">Hilux SRV 4x4</h3>
+        <div class="vcard-meta">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> 2020</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg> 56.000 km</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg> Diesel</span>
+        </div>
+        <div class="vcard-footer">
+          <p class="vcard-price">$ 49.900.000</p>
+          <a href="https://wa.me/5491147777147" target="_blank" class="btn-sm">Ver vehículo</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Toyota Corolla -->
+    <article class="vcard">
+      <div class="vcard-img">
+        <img src="https://images.pexels.com/photos/25637368/pexels-photo-25637368.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&dpr=1" alt="Toyota Corolla" loading="lazy">
+        <div class="vcard-badges"></div>
+      </div>
+      <div class="vcard-actions">
+        <button class="vcard-action-btn" aria-label="Favoritos">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+        <button class="vcard-action-btn" aria-label="Comparar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3h5v5M8 3H3v5M3 16v5h5M21 16v5h-5M3 12h18"/></svg>
+        </button>
+      </div>
+      <div class="vcard-body">
+        <p class="vcard-brand">Toyota</p>
+        <h3 class="vcard-title">Corolla XEI</h3>
+        <div class="vcard-meta">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> 2023</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg> 12.000 km</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg> Nafta</span>
+        </div>
+        <div class="vcard-footer">
+          <p class="vcard-price">$ 32.500.000</p>
+          <a href="https://wa.me/5491147777147" target="_blank" class="btn-sm">Ver vehículo</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Peugeot 208 -->
+    <article class="vcard">
+      <div class="vcard-img">
+        <img src="https://images.pexels.com/photos/11285174/pexels-photo-11285174.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&dpr=1" alt="Peugeot 208" loading="lazy">
+        <div class="vcard-badges"></div>
+      </div>
+      <div class="vcard-actions">
+        <button class="vcard-action-btn" aria-label="Favoritos">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+        <button class="vcard-action-btn" aria-label="Comparar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3h5v5M8 3H3v5M3 16v5h5M21 16v5h-5M3 12h18"/></svg>
+        </button>
+      </div>
+      <div class="vcard-body">
+        <p class="vcard-brand">Peugeot</p>
+        <h3 class="vcard-title">208 Active</h3>
+        <div class="vcard-meta">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> 2020</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg> 68.000 km</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg> Nafta</span>
+        </div>
+        <div class="vcard-footer">
+          <p class="vcard-price">$ 19.800.000</p>
+          <a href="https://wa.me/5491147777147" target="_blank" class="btn-sm">Ver vehículo</a>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ——— SELL WITH US ——— -->
+<section class="sell-section" id="vender">
+  <div class="sell-panel">
+    <div>
+      <span class="eyebrow">Vendé con nosotros</span>
+      <h2 style="font-size:clamp(1.5rem,2.5vw,2rem);font-weight:700;margin-bottom:.75rem">¿Querés vender tu auto?</h2>
+      <p style="color:var(--muted);font-size:.88rem;line-height:1.8;max-width:360px">Contanos sobre tu vehículo y nos pondremos en contacto con una cotización sin compromiso.</p>
+      <a href="https://wa.me/5491147777147" target="_blank" class="btn-primary sell-cta">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15"><path d="M20.5 3.5A11.9 11.9 0 0 0 12 .02C5.4.02.04 5.38.04 11.98c0 2.1.55 4.15 1.6 5.96L0 24l6.2-1.63a11.98 11.98 0 0 0 5.8 1.48h.01c6.6 0 11.97-5.36 11.98-11.96a11.9 11.9 0 0 0-3.5-8.4Z"/></svg>
+        Cotizá tu vehículo
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+    <div class="sell-highlights">
+      <div class="highlight">
+        <p class="highlight-title">Tasación rápida</p>
+        <p class="highlight-text">Respondemos en el día con una propuesta clara.</p>
+      </div>
+      <div class="highlight">
+        <p class="highlight-title">Permutas</p>
+        <p class="highlight-text">Entregá tu auto como parte de pago.</p>
+      </div>
+      <div class="highlight">
+        <p class="highlight-title">Financiación</p>
+        <p class="highlight-text">Alternativas según el vehículo y la operación.</p>
+      </div>
+      <div class="highlight">
+        <p class="highlight-title">Transferencia</p>
+        <p class="highlight-text">Gestionamos toda la documentación.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ——— CONTACT ——— -->
+<section class="contact" id="contacto">
+  <div class="contact-inner">
+    <p class="contact-label">Contacto</p>
+    <h2>Consultá por WhatsApp</h2>
+    <p class="contact-desc">Escribinos para consultar por unidades disponibles, precios y financiación.</p>
+    <a href="https://wa.me/5491147777147" target="_blank" rel="noopener" class="btn-contact"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M20.5 3.5A11.9 11.9 0 0 0 12 .02C5.4.02.04 5.38.04 11.98c0 2.1.55 4.15 1.6 5.96L0 24l6.2-1.63a11.98 11.98 0 0 0 5.8 1.48h.01c6.6 0 11.97-5.36 11.98-11.96a11.9 11.9 0 0 0-3.5-8.4Z"/></svg> Escribinos por WhatsApp</a>
+    <div class="contact-meta-row"><span>📞 011 4777-7147</span>
+<span>📍 CABA</span>
+<span>📱 @grupo.accionar</span></div>
+  </div>
+</section>
+
+<!-- ——— GALERÍA ——— -->
+
+<section class="gallery" id="galeria">
+  <div class="gallery-inner">
+    <div style="text-align:center;margin-bottom:0">
+      <div class="section-eyebrow" style="display:block;font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:.6rem">Galería</div>
+      <h2 style="font-family:inherit;font-size:clamp(1.5rem,2.5vw,2.3rem);font-weight:700;color:var(--text,var(--white,#111))">Nuestros trabajos</h2>
+    </div>
+    <div class="gallery-grid">
+<div class="gallery-item item"><img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=800&photo_reference=Af18TIrwM1Sa_onqxTXv6feTWwWMjshZpWVlYQyQPfUSG24Hc-F3H_uwSM-pBvJKhvd0R1DfYhVSujDqkA6noc410wC_sxo7u8vK41A86QNMzVh94z89TWADJMZ_wVDpu8uzDqnOCgYmCPhiewGeGVIWcS4Be7tmod4ii3ifRRhixycrIqVwgmyUHgJ_uJjPqKY7rhNKNmxUlUwq7R04WkREP_w9iQCrISaUAiQVoUEsej5B8NuP8wuolfzaYefU_8K8F0UJnpe_D9J8TMyM5teWhQTR2FlwueB9jtUl5qFHtJA1q9FyDyixW4jlNFn1eb4YTAyyzltIF9SDpBIqS9FMPyM0eNqcb1Q84SAHje2E1q5HIczr9MiPpOxeF87PuHplA7xsqyPy6FnOtFizqnngA7CzRsfcyhI&key=AIzaSyD3j_Hiu79CXK7Y2WOScaclx05wFy0dpp0" alt="" loading="lazy"></div>
+<div class="gallery-item"><img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=800&photo_reference=Af18TIqREfqBllH-bTnWEiWgamCZlPvdk8uH7VkrxW1KNDeApNYhrACkmZgz9OCpkAyBpdFo2JK0uAthuWlQIKVC_AtDH8_uva20OkWR2puHOmdi8N4fO6nuFNd9lzhYwKm6MMvZYOAEXlAx7dQxVydMDpFMQkNuuIN2nBjKH2hI8u54tQ0WTYDhuTCMSEeuEDXm1tN9iFWE_g44rXPQIhfxm_7uOlAHIRY9SmHESn3_VaCEx33Lfu09-OgYDsTvQ3x5rjlsEfQNmE1S7WNz3LHRZfbM8wJ3WS-TsD6H0-urwYhoreDQsP_RG4rR-7DUTCo_ynWfxIqDroIb3wbFxXzvX8KefW-LNyIpVqAL6wJd9cvFKnzGyA6xeismfe8gsMP_16Ha0iBsqBOR4GNywL2VPQBKjA&key=AIzaSyD3j_Hiu79CXK7Y2WOScaclx05wFy0dpp0" alt="" loading="lazy"></div>
+<div class="gallery-item"><img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=800&photo_reference=Af18TIodsjt2A4QYog47Zrsq3NzfCm0agkZp-ejPVGkMqhL3m5OYPOavyUGR-q7jf16AKJsaAx1J042xo6LMVaIShMlpWc7-AJjGIgRDn8hkFgtNw7VS-N3qEnkvStV-DEuEriHW57aDBetomMVFSiFOmRGmrki0RxUqlP43fJs4feQ3byepAGNu_eb9uvF74qc55omT1md6fdwy8tuWO06iglmv4o936M_oaJE_UqCImY-L7uzf-c8MyitXDiIy5Qcmb8rSC2InVRMf8eZH4TUYK94c4BksFE8-aN5f4U_aGXcziPYYUxf18EuN5LB8_RJsDru-xB4x0ipOseVurPukncYCzNL1jdfMT4obcS1zvj8ylATSNX1i1nNqJiCheVbgZREneO3FvRbCibekuPsukcjvsMweE8k&key=AIzaSyD3j_Hiu79CXK7Y2WOScaclx05wFy0dpp0" alt="" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ——— MAPS ——— -->
+<section class="maps-section">
+  <div class="maps-inner">
+    <div>
+      <div class="maps-eyebrow">Dónde encontrarnos</div>
+      <p class="maps-address">El Salvador 5553, C1414 BQC, Cdad. Autónoma de Buenos Aires, Argentina</p>
+    </div>
+    <div class="maps-embed-wrap">
+      <iframe src="https://www.google.com/maps?q=El%20Salvador%205553%2C%20C1414%20BQC%2C%20Cdad.%20Aut%C3%B3noma%20de%20Buenos%20Aires%2C%20Argentina&output=embed" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ——— FOOTER ——— -->
+<footer class="site-footer" id="financiacion">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">
+        <img src="data:image/png;base64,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" alt="GA">
+        <span style="font-family:var(--font-display);font-size:.9rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em">Grupo Accionar</span>
+      </div>
+      <p class="footer-desc">En Grupo Accionar nos dedicamos a hacer realidad la elección de tu próximo vehículo en pleno corazón de CABA. Te ofrecemos un asesoramiento integral para la compra, venta y consignación de autos seleccionados con la mejor financiación del mercado. Valoramos tu tiempo y tomamos tu usado en parte de pago, garantizando operaciones transparentes y seguras.</p>
+      <div class="footer-socials"><a href="https://www.instagram.com/grupo.accionar/" target="_blank" rel="noopener" class="soc soc-btn"><svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg></a>
+<a href="https://wa.me/5491147777147" target="_blank" rel="noopener" class="soc soc-btn"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M20.5 3.5A11.9 11.9 0 0 0 12 .02C5.4.02.04 5.38.04 11.98c0 2.1.55 4.15 1.6 5.96L0 24l6.2-1.63a11.98 11.98 0 0 0 5.8 1.48h.01c6.6 0 11.97-5.36 11.98-11.96a11.9 11.9 0 0 0-3.5-8.4Z"/></svg></a></div>
+    </div>
+    <div>
+      <h4>Navegación</h4>
+      <div class="footer-links">
+        <a href="#vehiculos" class="footer-link">Vehículos</a>
+        <a href="#vender" class="footer-link">Vender mi auto</a>
+        <a href="#financiacion" class="footer-link">Financiación</a>
+        <a href="#vender" class="footer-link">Permutas</a>
+        <a href="#contacto" class="footer-link">Contacto</a>
+      </div>
+    </div>
+    <div>
+      <h4>Contacto</h4>
+      <div class="footer-contact-list">
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>El Salvador 5553, C1414 BQC, Cdad. Autónoma de Buenos Aires, Argentina</span>
+        </div>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5A11.9 11.9 0 0 0 12 .02C5.4.02.04 5.38.04 11.98c0 2.1.55 4.15 1.6 5.96L0 24l6.2-1.63a11.98 11.98 0 0 0 5.8 1.48h.01c6.6 0 11.97-5.36 11.98-11.96a11.9 11.9 0 0 0-3.5-8.4Z"/></svg>
+          <a href="https://wa.me/5491147777147" target="_blank" style="transition:color var(--tr)">+54 9 114 7777147</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-bottom-inner">
+      <span>© 2025 Grupo Accionar. Todos los derechos reservados.</span>
+      <a href="https://instagram.com/nexoarg_tucuman" target="_blank" rel="noopener">Web desarrollada por NEXO-ARG</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ——— FAB WhatsApp ——— -->
+<a href="https://wa.me/5491147777147" target="_blank" rel="noopener" class="fab" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5A11.9 11.9 0 0 0 12 .02C5.4.02.04 5.38.04 11.98c0 2.1.55 4.15 1.6 5.96L0 24l6.2-1.63a11.98 11.98 0 0 0 5.8 1.48h.01c6.6 0 11.97-5.36 11.98-11.96a11.9 11.9 0 0 0-3.5-8.4Z"/></svg>
+</a>
+
+<script>
+(function(){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.vcard,.quick-card,.sell-panel,.section-header,.highlight').forEach(function(el){el.classList.add('reveal');io.observe(el)});
+})();
+</script>
+
+</body>
+</html>
