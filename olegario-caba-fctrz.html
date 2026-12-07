@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Olegario — Demo NEXO-ARG</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brand:#5e3529;
+  --accent:#966e4b;
+  --bg:#f7f4f3;
+  --fg:#1a1208;
+  --muted:#6b5e4e;
+  --border:#e0d9d0;
+  --surface:#fff;
+  --cream:#f7f3ee;
+  --radius:4px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--cream);color:var(--fg);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:.9rem 2.5rem;display:flex;align-items:center;justify-content:space-between;background:rgba(247,243,238,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-logo{display:flex;align-items:center;gap:.7rem}
+.nav-logo-img{width:36px;height:36px;border-radius:50%;object-fit:cover;border:1.5px solid var(--border)}
+.nav-logo-init{width:36px;height:36px;border-radius:50%;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:1rem;font-style:italic;font-weight:600}
+.nav-name{font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:600;letter-spacing:.03em}
+.nav-links{display:flex;align-items:center;gap:1.8rem;font-size:.8rem;font-weight:500;color:var(--muted)}
+.nav-links a:hover{color:var(--fg)}
+.nav-cta{padding:.45rem 1.4rem;background:var(--brand);color:#fff;border-radius:30px;font-size:.78rem;font-weight:600;transition:opacity .2s}
+.nav-cta:hover{opacity:.82}
+
+/* HERO full-screen */
+.hero{position:relative;min-height:100vh;display:flex;align-items:flex-end;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover}
+.hero-bg-init{width:100%;height:100%;background:linear-gradient(135deg,var(--brand) 0%,#2a1f14 100%);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:12rem;font-style:italic;color:rgba(255,255,255,.08);font-weight:600}
+.hero-overlay{position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(20,14,8,.88) 0%,rgba(20,14,8,.35) 50%,transparent 100%)}
+.hero-content{position:relative;z-index:2;width:100%;max-width:1200px;margin:0 auto;padding:2rem 2.5rem 5rem}
+.hero-location{font-size:.68rem;text-transform:uppercase;letter-spacing:.35em;color:rgba(255,255,255,.65);margin-bottom:1.2rem}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,6vw,6rem);line-height:1.03;font-style:italic;font-weight:500;color:#fff;max-width:800px;margin-bottom:1.4rem}
+.hero-sub{font-size:.93rem;color:rgba(255,255,255,.75);max-width:420px;margin-bottom:2.5rem;line-height:1.85;font-weight:300}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn-hero-prim,.btn-dark{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 2rem;background:var(--accent);color:#fff;border-radius:30px;font-size:.85rem;font-weight:600;transition:opacity .2s}
+.btn-hero-prim:hover,.btn-dark:hover{opacity:.85}
+.btn-hero-ghost{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 2rem;border:1.5px solid rgba(255,255,255,.45);color:rgba(255,255,255,.9);border-radius:30px;font-size:.85rem;font-weight:500;transition:border-color .2s}
+.btn-hero-ghost:hover{border-color:rgba(255,255,255,.85)}
+
+/* ABOUT */
+.about{background:var(--surface);padding:6rem 2.5rem}
+.about-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.sec-eyebrow{font-size:.68rem;text-transform:uppercase;letter-spacing:.3em;color:var(--accent);margin-bottom:.9rem}
+.sec-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,3.5vw,3.4rem);line-height:1.1;font-style:italic;font-weight:500;margin-bottom:1.2rem}
+.about-text{color:var(--muted);line-height:1.95;font-size:.92rem;font-weight:300}
+.about-social{display:flex;gap:.6rem;margin-top:1.6rem;align-items:center}
+.soc{width:34px;height:34px;border:1.5px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--muted);transition:all .2s}
+.soc:hover{border-color:var(--brand);color:var(--brand)}
+.soc svg{width:14px;height:14px}
+.about-img-wrap{position:relative}
+.about-img-wrap img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--radius)}
+.about-img-logo{position:absolute;bottom:-1.2rem;right:-1.2rem;width:72px;height:72px;border-radius:50%;border:3px solid var(--surface);overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.12)}
+.about-img-logo img{width:100%;height:100%;object-fit:cover}
+.about-img-logo-init{width:100%;height:100%;background:var(--brand);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-style:italic;color:#fff;font-weight:600}
+
+/* MENU SECTION — generada por Python */
+.menu-sec{background:var(--cream);padding:6rem 2.5rem}
+.menu-inner{max-width:1100px;margin:0 auto}
+.menu-header{margin-bottom:3rem}
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--border)}
+.mi{padding:1.4rem 0;border-bottom:1px solid var(--border)}
+.mi:nth-child(odd){padding-right:2rem}
+.mi:nth-child(even){padding-left:2rem;border-left:1px solid var(--border)}
+.mi-top{display:flex;align-items:baseline;gap:.6rem}
+.mi-name{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-style:italic;font-weight:600;color:var(--fg)}
+.mi-dots{flex:1;border-bottom:1.5px dotted var(--border);margin-bottom:3px}
+.mi-price{font-size:.8rem;font-weight:600;color:var(--accent);white-space:nowrap}
+.mi-desc{font-size:.78rem;color:var(--muted);margin-top:.3rem;line-height:1.6}
+.menu-footer{margin-top:2.5rem;text-align:center}
+.btn-menu-wa{display:inline-flex;align-items:center;gap:.6rem;padding:.8rem 2rem;background:#25D366;color:#fff;border-radius:30px;font-size:.85rem;font-weight:600;transition:opacity .2s}
+.btn-menu-wa:hover{opacity:.88}
+
+/* GALLERY */
+.gallery{background:var(--surface);padding:6rem 2.5rem}
+.gallery-inner{max-width:1100px;margin:0 auto}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:2.5rem}
+.gallery-grid .item:first-child{grid-column:span 2;grid-row:span 2}
+.gallery-item{overflow:hidden;border-radius:var(--radius);aspect-ratio:1}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.gallery-item:hover img{transform:scale(1.05)}
+
+/* CONTACT */
+.contact{background:var(--fg);color:#fff;padding:6rem 2.5rem}
+.contact-inner{max-width:1100px;margin:0 auto;text-align:center}
+.contact-eyebrow{font-size:.68rem;text-transform:uppercase;letter-spacing:.3em;color:rgba(255,255,255,.45);margin-bottom:.9rem}
+.contact-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,4vw,4rem);font-style:italic;font-weight:500;color:#fff;margin-bottom:.8rem;line-height:1.1}
+.contact-sub{color:rgba(255,255,255,.6);font-size:.92rem;max-width:400px;margin:0 auto 2.4rem;line-height:1.9;font-weight:300}
+.btn-contact-wa{display:inline-flex;align-items:center;gap:.6rem;padding:1rem 2.6rem;background:#25D366;color:#fff;border-radius:30px;font-size:.93rem;font-weight:700;transition:opacity .2s}
+.btn-contact-wa:hover{opacity:.88}
+.contact-meta{margin-top:2rem;display:flex;flex-wrap:wrap;justify-content:center;gap:1.8rem;font-size:.78rem;color:rgba(255,255,255,.5)}
+.contact-meta a{color:rgba(255,255,255,.75);text-decoration:underline;text-underline-offset:3px}
+
+/* MAPS */
+.maps-sec{background:var(--cream);padding:0}
+.maps-sec iframe{width:100%;height:380px;display:block;border:0;filter:grayscale(.3)}
+
+/* FOOTER */
+footer{background:#0e0a05;padding:1.4rem 2.5rem;display:flex;align-items:center;justify-content:space-between;font-size:.74rem;color:rgba(255,255,255,.3)}
+footer a{color:rgba(255,255,255,.55)}
+
+/* FAB WhatsApp */
+.fab{position:fixed;bottom:1.5rem;right:1.5rem;z-index:200;width:52px;height:52px;border-radius:50%;background:#25D366;color:#fff;display:none;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,.4);transition:transform .2s}
+.fab:hover{transform:scale(1.08)}
+.fab svg{width:26px;height:26px}
+
+/* Hero fallback initials */
+.hero-bg .hero-initials,.hero-bg .hero-bg-init{width:100%;height:100%;background:linear-gradient(135deg,var(--brand) 0%,#2a1f14 100%);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:12rem;font-style:italic;color:rgba(255,255,255,.08);font-weight:600}
+/* Avatar fallback */
+.av-init,.about-img-logo-init{width:100%;height:100%;background:var(--brand);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-style:italic;color:#fff;font-weight:600}
+/* Maps (generado por Python) */
+.maps-section{background:var(--cream);padding:3rem 2.5rem}
+.maps-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 2fr;gap:3rem;align-items:start}
+.maps-eyebrow{font-size:.68rem;text-transform:uppercase;letter-spacing:.3em;color:var(--accent);margin-bottom:.6rem}
+.maps-address{font-size:.9rem;color:var(--muted);line-height:1.7}
+.maps-embed-wrap{height:300px;border-radius:var(--radius);overflow:hidden}
+.maps-embed-wrap iframe{width:100%;height:100%;border:0}
+@media(max-width:768px){.maps-inner{grid-template-columns:1fr}}
+/* RESPONSIVE */
+@media(max-width:768px){
+  nav{padding:.8rem 1.2rem}
+  .nav-links{display:none}
+  .hero-content{padding:2rem 1.4rem 4rem}
+  .about{padding:4rem 1.4rem}
+  .about-inner{grid-template-columns:1fr;gap:3rem}
+  .about-img-logo{right:.5rem;bottom:-.8rem}
+  .menu-sec{padding:4rem 1.4rem}
+  .menu-grid{grid-template-columns:1fr}
+  .mi:nth-child(even){border-left:none;padding-left:0}
+  .mi:nth-child(odd){padding-right:0}
+  .gallery{padding:4rem 1.4rem}
+  .gallery-grid{grid-template-columns:1fr 1fr}
+  .gallery-grid .item:first-child{grid-row:span 1}
+  .contact{padding:4rem 1.4rem}
+  footer{flex-direction:column;gap:.5rem;text-align:center}
+  .fab{display:flex}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <img src="data:image/png;base64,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" class="nav-logo-img" alt="Olegario">
+    <span class="nav-name">Olegario</span>
+  </div>
+  <div class="nav-links">
+    <a href="#nosotros">Nosotros</a>
+    <a href="#menu">Menú</a>
+    <a href="#galeria">Galería</a>
+    <a href="#contacto">Contacto</a>
+  </div>
+  <a href="#contacto" class="nav-cta">Reservar</a>
+</nav>
+
+<!-- HERO full-screen -->
+<section class="hero" id="inicio">
+  <div class="hero-bg"><img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=800&photo_reference=Af18TIrbN2fm5XL2JAoYt92yQ92_3dGP5vP_dvmTtzrMEsbogn_It1WV9gyU2JCb_ZE_bDxLf_O-Ip3vyHUs80s6C8fXBJ4Vn-_nUjJzsxPx6ddjvK1O2_bpjZNtfXJIC3I6keMt4JP4YG9qMWQoc-D3g-MvRkNdvvlh27u5yi2xzm2qfSLuh-uKYDJ1UmCKiQ6tgOFv2ozA2X36_vDWf9st4kyv-St4P38AweCSGYJQjyyJq2Q_HjeQjaWnKOpBBmu4Mtf3Y-B71XDVENRXfwj57NO7GDjhyQ41cLYFWX0r79Zlk4eba5_Zgg-UMD9H8v2udlGN3_qF3lC2ZAKbh_3-BqaWZm5Oo1-OdR8c0oAXRrWoXL5jpU9mWmJXzW3QKxx-GGJNGko75W8wqzXDYdpmI9sKZy1WlHE&key=AIzaSyD3j_Hiu79CXK7Y2WOScaclx05wFy0dpp0" alt="" loading="lazy"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-location">CABA</p>
+    <h1>Tu presencia digital, hecha a medida</h1>
+    <p class="hero-sub">En Olegario nos dedicamos a brindar el mejor servicio en CABA. Calidad, compromiso y atención personalizada.</p>
+    <div class="hero-actions">
+      <a href="https://wa.me/5491145510479" target="_blank" rel="noopener" class="btn-dark"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M20.5 3.5A11.9 11.9 0 0 0 12 .02C5.4.02.04 5.38.04 11.98c0 2.1.55 4.15 1.6 5.96L0 24l6.2-1.63a11.98 11.98 0 0 0 5.8 1.48h.01c6.6 0 11.97-5.36 11.98-11.96a11.9 11.9 0 0 0-3.5-8.4Z"/></svg> Escribinos por WhatsApp</a>
+      <a href="#menu" class="btn-hero-ghost">Explorar menú</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="nosotros">
+  <div class="about-inner">
+    <div>
+      <p class="sec-eyebrow">Nuestra historia</p>
+      <h2 class="sec-title">Olegario</h2>
+      <p class="about-text">En Olegario nos dedicamos a brindar el mejor servicio en CABA. Calidad, compromiso y atención personalizada.</p>
+      <div class="about-social"><a href="https://www.instagram.com/olegarioresto/" target="_blank" rel="noopener" class="soc soc-btn"><svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg></a>
+<a href="https://wa.me/5491145510479" target="_blank" rel="noopener" class="soc soc-btn"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M20.5 3.5A11.9 11.9 0 0 0 12 .02C5.4.02.04 5.38.04 11.98c0 2.1.55 4.15 1.6 5.96L0 24l6.2-1.63a11.98 11.98 0 0 0 5.8 1.48h.01c6.6 0 11.97-5.36 11.98-11.96a11.9 11.9 0 0 0-3.5-8.4Z"/></svg></a></div>
+    </div>
+    <div class="about-img-wrap">
+      <img src="data:image/png;base64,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" alt="" loading="lazy">
+      <div class="about-img-logo"><img src="data:image/png;base64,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" alt="O"></div>
+    </div>
+  </div>
+</section>
+
+<!-- MENÚ (generado dinámicamente por Python con datos de Google Places) -->
+
+<section class="menu-sec" id="menu">
+  <div class="menu-inner">
+    <div class="menu-header">
+      <p class="sec-eyebrow">Nuestra carta</p>
+      <h2 class="sec-title">Lo que cocinamos</h2>
+    </div>
+    <div class="menu-grid">
+      <div class="mi">
+        <div class="mi-top">
+          <span class="mi-name">Entraña a las brasas</span>
+          <span class="mi-dots"></span>
+          <span class="mi-price">$17.800</span>
+        </div>
+        <p class="mi-desc">Corte entero de entraña tierna a la parrilla con papas rústicas y provenzal</p>
+      </div>
+      <div class="mi">
+        <div class="mi-top">
+          <span class="mi-name">Bife de chorizo Olegario</span>
+          <span class="mi-dots"></span>
+          <span class="mi-price">$16.500</span>
+        </div>
+        <p class="mi-desc">Corte jugoso de 450g a las brasas con chimichurri casero y vegetales asados</p>
+      </div>
+      <div class="mi">
+        <div class="mi-top">
+          <span class="mi-name">Mollejas de corazón al limón</span>
+          <span class="mi-dots"></span>
+          <span class="mi-price">$14.200</span>
+        </div>
+        <p class="mi-desc">Mollejas de ternera doradas a la parrilla con emulsión de limón fresco</p>
+      </div>
+      <div class="mi">
+        <div class="mi-top">
+          <span class="mi-name">Sorrentinos de mozzarella y jamón</span>
+          <span class="mi-dots"></span>
+          <span class="mi-price">$11.500</span>
+        </div>
+        <p class="mi-desc">Pasta artesanal con abundante relleno, servida con salsa rosa o tuco tradicional</p>
+      </div>
+      <div class="mi">
+        <div class="mi-top">
+          <span class="mi-name">Milanesa de peceto con papas (Menú Infantil)</span>
+          <span class="mi-dots"></span>
+          <span class="mi-price">$9.500</span>
+        </div>
+        <p class="mi-desc">Porción abundante de milanesa tierna acompañada de papas fritas bastón</p>
+      </div>
+      <div class="mi">
+        <div class="mi-top">
+          <span class="mi-name">Provoleta a la chapa</span>
+          <span class="mi-dots"></span>
+          <span class="mi-price">$8.900</span>
+        </div>
+        <p class="mi-desc">Queso provolone crocante por fuera y fundido por dentro con tomates confitados y orégano</p>
+      </div>
+    </div>
+    <div class="menu-footer">
+      <a href="https://wa.me/5491145510479" target="_blank" rel="noopener" class="btn-menu-wa">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M20.5 3.5A11.9 11.9 0 0 0 12 .02C5.4.02.04 5.38.04 11.98c0 2.1.55 4.15 1.6 5.96L0 24l6.2-1.63a11.98 11.98 0 0 0 5.8 1.48h.01c6.6 0 11.97-5.36 11.98-11.96a11.9 11.9 0 0 0-3.5-8.4Z"/></svg>
+        Consultar menú completo
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- GALERÍA -->
+
+<section class="gallery" id="galeria">
+  <div class="gallery-inner">
+    <div style="text-align:center;margin-bottom:0">
+      <div class="section-eyebrow" style="display:block;font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:.6rem">Nuestros platos</div>
+      <h2 style="font-family:inherit;font-size:clamp(1.5rem,2.5vw,2.3rem);font-weight:700;color:var(--text,var(--white,#111))">Galería</h2>
+    </div>
+    <div class="gallery-grid">
+<div class="gallery-item item"><img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=800&photo_reference=Af18TIrbN2fm5XL2JAoYt92yQ92_3dGP5vP_dvmTtzrMEsbogn_It1WV9gyU2JCb_ZE_bDxLf_O-Ip3vyHUs80s6C8fXBJ4Vn-_nUjJzsxPx6ddjvK1O2_bpjZNtfXJIC3I6keMt4JP4YG9qMWQoc-D3g-MvRkNdvvlh27u5yi2xzm2qfSLuh-uKYDJ1UmCKiQ6tgOFv2ozA2X36_vDWf9st4kyv-St4P38AweCSGYJQjyyJq2Q_HjeQjaWnKOpBBmu4Mtf3Y-B71XDVENRXfwj57NO7GDjhyQ41cLYFWX0r79Zlk4eba5_Zgg-UMD9H8v2udlGN3_qF3lC2ZAKbh_3-BqaWZm5Oo1-OdR8c0oAXRrWoXL5jpU9mWmJXzW3QKxx-GGJNGko75W8wqzXDYdpmI9sKZy1WlHE&key=AIzaSyD3j_Hiu79CXK7Y2WOScaclx05wFy0dpp0" alt="" loading="lazy"></div>
+<div class="gallery-item"><img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=800&photo_reference=Af18TIoKagzzIFt_AGgQWIjJdwB3HuvdnO_8fydVqpKLCSztR_aFBssjAIMLyTeJ0Yq3x1XkVfpcsCINE_2zGIawtS-w7xhMKa8X9i-XodS0fwgQWQedA-0HK7wwCQvShjFjtkKbGgveXERHV3AH2XQrkg62-t5ZjVk4MyNwgieVAOXgVre5X2UKcL6YRz1LGcAD9w9TOET3rClxG5tQB8A-t_M1CAVma6N0oqSUMtEgzsK1YYeKG0AqqbN_nqC2aSeXcL40xpGLwwZV9P5JmnjamewEjQ0nK7WWvINTs1x7mt3Iwr0r1k89UiG6G8cgYgDy5QCCoxRh7KRhghCbSYyP-rsZ-bl_s93PnPbJAKNQHkWJv9phmlGLnZ3L2He1GcoXOkz7FtVPkj_7EtWuzGtQyFgQOa4&key=AIzaSyD3j_Hiu79CXK7Y2WOScaclx05wFy0dpp0" alt="" loading="lazy"></div>
+<div class="gallery-item"><img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=800&photo_reference=Af18TIopmsKG93284X60Nz5oiSXra15fcZvmWs2NWN70MyGt35jjz9Jj6FdXRNmCrJGmJo9xx80yxntO6Q6CJ2__Kvqpd7LG78wmqOXf1TpxyjQUmYEWfksd3rJbaIFvIrrA4jAy_P1bzpmHZzhP-IG9J7XZM2pxNrVZbIVWo8lkpRGj3nl2kfAUfIPsqXQmvoC2e4_zkb_AI9UlW7zMr2I3PVLi1z7kNEkaVRsmV8vXvqCEqxzvPETfhrt7MRx_e1o_JwFKpA_TseNzbvye42RxYGdGO8xU1bWHUOrk_rXT0zVzvikT3c_c-bUpXdQg3iY9N2vHVP8zjKW2hQ_f2fJ5lKv4m1YVoP_dZFtmXjCA3WtLhnv9EX4Ozv6uxmUAsI7LaKNyuPqO2EGxHKk73AxboTX0hIvbOWfFXtozOmOYJfxs3w&key=AIzaSyD3j_Hiu79CXK7Y2WOScaclx05wFy0dpp0" alt="" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- CONTACTO -->
+<section class="contact" id="contacto">
+  <div class="contact-inner">
+    <p class="contact-eyebrow">Reservas y consultas</p>
+    <h2 class="contact-title">Te esperamos</h2>
+    <p class="contact-sub">Escribinos para hacer tu reserva o consultar disponibilidad.</p>
+    <a href="https://wa.me/5491145510479" target="_blank" rel="noopener" class="btn-contact-wa">
+      <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M20.5 3.5A11.9 11.9 0 0 0 12 .02C5.4.02.04 5.38.04 11.98c0 2.1.55 4.15 1.6 5.96L0 24l6.2-1.63a11.98 11.98 0 0 0 5.8 1.48h.01c6.6 0 11.97-5.36 11.98-11.96a11.9 11.9 0 0 0-3.5-8.4Z"/></svg>
+      Escribir por WhatsApp
+    </a>
+    <div class="contact-meta"><span>📞 011 4551-0479</span>
+<span>📍 CABA</span>
+<span>📱 @olegarioresto</span></div>
+  </div>
+</section>
+
+<section class="maps-section">
+  <div class="maps-inner">
+    <div>
+      <div class="maps-eyebrow">Dónde encontrarnos</div>
+      <p class="maps-address">Cap. Gral. Ramón Freire 1931, C1428 Cdad. Autónoma de Buenos Aires, Argentina</p>
+    </div>
+    <div class="maps-embed-wrap">
+      <iframe src="https://www.google.com/maps?q=Cap.%20Gral.%20Ram%C3%B3n%20Freire%201931%2C%20C1428%20Cdad.%20Aut%C3%B3noma%20de%20Buenos%20Aires%2C%20Argentina&output=embed" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>Demo creada por <a href="https://instagram.com/nexoarg_tucuman" target="_blank">NEXO-ARG</a></span>
+  <a href="https://instagram.com/nexoarg_tucuman" target="_blank">@nexoarg_tucuman</a>
+</footer>
+
+<!-- FAB WhatsApp mobile -->
+<a href="https://wa.me/5491145510479" target="_blank" rel="noopener" class="fab" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5A11.9 11.9 0 0 0 12 .02C5.4.02.04 5.38.04 11.98c0 2.1.55 4.15 1.6 5.96L0 24l6.2-1.63a11.98 11.98 0 0 0 5.8 1.48h.01c6.6 0 11.97-5.36 11.98-11.96a11.9 11.9 0 0 0-3.5-8.4Z"/></svg>
+</a>
+
+</body>
+</html>
