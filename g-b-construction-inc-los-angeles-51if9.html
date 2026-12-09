@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>G B Construction Inc — Demo NEXO-ARG</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+/* ——— Design tokens (URPI Construcciones baseline) ——— */
+:root{
+  --primary:#1a3a5c;
+  --bg:#fafafa;
+  --ink:#1e2229;
+  --surface:#f4f4f6;
+  --card:#ffffff;
+  --border:#e5e7eb;
+  --muted:#6b7280;
+  --fg:#1e2229;
+  --radius:8px;
+  --tr:220ms ease;
+  --shadow-elegant:0 20px 60px -20px rgba(30,34,41,.25);
+  --shadow-glow:0 0 0 1px color-mix(in srgb,var(--primary) 15%,transparent),0 20px 50px -15px color-mix(in srgb,var(--primary) 35%,transparent);
+  --font:'Plus Jakarta Sans',system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--fg);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+h1,h2,h3,h4{font-family:var(--font);letter-spacing:-.02em}
+
+/* ——— EYEBROW ——— */
+.eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-size:.7rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--primary)}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor;display:inline-block;flex-shrink:0}
+
+/* ——— NAVBAR ——— */
+.navbar{position:sticky;top:0;z-index:100;border-bottom:1px solid rgba(229,231,235,.7);background:rgba(250,250,250,.88);backdrop-filter:blur(12px)}
+.navbar-inner{max-width:1280px;margin:0 auto;padding:0 2.5rem;height:80px;display:flex;align-items:center;justify-content:space-between}
+.nav-brand{display:flex;align-items:center;gap:.75rem}
+.nav-brand-icon{width:40px;height:40px;border-radius:var(--radius);background:var(--ink);display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden}
+.nav-brand-icon img{width:100%;height:100%;object-fit:cover;border-radius:4px}
+.nav-brand-icon-init{color:#fff;font-size:.85rem;font-weight:900}
+.nav-brand-text{display:flex;flex-direction:column;line-height:1}
+.nav-brand-name{font-size:.9rem;font-weight:700;letter-spacing:.04em}
+.nav-brand-tagline{font-size:.6rem;font-weight:600;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+.nav-links{display:none;align-items:center;gap:2rem}
+@media(min-width:1024px){.nav-links{display:flex}}
+.nav-link{font-size:.85rem;font-weight:500;color:rgba(30,34,41,.75);transition:color var(--tr)}
+.nav-link:hover{color:var(--primary)}
+.btn-nav{display:none;padding:.6rem 1.4rem;background:var(--primary);color:#fff;border-radius:var(--radius);font-size:.82rem;font-weight:600;transition:transform var(--tr);box-shadow:var(--shadow-glow)}
+.btn-nav:hover{transform:translateY(-1px)}
+@media(min-width:1024px){.btn-nav{display:inline-flex}}
+
+/* ——— HERO ——— */
+.hero{position:relative;overflow:hidden;min-height:88vh;display:flex;align-items:center}
+.hero-bg{position:absolute;inset:0;overflow:hidden}
+.hero-bg img{width:100%;height:100%;object-fit:cover}
+.hero-bg-init,.hero-bg .hero-initials{width:100%;height:100%;background:linear-gradient(135deg,#111827 0%,#1f2a40 100%);display:flex;align-items:center;justify-content:center;font-family:var(--font);font-size:min(22rem,32vw);color:rgba(255,255,255,.04);font-weight:800;letter-spacing:-.05em}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(30,34,41,.93) 0%,rgba(17,24,39,.72) 60%,color-mix(in srgb,var(--primary) 45%,transparent) 100%)}
+.hero-content{position:relative;z-index:1;max-width:1280px;width:100%;margin:0 auto;padding:7rem 2.5rem 5rem}
+.hero h1{margin-top:1.25rem;font-size:clamp(2.5rem,6vw,4.5rem);font-weight:900;line-height:1.03;color:#fff;max-width:900px}
+.hero h1 span{color:var(--primary)}
+.hero-subtitle{margin-top:1.5rem;font-size:clamp(1rem,1.5vw,1.25rem);font-weight:500;color:rgba(255,255,255,.95);max-width:600px}
+.hero-desc{margin-top:.75rem;font-size:.95rem;color:rgba(255,255,255,.72);max-width:580px;line-height:1.75}
+.hero-actions{margin-top:2.5rem;display:flex;flex-wrap:wrap;gap:1rem}
+.btn-primary{display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 1.75rem;background:var(--primary);color:#fff;border-radius:var(--radius);font-size:.85rem;font-weight:600;box-shadow:var(--shadow-glow);transition:transform var(--tr)}
+.btn-primary:hover{transform:translateY(-2px)}
+.btn-ghost-white{display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 1.75rem;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.06);color:#fff;border-radius:var(--radius);font-size:.85rem;font-weight:600;backdrop-filter:blur(4px);transition:background var(--tr)}
+.btn-ghost-white:hover{background:rgba(255,255,255,.14)}
+
+/* ——— SECTION CONTAINERS ——— */
+.section-wrap{max-width:1280px;margin:0 auto;padding:0 2.5rem}
+.py-section{padding:5rem 0}
+@media(min-width:768px){.py-section{padding:7rem 0}}
+
+/* ——— SECTION HEADING ——— */
+.section-heading{margin-bottom:3.5rem}
+.section-heading h2{margin-top:1rem;font-size:clamp(1.75rem,3vw,2.75rem);font-weight:700}
+.section-heading p{margin-top:1rem;font-size:.95rem;color:var(--muted);line-height:1.75;max-width:580px}
+.section-heading.row{display:grid;gap:2rem;align-items:end;margin-bottom:3.5rem}
+@media(min-width:1024px){.section-heading.row{grid-template-columns:1fr 1.2fr}}
+.section-heading.row p{margin-top:0}
+
+/* ——— PILLAR CARDS ——— */
+.pillars{display:grid;gap:1.5rem}
+@media(min-width:640px){.pillars{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.pillars{grid-template-columns:repeat(4,1fr)}}
+.pillar{position:relative;overflow:hidden;border:1px solid var(--border);border-radius:calc(var(--radius)+4px);background:var(--card);padding:2rem;transition:transform var(--tr),box-shadow var(--tr)}
+.pillar:hover{transform:translateY(-4px);box-shadow:var(--shadow-elegant)}
+.pillar-num{position:absolute;right:1.5rem;top:1.25rem;font-size:3rem;font-weight:900;color:rgba(107,114,128,.18);font-family:var(--font)}
+.pillar-icon{width:48px;height:48px;border-radius:var(--radius);background:color-mix(in srgb,var(--primary) 10%,transparent);color:var(--primary);display:flex;align-items:center;justify-content:center}
+.pillar-icon svg{width:24px;height:24px}
+.pillar h3{margin-top:1.5rem;font-size:1rem;font-weight:700}
+.pillar p{margin-top:.5rem;font-size:.82rem;color:var(--muted);line-height:1.7}
+.pillar::after{content:"";position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--primary);transform:scaleX(0);transform-origin:left;transition:transform var(--tr)}
+.pillar:hover::after{transform:scaleX(1)}
+
+/* ——— SERVICES ——— */
+.services-bg{background:color-mix(in srgb,var(--surface) 50%,white)}
+.services-grid{display:grid;gap:1.5rem}
+@media(min-width:768px){.services-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.services-grid{grid-template-columns:repeat(3,1fr)}}
+.svc-card{border:1px solid var(--border);border-radius:calc(var(--radius)+4px);background:var(--card);padding:1.75rem;transition:transform var(--tr),border-color var(--tr),box-shadow var(--tr)}
+.svc-card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--primary) 40%,transparent);box-shadow:var(--shadow-elegant)}
+.svc-icon{width:48px;height:48px;border-radius:var(--radius);background:var(--ink);color:var(--primary);display:flex;align-items:center;justify-content:center}
+.svc-icon svg{width:24px;height:24px}
+.svc-card h3{margin-top:1.25rem;font-size:1rem;font-weight:700}
+.svc-card p{margin-top:.5rem;font-size:.82rem;color:var(--muted);line-height:1.7}
+.svc-more{margin-top:1.25rem;display:inline-flex;align-items:center;gap:.25rem;font-size:.82rem;font-weight:600;color:var(--primary);opacity:0;transition:opacity var(--tr)}
+.svc-card:hover .svc-more{opacity:1}
+
+/* ——— PROJECTS ——— */
+.projects-grid{display:grid;gap:2rem}
+@media(min-width:768px){.projects-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.projects-grid{grid-template-columns:repeat(3,1fr)}}
+.proj-card{border:1px solid var(--border);border-radius:calc(var(--radius)+4px);background:var(--card);overflow:hidden;transition:transform var(--tr),box-shadow var(--tr)}
+.proj-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-elegant)}
+.proj-img{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--surface)}
+.proj-img img{width:100%;height:100%;object-fit:cover;transition:transform 700ms}
+.proj-card:hover .proj-img img{transform:scale(1.05)}
+.proj-badge{position:absolute;left:1rem;top:1rem;padding:.25rem .75rem;border-radius:999px;background:var(--primary);color:#fff;font-size:.7rem;font-weight:600}
+.proj-body{padding:1.5rem}
+.proj-meta{font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.proj-body h3{margin-top:.5rem;font-size:1.1rem;font-weight:700}
+.proj-body p{margin-top:.5rem;font-size:.82rem;color:var(--muted);line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* ——— WHY US (ink section) ——— */
+.why-section{background:var(--ink);color:#fff;padding:5rem 0}
+@media(min-width:768px){.why-section{padding:7rem 0}}
+.why-section .eyebrow{color:var(--primary)}
+.why-section h2{margin-top:1rem;font-size:clamp(1.75rem,3vw,3rem);font-weight:700;max-width:600px}
+.why-section h2 span{color:var(--primary)}
+.advantages{margin-top:3.5rem;display:grid;overflow:hidden;border-radius:calc(var(--radius)+4px);border:1px solid rgba(255,255,255,.1)}
+@media(min-width:640px){.advantages{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.advantages{grid-template-columns:repeat(3,1fr)}}
+.adv{background:var(--ink);padding:2rem;border:1px solid rgba(255,255,255,.08)}
+.adv-icon{width:44px;height:44px;border-radius:var(--radius);background:color-mix(in srgb,var(--primary) 15%,transparent);color:var(--primary);display:flex;align-items:center;justify-content:center}
+.adv-icon svg{width:20px;height:20px}
+.adv h3{margin-top:1.25rem;font-size:.95rem;font-weight:700}
+.adv p{margin-top:.5rem;font-size:.8rem;color:rgba(255,255,255,.6);line-height:1.7}
+
+/* ——— CTA BAND ——— */
+.cta-band{position:relative;overflow:hidden;background:var(--ink);color:#fff;text-align:center;padding:5rem 1.5rem}
+@media(min-width:768px){.cta-band{padding:7rem 1.5rem}}
+.cta-glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 70% 50%,color-mix(in srgb,var(--primary) 50%,transparent),transparent 60%);opacity:.4}
+.cta-band h2{position:relative;font-size:clamp(1.75rem,3vw,3rem);font-weight:700;max-width:700px;margin:0 auto}
+.cta-band p{position:relative;margin-top:1.25rem;color:rgba(255,255,255,.72);max-width:480px;margin-left:auto;margin-right:auto;font-size:.95rem;line-height:1.7}
+.cta-band a.btn-primary{position:relative;margin-top:2rem}
+
+/* ——— CONTACT ——— */
+.contact-section{background:var(--bg);border-top:1px solid var(--border);padding:5rem 1.5rem;text-align:center}
+.contact-inner{max-width:560px;margin:0 auto}
+.contact-inner h2{font-size:clamp(1.75rem,3vw,2.5rem);font-weight:700;margin-top:.75rem}
+.contact-inner p{margin:.75rem auto 2rem;color:var(--muted);font-size:.9rem;line-height:1.75;max-width:440px}
+.contact-meta-row{margin-top:1.5rem;display:flex;flex-wrap:wrap;justify-content:center;gap:1.25rem;font-size:.78rem;color:var(--muted)}
+.contact-meta-row span{display:flex;align-items:center;gap:.35rem}
+
+/* ——— MAPS ——— */
+.maps-section{background:var(--surface);border-top:1px solid var(--border);padding:4rem 1.5rem}
+.maps-inner{max-width:1280px;margin:0 auto;display:grid;gap:3rem;align-items:start}
+@media(min-width:768px){.maps-inner{grid-template-columns:1fr 2fr}}
+.maps-eyebrow{font-size:.65rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:.75rem}
+.maps-address{font-size:.88rem;line-height:1.75}
+.maps-embed-wrap{border-radius:var(--radius);overflow:hidden;height:280px;border:1px solid var(--border)}
+
+/* ——— FOOTER ——— */
+.site-footer{background:var(--ink);color:#fff;border-top:0}
+.footer-grid{max-width:1280px;margin:0 auto;padding:4rem 2.5rem 2.5rem;display:grid;gap:3rem}
+@media(min-width:768px){.footer-grid{grid-template-columns:1.5fr 1fr 1.2fr 1fr}}
+.footer-brand-name{font-size:1.1rem;font-weight:700;letter-spacing:.04em}
+.footer-brand-name span{color:var(--primary)}
+.footer-brand-desc{margin-top:1rem;font-size:.82rem;color:rgba(255,255,255,.65);max-width:240px;line-height:1.75}
+.footer-col h4{font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.25em;color:rgba(255,255,255,.85);margin-bottom:1rem}
+.footer-links{display:flex;flex-direction:column;gap:.6rem}
+.footer-link{font-size:.82rem;color:rgba(255,255,255,.65);transition:color var(--tr)}
+.footer-link:hover{color:var(--primary)}
+.footer-contact-list{display:flex;flex-direction:column;gap:.85rem}
+.footer-contact-item{display:flex;gap:.5rem;font-size:.82rem;color:rgba(255,255,255,.65);align-items:flex-start}
+.footer-contact-item svg{width:14px;height:14px;color:var(--primary);margin-top:3px;flex-shrink:0}
+.footer-contact-item a:hover{color:var(--primary)}
+.footer-cta-col p{font-size:.82rem;color:rgba(255,255,255,.65);line-height:1.7;margin-bottom:1.25rem}
+.btn-footer-cta{display:inline-flex;padding:.65rem 1.1rem;background:var(--primary);color:#fff;border-radius:var(--radius);font-size:.8rem;font-weight:600;transition:opacity var(--tr)}
+.btn-footer-cta:hover{opacity:.88}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1)}
+.footer-bottom-inner{max-width:1280px;margin:0 auto;padding:1.25rem 2.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;font-size:.72rem;color:rgba(255,255,255,.5);flex-wrap:wrap}
+.footer-bottom a{color:var(--primary);transition:opacity var(--tr)}
+.footer-bottom a:hover{opacity:.8}
+
+/* ——— BTN ALIASES (generator classes) ——— */
+.btn-prim{display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 1.75rem;background:var(--primary);color:#fff;border-radius:var(--radius);font-size:.85rem;font-weight:600;box-shadow:var(--shadow-glow);transition:transform var(--tr)}
+.btn-prim:hover{transform:translateY(-2px)}
+.btn-contact{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.9rem 2rem;background:var(--primary);color:#fff;border-radius:var(--radius);font-size:.9rem;font-weight:600;margin-top:2rem;position:relative;box-shadow:var(--shadow-glow);transition:transform var(--tr)}
+.btn-contact:hover{transform:translateY(-2px)}
+
+/* ——— SOCIAL ICON BUTTONS ——— */
+.soc{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:var(--radius);background:rgba(255,255,255,.1);color:rgba(255,255,255,.8);transition:background var(--tr),color var(--tr)}
+.soc:hover{background:var(--primary);color:#fff}
+.soc-btn{border:1px solid rgba(255,255,255,.18)}
+
+/* ——— NAV LOGO IMG ——— */
+.nav-logo-img{width:100%;height:100%;object-fit:cover;border-radius:4px}
+.nav-logo-init{color:#fff;font-size:.85rem;font-weight:900}
+
+/* ——— STATS STRIP ——— */
+.stats-strip{background:var(--ink);border-bottom:3px solid var(--primary)}
+.stats-inner{max-width:1280px;margin:0 auto;padding:2rem 2.5rem;display:grid;grid-template-columns:repeat(4,1fr);text-align:center;gap:1rem}
+.stat-num{font-size:2rem;font-weight:800;color:var(--primary);line-height:1}
+.stat-lbl{font-size:.68rem;color:rgba(255,255,255,.55);margin-top:.4rem;font-weight:600;text-transform:uppercase;letter-spacing:.12em}
+@media(max-width:640px){.stats-inner{grid-template-columns:repeat(2,1fr);padding:1.5rem 1.25rem}}
+
+/* ——— SCROLL REVEAL ——— */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .65s cubic-bezier(.16,1,.3,1),transform .65s cubic-bezier(.16,1,.3,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ——— FAB ——— */
+.fab{position:fixed;bottom:1.5rem;right:1.5rem;z-index:200;width:52px;height:52px;border-radius:50%;background:#25D366;color:#fff;display:none;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,.4);transition:transform var(--tr)}
+.fab:hover{transform:scale(1.08)}
+.fab svg{width:26px;height:26px}
+
+/* ——— RESPONSIVE ——— */
+@media(max-width:768px){
+  .navbar-inner{padding:0 1.25rem}
+  .hero-content{padding:5rem 1.25rem 3.5rem}
+  .section-wrap{padding:0 1.25rem}
+  .footer-grid{padding:3rem 1.25rem 2rem;grid-template-columns:1fr}
+  .footer-bottom-inner{padding:1rem 1.25rem;flex-direction:column;text-align:center}
+  .fab{display:flex}
+}
+</style>
+</head>
+<body>
+
+<!-- ——— NAVBAR ——— -->
+<header class="navbar">
+  <div class="navbar-inner">
+    <a href="#inicio" class="nav-brand">
+      <div class="nav-brand-icon"><img src="data:image/png;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/7QCEUGhvdG9zaG9wIDMuMAA4QklNBAQAAAAAAGgcAigAYkZCTUQwYTAwMGFhZDAxMDAwMGFiMDMwMDAwODgwNjAwMDBiMzA3MDAwMDUzMDkwMDAwMDQwYzAwMDAwMTEzMDAwMDVhMTMwMDAwYjUxNDAwMDBjMDE1MDAwMGQ3MWQwMDAwAP/bAIQABQYGCwgLCwsLCw0LCwsNDg4NDQ4ODw0ODg4NDxAQEBEREBAQEA8TEhMPEBETFBQTERMWFhYTFhUVFhkWGRYWEgEFBQUKBwoICQkICwgKCAsKCgkJCgoMCQoJCgkMDQsKCwsKCw0MCwsICwsMDAwNDQwMDQoLCg0MDQ0MExQTExOc/8IAEQgAlgCWAwEiAAIRAQMRAf/EAHgAAAEFAQEAAAAAAAAAAAAAAAQAAgMFBgEHEAABAwIDBQUGBAUFAAAAAAABAAIRAyEEEjEQE0FRYSAicYGRFDKhsdHwBVJiwSMwM0LhFXKSsvERAAEDAwMDBQEBAAAAAAAAAAEAESExQVFhcYGRofAQscHR4fEg/9oADAMBAAIAAwAAAAHT5/tLUvmGhglZYzDRlROkVc9u1v8AC6myGOaTCTFE2R7uDcIj7wflXUBz67OMe7kMddPlLQUUqtMjbZQV8zLAPp/FcbnP3XDbTI2+WJAI0/nWikj1mOu88/kueIs6ouutae4MjzlxQB1stjAWA9DKYaeOyv8AGXcBG4N8eEnJ9gq/OtZBGHb1VihpNhShuI9Eg86Ae71XB0F+7mUmpDJB0JpaqN9IukTNUthfRPo460R09/c4UiKLUVkDI2SPAdL21Kpq5jbfaeUerytryiM6MXZUXVOORFZ87y5VVQcMJz9kBKwcXkxYO2Iy0neDFduAp8zHqW97k/Tcxp13OTBZpvDwWGlDHXZswdlRVO4FimzOc1MpI+UUaNr2mCerQEZjeMzg0+nxJLnxB6PF7SaKGkWnrXZia9nmjQHBh7kGwxoE8W3ipetktgRdXJDQ7yvYKbb1lZs0zzuL17yQytz/AKJ536JNDkdP5uXF3TgAaUbtZpmNAdls3u8TcvG4/hwPDBZI37Owqr2gNDtA3QNuI6p7omlV9hKsoXZwRsc+WCB0oR+bJ5SCpujh4l3qUkbuLX3WcvM7MSmDCqXie9MsAje8rmWiXat1kkq5lorSDzCH1VWy8oXq6S8of6oksbe2qoJKSS3Q3aqO5Xe1Nskl/9oACAEBAAEFAq1feBlYtVU5SahcJgRKplzS9/eoYkHZChQo2QnENWYTCeFWELe5kx4aS8FYchjnPyIDOqNVjRQq5thIAzDa0ysWxU3NajibiQs+ZBiLpCa8MVV4coKwmHJVNrWKE7EBq32Z07HVy1Or51BBp12oVFkbLnyhUyJg3qKBtRaWuqHvU65VWqQHlOdlWBJcalYtLqpJ1TcC9yq4GojDTmDkaBRaFMKyFGVQp3GGe5eytan1MOnBkOdmQxRYqLKr1S/DE1tKit80oVGottQdBfUR7yLY2NflILSnVDLsz24cFOJaqbcww7XU0MW5PquKyJ7CFlhVHwNQbJzig4hBqi7ZCc0EZ7OqWdUDS05ml7iiMq3rgg8lVCUytmVV0qkZXs0rEYcsR1BVOiXJuH3Yr4i5xJQdJa6woOICKOjXBqLtm5phHIxOcxFhcm4YqphwqToDKrqjaz2VE2kqhhNJX4fWyiplqKU8yHJrSi2E3DMrLdZKlWtSW9poOY9ssDcNVaQ3GPaGVG599YX2UamVU6qqFqwlN1c1cA9NpkCpRLlnfQVLFKuZMrDgPGIo7puFoFzH0nUzupThB2FNCw4fOFpVWOxHeJoucmTSNSkY7wV0HPK/D8KWKvmJe7djFuzCoXZa2Hz09jRmOGwrQHUmhB1WaOKqOOIxDqb3YglFgenUL7oLKm4iFXr7xbxjhXqNqiE0AOq/h4J/0qqqX4VWlmHfTT0KYy0mND8Z76o1CVuHvRoZE1lGKhZNWkQ0+9mdTcMcjjAVQquzCq4IYxHFynVysDO7qMzDGiHysNUDUMfAqV8y9qKax1Qlso03Pc7XbTqOasO7erdIsKZULF7Y8J9dr0WUCmmFJKbSTABsdYUj/CqPL3bQsFYErvHZOwlDDQhTCyKIWZYip3GViB2cH7ocplHZdZYRKyytFGzFDt4Mq20KSsyhZlMKZUqoE6x7OFCCKnYDs//aAAgBAwABPwHgnc04rqqjb6QoUKEKQLZuTyW4PNSiiFHJexN4yfOEcPlLpvCqMtyhUqfSUGCIhbkflUqEVRDTcmCjUmYkx980btki5+S3eaE2h1W7hZUHXRQgrdA/p6pmIAETpaQPeVatMH0+qaMyywsx5lZinOzcOgI4J0cSPj9E5oAsqFQMAdrOvj/4s7Zkxx845qq/MZTTCD52HxQqZU+pdU8Jnp5icp1Hh18U/DRTgaj7Kr0dY1Hx/wAqFSw7qnujTinYd1KJvPJEKD0UZtAvZiT9UagLYkA80cRl1HjC9ppn+74FUaDKuZ0RLj5KjRFOYdYrFEEDjCc2Bsa/Ks6BWJ0H6r9I2NcRoYTcU6OafWLlmKz9G+iyqETCzbQp7Ncxl/3DsN7H/9oACAECAAE/AXPcXTMcFS0ylMaJ8VFgNbzHgsPUsJdKzIOWZOxJDy0wALyeXTqhjAeBTW/mtyQvwQsjUE3+/JDFObpA8lVxubIG2J1tP36LD1jMGXFxueAA/dYrEgQMxbqP86oVXvdMzGhhb9/5vgFGYTPupjidVqnsPEzyQpaXAlYnuFsXPA9VSrZJ70EfNZgdQT4oVekLeLLqm5SbIhE8IzdNVuTx9J0VTBbzT+2ZHAz9IQw+SZ+I0QZ5oU5PgjSnjCDS7Vx+So0sukn0+qDXOcLkcxwVemXS3QDTl9kpjCBF+H2ExsJzZTxB00Xkh4LKHpjLI18r7DMP36JuIJff3XKlViJ422VK7Wa8VvhVJItHNAqQqRc3Ur2jghY/shQzaG/Bbl44fJVKz2QJmyqVXP1GipAieCY6TsNJVKjKf6j0VTFl9gAOXFYaZP6bdZ+mxzZ1CxLyyo4NiBHyT6pPGPBNrOH9xXtT+ZRxDnalTKwlEOqMHn6XWXbjWfxX+XyCDZQGyNURr0X4U0F7+jDHqOxjv6j/AC+QX+EAoX//2gAIAQEABj8Cgi4RGoOzp8igDOn2V967DwHTT/xfty/kXUbLOnKpC+yhK72i1gc1doOqPKVoLKPTZPLsyFPHhyUokhR9/cLXKucbBN28UY02XbLT5eagT57HWmUMqA48dhurhSOHBS4BR4I2bHDkoPBHqIX5TshDu6lWtGivsIMHNoeakHSAs3r0X6el1MAz0VuHAIE90Rx5r3f+KzcJXDktYA+7r5rpssb8k02kdR9Vq0ec/L6rvVf+rVl30+He/ZGC42OqAUC7ei7olp9F3j5D6r+0fNe8PVe8PUKb9VfRXuOI5p3CL+fRHkOXYN4jRSUTCnW1ynLQfP1VnellqT57LXujK8V5dk7LjRWbZX1RjvTojBEkqCRCBB8uS18Vd8cfJDK+ylx2AK9QLUHZ5LxBhB7uGo1VrbMx4aILMLjpw7E6ldI2QfsqzVEZSoc8W6yu9A8wu5cnRQOAWYCMvlKO8blceWojZGxw6qY7x+Ozps8tndmecwiHuMDjGqsz43X9P1MoOdAB4M971TSBDtAjJjkgAdJmfFFzmyMuiJ47XLwQI8wiBFm8bK0QmtN4K0QBt4cUbxPFfvovJRll50X3BReLyYaEJ1PPmTC1vxPTkj2Oa8bDxRzjukQZcFl90xfw4FW1LgGp2d3TVX7G8I73Bd5pjkmtAAhNtfx0KgBZ5E8toCHFck7v6ISR6BDLAi+iuAvG5++S+/h9Vpsugfy36qSfihlMbOfNAtdrwVo9VoB5r3m7HEtcZPDwTe44HmvLbw80M0C6lzl3T4ImRZXurFXatIXecPPs+ZVrryGwEzP7Ky+7KJXIIjN8FAE2RnsWKPTbAcuHou9Taeq/p+i6bLr3dhPRGo2zmyPEWRcdT2T2LdjWOyRNj2j/ACuGweHbPY02+PZHPT17ZOyOz//aAAgBAQEBPyEJWxnhxD65RN6kLhyATFVLVDGMuLjT5V4MAloFrUuizwZGkmGYTRgign4NUEfRUZIAu8lpo0puQUZOyzXSLJYw1iEf5BvQEcmQMwZr6CBwY2kPAa/4iHJR+drItUmmqIGdkJyMHEEG7aIu0mEA028wpDEcEHhv63VAaJFxy4pE3D9VKOCErEvjhGRvWIqSYl7NayE11txh3KIRQ6KlqWfhMmQBcIkck40qhoc82fLTCMWIFKxwnz5HB48CI5SzSfkcGG5TL0DozkaPXCIwX0A5Df1AliMdp90aqYZ1ZMueNkVAWtB8ri/CZmoyC7dFIRUgkiGGvunl6HqFOUUbwYKcj+oukS1Gxx3TzSoNyIZ09q3o3LshjGQ1fdEvQuGKIYkm9h7sKIsGSJocxpugDTDnZlmu93RpGvrDbaURiYGkEC1Dyg3MtJIYsOlJ4UWD3nG44T9GL/KG7C0A95A6IhOhDYEyYAdUMEFgSxaz42RndIQU6KFFMmOwBBHB2tlELHBdz7t6Ibc6GUHKLKgawpndCo5yEYArACmEQJHVR2A4JgvuCxCZqqFm48ZEOWEgsDV0H2qsuBD4LDosVFrVnWfjonA1hJ5p4EDc9ExBCe83leEYuIDuDbcNkWoclzpBBWI2IO7nuhBJkCH0d0C7bUAG1qSj0JgAvQir8a0UTwl8tzjR1Elk6BvABxKYtDoeNEELapJBLd5KJbsi0FYrBFtkHlbvVAZMQNaROJOBlEEy5wG7aqVlBolmVAH2WoEYnZXN1z/FXDpxhXRAhlcxqionVYWsBoandShgY2YGnsQiNosqVDgJ8EFoArU1fVAHLeDCvAnqi4howgBwAol5qXdAGmXqhQxK2nKYQSl8VTyDZCcALB5UQujyE4HT4XUH4H6pXL1oMIiSCIi6FuQ3RFpETRtVAyAAy5LdhKZEQIsB0RwYyCTDeWtjRBZp41Jb6k6rJkoeI6Jo7n9PdEQM08nOfpV8KSuNn0q0QqWPIjqjuAByGtvF91ERBFUhpTQfJLAldMjQqyqIwwe4DKhCAJIqsJ4CLS7uXd86KBBDYKNaqGqKHvHTL8tzMiq19VR0TgBCJPoULS9W1TjsahHKNk5BAZ3/AIugCGDvrcjDogHB11+0b0O7BwKfSDIh6zcO6kgnTBoI8KGEwaZocgY3R+cFjygV0BKD3hocBqsHBNimIKHBLVV3IWwg9QyMBAA8zcmPEvVRMh9CpgAwDX8CBwyCckGbsFFgQ0ICSR3NAH0noz6ouk0wsF2Vl1q5wfQx3W6jgZcIGQSBM4Q5sHCIAGCZ3LA0fKBJiBLL/wBBVRUZAEkuvX+Ig4ITDZrzQVKtEiWHt0TnEy5TIQm7Q/YqQaGG5ruUZCJO1X5QjGOEQEO0Gj0RxJrqOzIsIegTSHbKNTEXBE9SmhAHJhy3qighNAhIvc+FAdqTVgdvCrIfwXVQUAaSIvAhspiBYsGPh0NQjzEnIZLVJtWNUyohw3ASGyJmXKAtAOobT9TcoASJTsAPJ/E6NHIYPooObnsotmYQADZ+OhEIHiIMmrOcIWxObuNTVsIxeWA4d77aptCfcohjANANZrVqyYCDjt112RaQTVOIExgIOSyQYIDA1PKBoAe59rOUTAyDFtH+U4Tk4FMg68KC4F5ltNUyRbPcRtnRO8p1LjOnKJgMD7VADrFyowQc1AYQXKcsQXIdMqaAIwXNETJJJmh+04Q5Ilzo9mVhALwH1aOH6dSUb190x7YZsLTGoNLJxQmEOW0hAjKLNQ2QRV0XSSdxEMwz0Q1PqhokMs0KCiAvM/XXZGyLgPlS5Y3I/DoQIjepTrsdlYqSZoAozKugmUChqCPYr2vyiEZZnyKKNQNXwKI5OgIEXtXZSgo5FGFbb5R7XgWAMb2fzVAPonmrQAnOrEEvrDIUou1uQjZNj9qIB6iafiNdOo4PxotdCIMhCQiiOQlj9WhRDipef4iFeGcRDI6qfTQWbDnb5QWgN2c2fZSprQMwfybmSgESACwu/wAIeM5jHKEDAuGZiC3UOisdkJjMQWbDJvQBFbGKjoiBACGxdA9OqCqgwKAFgVFclv8ARVn/AIbqrt8aoparYVmOU8XMnQKjSzeN0eIsKhFUBJk1Jkt9RjPuqgC5/wAAid6hQO3IQGwfZkWvY0on2R54FaQEEUCZAw3l1bkkBpp8Jh4JxCB481RgTmSWQMkKosj/AJLqv2QB46kTT4yBx3+k19JpK6FpTAlmNvkoBYYhU32ynGTyU6C2iO7JBKNjPo/q/ow06fKICo2O9X/E7DQURJJRWLJd7I5Pz05lpIYxaN06527lBwjSVpwCHsoHXS6uiBwYJ/yF2AcVR26JwJdSTgwg6LYyhO67HdkTObr/2gAMAwEBAgEDAQAAEApXwXOhKR4o5nhasEKnQgZu317ALDgXd9KCxiWag0jufEa+ecgNqxm+Evm2oFNrIQThm7w5LEnla0Or44TnUw03Hag844cMIEYwov/aAAgBAwEBPxCPd6DAvA7q5ohny6kN4finqj6YwDhwwUNn0EogqALUw60qCcT0fl6dgbJmQFEkOMng5QJQAQLkn4RS5ZAGd6UQTFVVqO6hGfRBOTGs9dUOogJYBhFdA4TcHPsjCaD2CYs4lcy3qRsE1qIEXhAZFo+c6prNBXZSSE+JeHVYXbr+K6wEjYpj7CtU9VfDI7I4QBHynRPHDKrYOewJDgGD0aSfkGqAYhdY5TsXAwEVrKko6aZjW1UwUAo8bYqvIVFPwHhZMFrJ1JZ2/wAIBDN3YbB6+5STuw1READ57IaBiX82T0rwOtQ2CwQOPknEgIVcSG5COwxUvb+dURHk1i57IEQngAWWhNbMPJ/EGxIqkaLrFg3o2anCmXoaJrUk1TXwTLpG6gv6EXIQuCxTE7bh9Mm92DYh/Q8QpnoPPCcQAS4FJp6Ojgf4H0PCagPQ/wCKRz/j/9oACAECAQE/EMTHZr6REQ3pEHjHx0REkt+IBoVg9fhB4byJJuZci2idmMHIBarX5X0j0x1+oHwWgYuY0kGACXYkEPDVPpvgMgSRA8FaYBGNVuODo9JXk/qg8ibbI1g9DUOOtEP0hK0ATYj9ytQ+jkNJP1EwPoJvsaGU49ADadELKIJfKQlDe9BOBnKW8XTFT6BAb+ShV+jFn6LrUXpGKlHIB03Hmy0T5cJ1Xc0AB/xTh9AbnoBXWhbPctFJUfOukKoE0pGCux6AyH6AGPqk7qLPm9w9AQARgqUZMHB75TIKEzb5XyxPo1bfhOvhUmLME59CFUNXpBj0ltUReKIwkV2j/B0C1hslRMK//9oACAEBAQE/EKzyGkhRNwtdUsRegLFJFSQEaHQc7F/e4pBYGMWAGgZwp6EJu4F0PSQsurkcYfLIZJzG6RJ0LtZXkeReqXwgz8jAyH4+ufRKFD6B9KFA4HVSaCKKMdUUcYLV0576FB8WQd8msWLUVCZGmCEEJP6QkG7WE8CgqnBM1k0aQHIdDATJihUh9i6upMdTMwJQLF8gvFANDJpWocIK6D5QkEkQk9wNg2v6JxBI4SzW3T5AZIjh2qKlS6iCRRpC06FQgHC5wnn3ynZrdyI/KWGXWunVw/cQQIJmCxYr9TTsCDX4aDhQyAOtT6MQCre47ociyjnIeSoikEoDLlkQQAAZrBpd4IEXAHuiRpLYTc8O16DMvAQ2rCRsu6pibIF9AYjVHFUV4AbBbTRsROcAwwgMhNCwCeiYV7AEQrUMRrWMKgyAKCItvkJgssUW99dVgkpiv0Ce+7THtO3wjKXFToVTpCdqtgayYyP0IjPCNB6j5p/a0s7cFTomrz+SHyTNiaiv0PuWbRhEA4K4gCZeSdWUNnZFKIoCfgnMyQt0rdiZaQtTNwFh1zBGEf2GKmnhNkcnyteEZnaoA2GZqJQ2BNZi3Sp0TswAf5oF27qXMCt7mcPWjRAw+rIcvApGLCtxa1v41ARsFIOB66HTRnfxNPYXbVnUT/BxJq2VG6GqA5+RHzMZFd3GWHOBS6BcpNNZbubB1UVoYC3zyAhRIeJgRhHPJLsbN0RB6ZnRBILoReox1NBgqNBZXehzyDgQgsozlfndkkwN1ghGZODTAjE71deIXdO4uijD1SCNYHFDDeBcC0hH5Da4hvgZOaGeIBWzLMm5UHLXMihM8GRpJGAul4QM7jxKa/EKha0GhBIiyBeQAH4TYsITmQhrUKci4gCXUEWZNq9oYyuk3ZEJItlcAUkfFCDTsQkScZsSAMy/qconUNT9J5zH2ryZDN0O0qL7coNXC5Ce/wDVVWWELBa2i32T+LdlqmyKogzmTIajexPP4OPyDfd0PBh7jgU7oozyqwgVflX5GREVr4qsW5ClUs1uoNEHsBtyLka8K5Q7e3IebAMCLGePdtO/sMfMNnhHk1xAIBWFmQBZUdT5TqaPPCAqSwgAUHHZeGGDdfYIsQ2AN+FGSGksU2eCgdGbm7yVApoYGuWQzn+lZMeYnTweyrAHgjd+dsKtedwLLaEdYgDFbt6dkCWzsgI+ndMllNvRkJOx+XlVUslAh9l0AIAHAHCM2RgSY5SiIFR+1cONiLWD3lQhZtaQgMC0GWp/LYZbwXdk245Kwln8We6c9wArSsq4gAEDJJqm/V1FIJ7XnAojwQpmiZ3hCcYMheaDH2hixSivwnK+NI9gv5MUceAV/UCsJsDOMQ8V4XBn7IYJMMwzgRkEVgEVxT8UBozWQ5GM7qF+4ThpubDqk7UY8DwjEYEqgwVAPfCg6WqZRNVInsY7cQp/mHR1KdJmEJCWBb7nYc5ZSLYxlA/wIQS3sSfhCCwsrUgIbkhGJJjxxP4OGdGwnLB4c4MJ2y02MVg6t0wG4FtTsnC1gA3XmeyDJ3ANkcCGqQIGQ9ycQYWgwD2S/wCeMoCB91akISGJy6qiL7Oh4upvtyepaNqCgyIdEDgUwGzNsg0fhTYgorQLj2alE5Bgqgx2ZAMEH5/gisDZQUHQ+0dQQKYLh0VhzqKqhJ/BtTNHuQJnTrLyjHuUtQSLwOpQYRZTmXWnsVGxW9xNELFH2bjeOjJD7Qr2lg/hGgq5xg/zujoq5YPAAFHCUlD73Iq0YxcBBsG5dQctj/SwH75tzb+BWy9BQoZChyStSk1y7ruuEDkSgAECgNarVA7xCB5AjAWlZfEKFwkTWKsZhAjOJWFDZdXhml0f6k7QmwN5nPLxhFwNRAzUE/LqHAQQewHENzBDDWiPxEpM00k4GQAtaKCldVAwCTbqp4qxkgfQioKxZXwQSDZ0FYTq67kw5cBQFOgOnRGbuNl7HgyO6oj6HMAqeYQfZLB9gLciFx09/wBBTdgvXUev6i9TKfSMmLIA3YPBtFGoffWagKlOIDAVI3okGnyk8HuHsiG/hIbsGs0DQPh+z5RGWBgOxWdhciURdknpj2NRX7mtoq6qpu/Kc2xkwpjmPAdCXRQRgQfEBDcXCOtVfnH2gjEFnfO5O1XZRKSmCgUJk6pUn8gBOSbQh3iWqR3BNrAL3mp6/N0VFBFiheG4FE+eQfYyGKbB0yDGgx5VQTehOoZ/dfCdYvUqOlMqp9j5UJ0LlQYjoY3QKZoLXHbY6djRTg+yDolV4/DEV+DPRFaMXDnueyFAidex5IPk5Rk3yXC34EVoaI/aO6ywYXRuRh0RpWgqOrpvSBGBX7b/AGiChboe/KrmWXHh0OUDHlQoU8OyEAZwc88I1me59v0IpRz4ERjcZwTSeBiojRdHT16GC+whDENBIdDcOUADjwTD+rCnh21SjoLna6c1tnPD9E0rPoPQzQtiQvYlq1fxArmuugpGUUTt8M6aIkNuJDxstWWBCmukstYbj3r1AUQ641n9YRMcAXrZ6mgRFNjYSW6NKtBd92t2RNDXG4RuwprCrB4ANnKI0WxC/qBJQQxGg3/SODxGwnEJOqcvtTXx05RLhwzVTKA2+p05rfJ1KbQZYvcPiUc0Rd0KkH3hVhJnoETVHuNQszbMicTPIg0UrceZgxTd2nQougK+jo1A7AdHhdGI0GFgG6oPYyEvAm5qzU0HTlFKHYDMgCWlnMo5Iq5OWNxNMmwSSCAbRqv/2Q==" class="nav-logo-img" alt="G B Construction Inc"></div>
+      <div class="nav-brand-text">
+        <span class="nav-brand-name">G B Construction Inc</span>
+        <span class="nav-brand-tagline">Construction &amp; Design</span>
+      </div>
+    </a>
+    <nav class="nav-links">
+      <a href="#inicio" class="nav-link">Home</a>
+      <a href="#quienes-somos" class="nav-link">About Us</a>
+      <a href="#servicios" class="nav-link">Services</a>
+      <a href="#proyectos" class="nav-link">Projects</a>
+      <a href="#contacto" class="nav-link">Contact</a>
+    </nav>
+    <a href="https://wa.me/5492134890845" target="_blank" rel="noopener" class="btn-nav">Request a Quote</a>
+  </div>
+</header>
+
+<!-- ——— HERO ——— -->
+<section class="hero" id="inicio">
+  <div class="hero-bg"><div class="hero-bg-init">GB</div></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <span class="eyebrow" style="color:var(--primary)">Los Angeles · Professional Construction</span>
+    <h1>Crafting Los Angeles' Finest Luxury Living Spaces</h1>
+    <p class="hero-subtitle">For over two decades, we have brought refined design-build expertise to prestigious residences across Los Angeles. From bespoke outdoor living environments to comprehensive interior renovations, we craft spaces tailored to your lifestyle with uncompromising attention to detail. Let us transform your home into an elevated, timeless sanctuary through our boutique, client-first approach.</p>
+    <div class="hero-actions">
+      <a href="https://wa.me/5492134890845" target="_blank" rel="noopener" class="btn-prim"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M20.5 3.5A11.9 11.9 0 0 0 12 .02C5.4.02.04 5.38.04 11.98c0 2.1.55 4.15 1.6 5.96L0 24l6.2-1.63a11.98 11.98 0 0 0 5.8 1.48h.01c6.6 0 11.97-5.36 11.98-11.96a11.9 11.9 0 0 0-3.5-8.4Z"/></svg> Contact us on WhatsApp</a>
+      <a href="#proyectos" class="btn-ghost-white">
+        See Projects
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ——— STATS STRIP ——— -->
+<div class="stats-strip">
+  <div class="stats-inner">
+    <div><p class="stat-num">50+</p><p class="stat-lbl">Projects Completed</p></div>
+    <div><p class="stat-num">10</p><p class="stat-lbl">Years of Experience</p></div>
+    <div><p class="stat-num">100%</p><p class="stat-lbl">On-Time Delivery</p></div>
+    <div><p class="stat-num">0</p><p class="stat-lbl">Recorded Incidents</p></div>
+  </div>
+</div>
+
+<!-- ——— NUESTRA FILOSOFÍA ——— -->
+<section class="py-section" id="quienes-somos">
+  <div class="section-wrap">
+    <div class="section-heading row">
+      <div>
+        <span class="eyebrow">Our Philosophy</span>
+        <h2>Four Pillars <span style="color:var(--primary)">Non-Negotiables</span></h2>
+      </div>
+      <p>Professionalism, safety, order, and methodology are the foundation of every project — not just ideas, but the concrete way we work every day to ensure each build executes exactly as planned.</p>
+    </div>
+    <div class="pillars">
+      <!-- Pillar 1 -->
+      <div class="pillar">
+        <div class="pillar-num">01</div>
+        <div class="pillar-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2Z"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M12 12v.01"/></svg>
+        </div>
+        <h3>Professionalism</h3>
+        <p>From the quote to the final handover, a qualified professional is always overseeing the job to maintain quality from start to finish.</p>
+      </div>
+      <!-- Pillar 2 -->
+      <div class="pillar">
+        <div class="pillar-num">02</div>
+        <div class="pillar-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3>Safety</h3>
+        <p>Safety is our top priority. We protect everyone on site — from day one through project completion, at every stage.</p>
+      </div>
+      <!-- Pillar 3 -->
+      <div class="pillar">
+        <div class="pillar-num">03</div>
+        <div class="pillar-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        </div>
+        <h3>Order &amp; Cleanliness</h3>
+        <p>A tidy site is an efficient and safe site. We keep every area clean and organized throughout the entire build process.</p>
+      </div>
+      <!-- Pillar 4 -->
+      <div class="pillar">
+        <div class="pillar-num">04</div>
+        <div class="pillar-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 12h6M9 15h4"/></svg>
+        </div>
+        <h3>Modern Construction</h3>
+        <p>We apply BIM methodologies from quote to delivery, integrating digital planning, tracking, and full project traceability at every stage.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ——— SERVICIOS ——— -->
+<section class="services-bg py-section" id="servicios">
+  <div class="section-wrap">
+    <div class="section-heading" style="text-align:center;margin-left:auto;margin-right:auto;max-width:600px">
+      <span class="eyebrow">Our Services</span>
+      <h2>Comprehensive Construction Solutions</h2>
+      <p>We design, plan, and execute every project to the same high standard of quality.</p>
+    </div>
+    <div class="services-grid">
+      <!-- Construcción Residencial -->
+      <a href="https://wa.me/5492134890845" target="_blank" class="svc-card">
+        <div class="svc-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <h3>Residential Construction</h3>
+        <p>Single-family and multi-family homes built to premium standards with a fixed-price contract.</p>
+        <span class="svc-more">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+      </a>
+      <!-- Obras Comerciales -->
+      <a href="https://wa.me/5492134890845" target="_blank" class="svc-card">
+        <div class="svc-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-4 0v2"/><path d="M8 7V5a2 2 0 0 0-4 0v2"/></svg>
+        </div>
+        <h3>Commercial Projects</h3>
+        <p>Retail spaces, offices, and commercial facilities built turnkey — from technical design through final inspection.</p>
+        <span class="svc-more">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+      </a>
+      <!-- Remodeling -->
+      <a href="https://wa.me/5492134890845" target="_blank" class="svc-card">
+        <div class="svc-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+        </div>
+        <h3>Remodeling</h3>
+        <p>Full renovations that add value to existing spaces, with a phased construction plan and minimal disruption.</p>
+        <span class="svc-more">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+      </a>
+      <!-- Additions &amp; Expansions -->
+      <a href="https://wa.me/5492134890845" target="_blank" class="svc-card">
+        <div class="svc-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+        </div>
+        <h3>Additions &amp; Expansions</h3>
+        <p>We add square footage and features without losing architectural character — with dedicated structural analysis and harmonious finishes.</p>
+        <span class="svc-more">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+      </a>
+      <!-- Dirección Técnica -->
+      <a href="https://wa.me/5492134890845" target="_blank" class="svc-card">
+        <div class="svc-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 20h.01M7 20v-4"/><path d="M12 20v-8"/><path d="M17 20V8"/><path d="M22 4v16"/></svg>
+        </div>
+        <h3>Technical Management</h3>
+        <p>Permanent professional oversight throughout the build: quality control, certifications, and trade coordination.</p>
+        <span class="svc-more">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+      </a>
+      <!-- Gestión Integral -->
+      <a href="https://wa.me/5492134890845" target="_blank" class="svc-card">
+        <div class="svc-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="2"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/></svg>
+        </div>
+        <h3>Full Project Management</h3>
+        <p>From concept to final handover — coordinating designers, suppliers, and teams under one single point of contact.</p>
+        <span class="svc-more">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ——— PROYECTOS DESTACADOS ——— -->
+<section class="py-section" id="proyectos">
+  <div class="section-wrap">
+    <div class="section-heading" style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1rem;margin-bottom:3rem">
+      <div>
+        <span class="eyebrow">Featured Projects</span>
+        <h2 style="margin-top:.75rem">Projects that reflect our methodology</h2>
+      </div>
+      <a href="https://wa.me/5492134890845" target="_blank" style="display:inline-flex;align-items:center;gap:.35rem;font-size:.82rem;font-weight:600;color:var(--primary)">
+        See all projects
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+    <div class="projects-grid">
+      <!-- Proyecto 1 -->
+      <div class="proj-card">
+        <div class="proj-img">
+          <img src="https://images.pexels.com/photos/1396122/pexels-photo-1396122.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&dpr=1" alt="Vivienda unifamiliar" loading="lazy">
+          <span class="proj-badge">Completed</span>
+        </div>
+        <div class="proj-body">
+          <p class="proj-meta">Vivienda unifamiliar · Los Angeles</p>
+          <h3>Sky Residence</h3>
+          <p>Two-story home with arched gallery, panoramic terrace, and carefully selected premium materials.</p>
+        </div>
+      </div>
+      <!-- Proyecto 2 -->
+      <div class="proj-card">
+        <div class="proj-img">
+          <img src="https://images.pexels.com/photos/1732414/pexels-photo-1732414.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&dpr=1" alt="Vivienda con amenities" loading="lazy">
+          <span class="proj-badge">Completed</span>
+        </div>
+        <div class="proj-body">
+          <p class="proj-meta">Vivienda + amenities · Los Angeles</p>
+          <h3>Vista Residence</h3>
+          <p>Contemporary residence with infinity pool, outdoor deck, and natural stone finishes.</p>
+        </div>
+      </div>
+      <!-- Proyecto 3 -->
+      <div class="proj-card">
+        <div class="proj-img">
+          <img src="https://images.pexels.com/photos/280229/pexels-photo-280229.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&dpr=1" alt="Vivienda moderna" loading="lazy">
+          <span class="proj-badge">In Progress</span>
+        </div>
+        <div class="proj-body">
+          <p class="proj-meta">Vivienda unifamiliar · Los Angeles</p>
+          <h3>North House</h3>
+          <p>Pure white volumes, cantilevered gallery, and integrated carport. Estimated delivery next quarter.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ——— POR QUÉ ELEGIRNOS ——— -->
+<section class="why-section">
+  <div class="section-wrap">
+    <span class="eyebrow">Why Choose Us?</span>
+    <h2>A great build starts with <span>how it&rsquo;s planned.</span></h2>
+    <div class="advantages">
+      <div class="adv">
+        <div class="adv-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="2"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/></svg>
+        </div>
+        <h3>Professional Planning</h3>
+        <p>Every project starts with a detailed plan and a realistic timeline.</p>
+      </div>
+      <div class="adv">
+        <div class="adv-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 12h6M9 15h4"/></svg>
+        </div>
+        <h3>Modern Methodology</h3>
+        <p>Digital BIM processes that keep the build organized from start to finish.</p>
+      </div>
+      <div class="adv">
+        <div class="adv-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h3>Specialized Team</h3>
+        <p>Skilled professionals and tradespeople with proven expertise in every area.</p>
+      </div>
+      <div class="adv">
+        <div class="adv-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <h3>Full Transparency</h3>
+        <p>Clear reports, open costs, and full traceability at every stage.</p>
+      </div>
+      <div class="adv">
+        <div class="adv-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        </div>
+        <h3>Build Quality</h3>
+        <p>Materials and finishes selected to stand the test of time.</p>
+      </div>
+      <div class="adv">
+        <div class="adv-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <h3>Commitment to Deadlines</h3>
+        <p>We deliver what we promise. Your time is as valuable as ours.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ——— CTA BAND ——— -->
+<section class="cta-band">
+  <div class="cta-glow"></div>
+  <h2>Have a project in mind?</h2>
+  <p>Let&rsquo;s build a solution designed to last.</p>
+  <a href="https://wa.me/5492134890845" target="_blank" rel="noopener" class="btn-contact"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M20.5 3.5A11.9 11.9 0 0 0 12 .02C5.4.02.04 5.38.04 11.98c0 2.1.55 4.15 1.6 5.96L0 24l6.2-1.63a11.98 11.98 0 0 0 5.8 1.48h.01c6.6 0 11.97-5.36 11.98-11.96a11.9 11.9 0 0 0-3.5-8.4Z"/></svg> Contact us on WhatsApp</a>
+</section>
+
+<!-- ——— CONTACT ——— -->
+<section class="contact-section" id="contacto">
+  <div class="contact-inner">
+    <span class="eyebrow" style="display:flex;justify-content:center">Contact</span>
+    <h2>Let's Talk About Your Project</h2>
+    <p>Reach out to discuss your project, request a quote, or schedule a site visit.</p>
+    <div class="contact-meta-row"><span>📞 (213) 489-0845</span>
+<span>📍 Los Angeles</span>
+<span>📱 @greenadvisorinc</span></div>
+  </div>
+</section>
+
+<!-- ——— GALERÍA ——— -->
+
+
+<!-- ——— MAPS ——— -->
+<section class="maps-section">
+  <div class="maps-inner">
+    <div>
+      <div class="maps-eyebrow">Find Us</div>
+      <p class="maps-address">508 S Main St, Los Angeles, CA 90013, EE. UU.</p>
+    </div>
+    <div class="maps-embed-wrap">
+      <iframe src="https://www.google.com/maps?q=508%20S%20Main%20St%2C%20Los%20Angeles%2C%20CA%2090013%2C%20EE.%20UU.&output=embed" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ——— FOOTER ——— -->
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand-name">G B Construction Inc</div>
+      <p class="footer-brand-desc">For over two decades, we have brought refined design-build expertise to prestigious residences across Los Angeles. From bespoke outdoor living environments to comprehensive interior renovations, we craft spaces tailored to your lifestyle with uncompromising attention to detail. Let us transform your home into an elevated, timeless sanctuary through our boutique, client-first approach.</p>
+      <div style="display:flex;gap:.5rem;margin-top:1rem"><a href="https://www.instagram.com/greenadvisorinc/" target="_blank" rel="noopener" class="soc soc-btn"><svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg></a>
+<a href="https://wa.me/5492134890845" target="_blank" rel="noopener" class="soc soc-btn"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M20.5 3.5A11.9 11.9 0 0 0 12 .02C5.4.02.04 5.38.04 11.98c0 2.1.55 4.15 1.6 5.96L0 24l6.2-1.63a11.98 11.98 0 0 0 5.8 1.48h.01c6.6 0 11.97-5.36 11.98-11.96a11.9 11.9 0 0 0-3.5-8.4Z"/></svg></a></div>
+    </div>
+    <div>
+      <h4>Navigation</h4>
+      <div class="footer-links">
+        <a href="#inicio" class="footer-link">Home</a>
+        <a href="#quienes-somos" class="footer-link">About Us</a>
+        <a href="#servicios" class="footer-link">Services</a>
+        <a href="#proyectos" class="footer-link">Projects</a>
+        <a href="#contacto" class="footer-link">Contact</a>
+      </div>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <div class="footer-contact-list">
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5A11.9 11.9 0 0 0 12 .02C5.4.02.04 5.38.04 11.98c0 2.1.55 4.15 1.6 5.96L0 24l6.2-1.63a11.98 11.98 0 0 0 5.8 1.48h.01c6.6 0 11.97-5.36 11.98-11.96a11.9 11.9 0 0 0-3.5-8.4Z"/></svg>
+          <a href="https://wa.me/5492134890845" target="_blank">+54 9 213 4890845</a>
+        </div>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>508 S Main St, Los Angeles, CA 90013, EE. UU.</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-cta-col">
+      <h4>Modern Construction</h4>
+      <p>A new way to build: planned, transparent, and focused on results.</p>
+      <a href="https://wa.me/5492134890845" target="_blank" class="btn-footer-cta">Let's Talk About Your Project</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-bottom-inner">
+      <span>© 2025 G B Construction Inc. All rights reserved.</span>
+      <a href="https://instagram.com/nexoarg_tucuman" target="_blank" rel="noopener">Website by NEXO-ARG</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ——— FAB WhatsApp ——— -->
+<a href="https://wa.me/5492134890845" target="_blank" rel="noopener" class="fab" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5A11.9 11.9 0 0 0 12 .02C5.4.02.04 5.38.04 11.98c0 2.1.55 4.15 1.6 5.96L0 24l6.2-1.63a11.98 11.98 0 0 0 5.8 1.48h.01c6.6 0 11.97-5.36 11.98-11.96a11.9 11.9 0 0 0-3.5-8.4Z"/></svg>
+</a>
+
+<script>
+(function(){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.pillar,.svc-card,.proj-card,.adv,.section-heading').forEach(function(el){el.classList.add('reveal');io.observe(el)});
+})();
+</script>
+
+</body>
+</html>
