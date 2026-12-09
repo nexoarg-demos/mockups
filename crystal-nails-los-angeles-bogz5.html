@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crystal nails — Demo NEXO-ARG</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#642a34;--accent:#ae7978;--bg:#f8f3f4;
+  --ink:#1a1a1a;--bone:#f5f0e8;--taupe:#9b8b7a;--white:#fff;
+  --border:rgba(155,139,122,.25);--radius:4px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bone);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 2.5rem;height:80px;display:flex;align-items:center;justify-content:space-between;transition:all .5s;background:transparent}
+nav.scrolled{background:rgba(26,26,26,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.nav-brand{display:flex;align-items:center;gap:.7rem}
+.nav-logo-img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid var(--bone)}
+.nav-logo-init{width:40px;height:40px;border-radius:50%;background:var(--primary);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:700;flex-shrink:0}
+.nav-name{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;color:var(--bone)}
+.nav-cta{padding:.5rem 1.5rem;background:var(--taupe);color:var(--bone);font-size:.7rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;transition:background .2s}
+.nav-cta:hover{background:var(--ink)}
+/* HERO */
+.hero{padding-top:80px;min-height:100vh;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;background:var(--ink)}
+.hero-left{padding:5rem 3rem 4rem;display:flex;flex-direction:column;justify-content:center}
+.hero-eyebrow{font-size:.65rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--taupe);margin-bottom:1.4rem}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2.4rem,4vw,4rem);line-height:1.1;color:var(--bone);margin-bottom:1.2rem;font-weight:600;font-style:italic}
+.hero-sub{font-size:.93rem;color:rgba(245,240,232,.65);max-width:380px;margin-bottom:2.4rem;line-height:1.9;font-weight:300}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn-dark{display:inline-flex;align-items:center;gap:.6rem;padding:.9rem 2.1rem;background:var(--taupe);color:var(--bone);font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;transition:background .2s}
+.btn-dark:hover{background:var(--bone);color:var(--ink)}
+.btn-ghost-dark{display:inline-flex;align-items:center;gap:.6rem;padding:.9rem 2.1rem;border:1px solid rgba(245,240,232,.3);color:rgba(245,240,232,.7);font-size:.7rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;transition:border-color .2s}
+.btn-ghost-dark:hover{border-color:var(--bone);color:var(--bone)}
+.hero-right{position:relative;overflow:hidden;background:#111}
+.hero-right img{width:100%;height:100%;object-fit:cover;opacity:.8}
+.hero-right-fallback{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:7rem;font-style:italic;color:var(--taupe);opacity:.2}
+/* ABOUT */
+.about{background:var(--bone);padding:5rem 2.5rem}
+.about-inner{max-width:960px;margin:0 auto;display:grid;grid-template-columns:auto 1fr;gap:5rem;align-items:center}
+.about-left{text-align:center}
+.avatar-wrap{width:120px;height:120px;border-radius:4px;overflow:hidden;border:1px solid var(--border);margin:0 auto 1rem;background:var(--white);display:flex;align-items:center;justify-content:center}
+.avatar-wrap img{width:100%;height:100%;object-fit:cover}
+.av-init{font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-style:italic;color:var(--taupe)}
+.city-tag{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--taupe)}
+.soc-row{display:flex;gap:.5rem;justify-content:center;margin-top:.8rem}
+.soc{width:34px;height:34px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--taupe);transition:all .2s}
+.soc:hover{border-color:var(--ink);color:var(--ink)}
+.soc svg{width:14px;height:14px}
+.about-eyebrow{font-size:.65rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--taupe);margin-bottom:1rem}
+.about-title{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,3vw,2.8rem);line-height:1.15;margin-bottom:1rem;color:var(--ink);font-style:italic}
+.about-text{color:var(--taupe);line-height:1.9;font-size:.93rem}
+/* SERVICES */
+.services{background:var(--ink);padding:5rem 2.5rem}
+.services-top{max-width:960px;margin:0 auto 2.5rem;text-align:center}
+.section-eyebrow{font-size:.65rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--taupe);margin-bottom:.7rem}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,3vw,2.8rem);color:var(--bone);line-height:1.15;font-style:italic}
+.services-grid{max-width:960px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:var(--border)}
+.service-card{background:var(--ink);padding:2rem 1.6rem;border:0;transition:background .25s}
+.service-card:hover{background:#222}
+.svc-icon{font-size:1.4rem;margin-bottom:.8rem;opacity:.7}
+.svc-name{font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--bone);margin-bottom:.4rem}
+.svc-desc{font-size:.78rem;color:var(--taupe);line-height:1.7}
+/* GALLERY */
+.gallery{background:var(--bone);padding:5rem 2.5rem}
+.gallery-inner{max-width:960px;margin:0 auto}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:2.5rem}
+.gallery-grid .item:first-child{grid-column:span 2;grid-row:span 2}
+.gallery-item{overflow:hidden;aspect-ratio:1;background:#ddd8d0}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.gallery-item:hover img{transform:scale(1.04)}
+/* CONTACT */
+.contact{background:var(--taupe);color:var(--bone);padding:5rem 2.5rem;text-align:center}
+.contact-eyebrow{font-size:.65rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:rgba(245,240,232,.6);margin-bottom:.8rem}
+.contact-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3.5rem);color:var(--bone);margin-bottom:.6rem;line-height:1.1;font-style:italic}
+.contact-sub{color:rgba(245,240,232,.75);font-size:.93rem;max-width:420px;margin:0 auto 2rem;line-height:1.9}
+.btn-contact{display:inline-flex;align-items:center;gap:.6rem;padding:1rem 2.4rem;background:var(--bone);color:var(--ink);font-weight:700;font-size:.85rem;letter-spacing:.05em;transition:opacity .2s}
+.btn-contact:hover{opacity:.9}
+.contact-meta{margin-top:1.5rem;display:flex;flex-wrap:wrap;justify-content:center;gap:1.5rem;font-size:.78rem;color:rgba(245,240,232,.65)}
+/* MAPS */
+.maps-section{background:var(--white);padding:4rem 2.5rem}
+.maps-inner{max-width:960px;margin:0 auto;display:grid;grid-template-columns:1fr 2fr;gap:3rem;align-items:start}
+.maps-eyebrow{font-size:.65rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--taupe);margin-bottom:.8rem}
+.maps-address{font-size:.93rem;color:var(--ink);line-height:1.7}
+.maps-embed-wrap{border-radius:4px;overflow:hidden;height:280px;border:1px solid var(--border)}
+/* FOOTER */
+footer{background:var(--ink);border-top:1px solid var(--border);padding:1.4rem 2.5rem;display:flex;align-items:center;justify-content:space-between;font-size:.72rem;color:var(--taupe)}
+footer a{color:var(--bone)}
+.fab{position:fixed;bottom:1.5rem;right:1.5rem;z-index:200;width:52px;height:52px;border-radius:50%;background:#25D366;color:#fff;display:none;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,.4)}
+.fab svg{width:26px;height:26px}
+/* STATS */
+.stats-strip{background:var(--ink)}
+.stats-inner{max-width:960px;margin:0 auto;padding:1.8rem 2.5rem;display:grid;grid-template-columns:repeat(4,1fr);text-align:center;border-bottom:1px solid rgba(155,139,122,.2)}
+.stat-item{padding:.75rem;border-right:1px solid rgba(155,139,122,.2)}
+.stat-item:last-child{border-right:none}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:600;font-style:italic;color:var(--bone);line-height:1}
+.stat-lbl{font-size:.64rem;color:var(--taupe);margin-top:.35rem;font-weight:500;text-transform:uppercase;letter-spacing:.12em}
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s cubic-bezier(.16,1,.3,1),transform .6s cubic-bezier(.16,1,.3,1)}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:768px){
+  .hero{grid-template-columns:1fr;min-height:auto}
+  .hero-right{height:55vw;min-height:220px}
+  .hero-left{padding:5.5rem 1.5rem 2.5rem}
+  .about-inner{grid-template-columns:1fr;gap:2rem;text-align:center}
+  .maps-inner{grid-template-columns:1fr}
+  .gallery-grid{grid-template-columns:1fr 1fr}
+  .gallery-grid .item:first-child{grid-column:span 2;grid-row:span 1}
+  footer{flex-direction:column;gap:.5rem;text-align:center}
+  .stats-inner{grid-template-columns:repeat(2,1fr);padding:1.4rem 1.25rem}
+  .fab{display:flex}
+  nav{padding:0 1.2rem}
+}
+</style>
+</head>
+<body>
+<nav id="main-nav">
+  <div class="nav-brand">
+    <img src="data:image/png;base64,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" class="nav-logo-img" alt="Crystal nails">
+    <span class="nav-name">Crystal nails</span>
+  </div>
+  <a href="#contacto" class="nav-cta">Agendar Turno</a>
+</nav>
+<script>
+  const nav = document.getElementById('main-nav');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 12), {passive:true});
+</script>
+
+<section class="hero" id="inicio">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Los Angeles</div>
+    <h1>Elevate Your Style with Custom LA Nail Art</h1>
+    <p class="hero-sub">At Crystal Nails, we believe your hands are a vibrant canvas for self-expression and confidence. Based in Los Angeles, our boutique studio specializes in bespoke nail art, durable extensions, and restorative care tailored to your unique vibe. We are dedicated to providing a relaxed, high-quality experience that keeps your nails looking flawless.</p>
+    <div class="hero-actions">
+      <a href="https://wa.me/940839214" target="_blank" rel="noopener" class="btn-dark"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M20.5 3.5A11.9 11.9 0 0 0 12 .02C5.4.02.04 5.38.04 11.98c0 2.1.55 4.15 1.6 5.96L0 24l6.2-1.63a11.98 11.98 0 0 0 5.8 1.48h.01c6.6 0 11.97-5.36 11.98-11.96a11.9 11.9 0 0 0-3.5-8.4Z"/></svg> Contact us on WhatsApp</a>
+      <a href="#servicios" class="btn-ghost-dark">Ver servicios</a>
+    </div>
+  </div>
+  <div class="hero-right"><img src="data:image/png;base64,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" alt="" loading="lazy"></div>
+</section>
+
+<div class="stats-strip">
+  <div class="stats-inner">
+    <div class="stat-item"><p class="stat-num">200+</p><p class="stat-lbl">Clientas atendidas</p></div>
+    <div class="stat-item"><p class="stat-num">5</p><p class="stat-lbl">Años de experiencia</p></div>
+    <div class="stat-item"><p class="stat-num">30+</p><p class="stat-lbl">Tratamientos</p></div>
+    <div class="stat-item"><p class="stat-num">100%</p><p class="stat-lbl">Productos premium</p></div>
+  </div>
+</div>
+
+<section class="about" id="nosotros">
+  <div class="about-inner">
+    <div class="about-left">
+      <div class="avatar-wrap"><img src="data:image/png;base64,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" alt="CN"></div>
+      <div class="city-tag">Los Angeles</div>
+      <div class="soc-row"><a href="https://www.instagram.com/peachynailart_/" target="_blank" rel="noopener" class="soc soc-btn"><svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg></a>
+<a href="https://wa.me/940839214" target="_blank" rel="noopener" class="soc soc-btn"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M20.5 3.5A11.9 11.9 0 0 0 12 .02C5.4.02.04 5.38.04 11.98c0 2.1.55 4.15 1.6 5.96L0 24l6.2-1.63a11.98 11.98 0 0 0 5.8 1.48h.01c6.6 0 11.97-5.36 11.98-11.96a11.9 11.9 0 0 0-3.5-8.4Z"/></svg></a></div>
+    </div>
+    <div>
+      <div class="about-eyebrow">Quiénes somos</div>
+      <h2 class="about-title">Crystal nails</h2>
+      <p class="about-text">At Crystal Nails, we believe your hands are a vibrant canvas for self-expression and confidence. Based in Los Angeles, our boutique studio specializes in bespoke nail art, durable extensions, and restorative care tailored to your unique vibe. We are dedicated to providing a relaxed, high-quality experience that keeps your nails looking flawless.</p>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="servicios">
+  <div class="services-top">
+    <div class="section-eyebrow">Lo que ofrecemos</div>
+    <h2 class="section-title">Nuestros servicios</h2>
+  </div>
+  <div class="services-grid"><div class="service-card"><div class="svc-icon">⭐</div><div class="svc-name">Custom Gel-X & Acrylic Extensions</div><div class="svc-desc">Servicio profesional con atención personalizada.</div></div>
+<div class="service-card"><div class="svc-icon">🔑</div><div class="svc-name">Hand-Painted 3D Nail Art & Charms</div><div class="svc-desc">Servicio profesional con atención personalizada.</div></div>
+<div class="service-card"><div class="svc-icon">💎</div><div class="svc-name">Structured Builder Gel (BIAB) Manicures</div><div class="svc-desc">Servicio profesional con atención personalizada.</div></div>
+<div class="service-card"><div class="svc-icon">🎯</div><div class="svc-name">Luxury Spa Pedicures with Gel Polish</div><div class="svc-desc">Servicio profesional con atención personalizada.</div></div></div>
+</section>
+
+
+<section class="gallery" id="galeria">
+  <div class="gallery-inner">
+    <div style="text-align:center;margin-bottom:0">
+      <div class="section-eyebrow" style="display:block;font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:.6rem">Nuestra galería</div>
+      <h2 style="font-family:inherit;font-size:clamp(1.5rem,2.5vw,2.3rem);font-weight:700;color:var(--text,var(--white,#111))">Nuestro trabajo</h2>
+    </div>
+    <div class="gallery-grid">
+<div class="gallery-item item"><img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=800&photo_reference=Af18TIoilBZsmv4Z4pyK87x-YZvNjefNiEGD9CrADtd2a9kN9zTSOJQt2OlaaoCnSHiBGf3cmq56IDbFpC9gytFLjiMGjJMTwgwH1yHmNNpYCvVhzhIBj61SdIa-pzUCkBevdz0Ms8xkEWBWVewrUH_5DPh54yjQkzPrlBXV2OW0K-2cg1Q7kEGY7kBcRtY5P5tRUzML-DZo1UV8OMTwr7csU_L_Ha9tP9-w3EZUejHFMgftXIhNkdF-yAlvEQn5VSFTOudbJg84Q9l4sLBFWN50N-O8toOgTsiTzBBCZAS2MKpfAzvD7EC05g_RYBx02B7AgXrPMm6YYXB7cw1DDJ-k5zxzeaNQGZiEYJ3hJ1E_9Cee9BgXwcf3fzT_npGXDkzYcvl5VG62PIm56J0a8B87AHeEkw6wX9DeoFfr7cy4ptp_oA&key=AIzaSyD3j_Hiu79CXK7Y2WOScaclx05wFy0dpp0" alt="" loading="lazy"></div>
+<div class="gallery-item"><img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=800&photo_reference=Af18TIo1-encbebUbaOqj4WA1_pDPVWtupasaUATP44NnFSjHefZ_RN0OdhSs3bRrwz7nmpZ-0W86rDMY39OFMpwf6rqhNb2obn6F3u9WGLf09A4KBlzfcCly_9GsTKFJinxMp55g-bLQzzRGB6eTS1agth8ZFX2dVK6IGy-fkjgdkhoDNmRWfXOCmszKGs2x8pXsA7mmYwYmugrZlAjpDx0IVJMfVfMCHRw0ew55Z-anXDJjotVHlJXLnDewO7ttHUUXeHDZH6MvuoZl5b-tfOfRAg3o4B9kB9o6ahaOFgkeByjC2LvYMRZ8TZ73Oj4Qhj_vlbGcZSva8c2MCUdGuScykMfMeCh8KSis976Ade3x5ZOSJj06NZIIQL-j4qfbGq3F6rfe1ZBHmMvnG-GVv11TmIOSMHwZoaYiUpI59Qfkq1zog&key=AIzaSyD3j_Hiu79CXK7Y2WOScaclx05wFy0dpp0" alt="" loading="lazy"></div>
+<div class="gallery-item"><img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=800&photo_reference=Af18TIo9QrMqNQloidGkJwI_XN_U82fpq9g548cOgIau67uwsJvK3OlVhwAhZlr-0CHYAbudgwfnlHzL8jaqy53vck5mgZYXAZQLgvRJxoqzxBzFGOWXc4ZPHR3ju-l9WQ2uXW3hMxMRD0XnvWIwsdBY8RQoAg6Eklsogf_VdztAOTvTsHdpRojdjr7FYKWliE7HTFnbUhpYNN94z0bU1JBPv841jcFZI5190VDQtmh4A874HQhdTKsAuf_-jHKCjCoai52ol7nQdgHIrdI7aJf5Qzp0PtEBg4wQOscJ5-kNtgbgBuq7cGDVsSYbQu8mcAp6F8ShUmarUKNVU9tI8MC8DQ633s-3zqDlG79teLiaSIWzhrSS3p83GN0dNGqmS60ivsIjfURkwvc0iL4gkDrbkXk-UKc-Zq8RHMlDoxZrP7DD&key=AIzaSyD3j_Hiu79CXK7Y2WOScaclx05wFy0dpp0" alt="" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="contact" id="contacto">
+  <div class="contact-eyebrow">Contacto</div>
+  <h2 class="contact-title">Agendá tu turno</h2>
+  <p class="contact-sub">Escribinos para consultar disponibilidad y precios.</p>
+  <a href="https://wa.me/940839214" target="_blank" rel="noopener" class="btn-contact"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M20.5 3.5A11.9 11.9 0 0 0 12 .02C5.4.02.04 5.38.04 11.98c0 2.1.55 4.15 1.6 5.96L0 24l6.2-1.63a11.98 11.98 0 0 0 5.8 1.48h.01c6.6 0 11.97-5.36 11.98-11.96a11.9 11.9 0 0 0-3.5-8.4Z"/></svg> Contact us on WhatsApp</a>
+  <div class="contact-meta"><span>📞 9 4083 9214</span>
+<span>📍 Los Angeles</span>
+<span>📱 @peachynailart_</span></div>
+</section>
+
+<section class="maps-section">
+  <div class="maps-inner">
+    <div>
+      <div class="maps-eyebrow">Find Us</div>
+      <p class="maps-address">4430000 Los Angeles, Los Ángeles, Bío Bío, Chile</p>
+    </div>
+    <div class="maps-embed-wrap">
+      <iframe src="https://www.google.com/maps?q=4430000%20Los%20Angeles%2C%20Los%20%C3%81ngeles%2C%20B%C3%ADo%20B%C3%ADo%2C%20Chile&output=embed" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>Demo creada por <a href="https://instagram.com/nexoarg_tucuman" target="_blank">NEXO-ARG</a></span>
+  <a href="https://instagram.com/nexoarg_tucuman" target="_blank">@nexoarg_tucuman</a>
+</footer>
+<a href="https://wa.me/940839214" target="_blank" rel="noopener" class="fab" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5A11.9 11.9 0 0 0 12 .02C5.4.02.04 5.38.04 11.98c0 2.1.55 4.15 1.6 5.96L0 24l6.2-1.63a11.98 11.98 0 0 0 5.8 1.48h.01c6.6 0 11.97-5.36 11.98-11.96a11.9 11.9 0 0 0-3.5-8.4Z"/></svg>
+</a>
+<script>
+(function(){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.service-card,.gallery-item').forEach(function(el){el.classList.add('reveal');io.observe(el)});
+})();
+</script>
+</body>
+</html>
