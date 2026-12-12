@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CMR Construction Group — Professional Construction</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+/* ——— Design tokens ——— */
+:root{
+  --primary:#392615;
+  --bg:#fafafa;
+  --ink:#1e2229;
+  --surface:#f4f4f6;
+  --card:#ffffff;
+  --border:#e5e7eb;
+  --muted:#6b7280;
+  --fg:#1e2229;
+  --radius:8px;
+  --tr:220ms ease;
+  --shadow-elegant:0 20px 60px -20px rgba(30,34,41,.25);
+  --shadow-glow:0 0 0 1px color-mix(in srgb,var(--primary) 15%,transparent),0 20px 50px -15px color-mix(in srgb,var(--primary) 35%,transparent);
+  --font:'Plus Jakarta Sans',system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--fg);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+h1,h2,h3,h4{font-family:var(--font);letter-spacing:-.02em}
+
+/* ——— EYEBROW ——— */
+.eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-size:.7rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--primary)}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor;display:inline-block;flex-shrink:0}
+
+/* ——— NAVBAR ——— */
+.navbar{position:sticky;top:0;z-index:100;border-bottom:1px solid rgba(229,231,235,.7);background:rgba(250,250,250,.88);backdrop-filter:blur(12px)}
+.navbar-inner{max-width:1280px;margin:0 auto;padding:0 2.5rem;height:80px;display:flex;align-items:center;justify-content:space-between}
+.nav-brand{display:flex;align-items:center;gap:.75rem}
+.nav-brand-icon{width:40px;height:40px;border-radius:var(--radius);background:var(--ink);display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden}
+.nav-brand-icon img{width:100%;height:100%;object-fit:cover;border-radius:4px}
+.nav-brand-icon-init{color:#fff;font-size:.85rem;font-weight:900}
+.nav-brand-text{display:flex;flex-direction:column;line-height:1}
+.nav-brand-name{font-size:.9rem;font-weight:700;letter-spacing:.04em}
+.nav-brand-tagline{font-size:.6rem;font-weight:600;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+.nav-links{display:none;align-items:center;gap:2rem}
+@media(min-width:1024px){.nav-links{display:flex}}
+.nav-link{font-size:.85rem;font-weight:500;color:rgba(30,34,41,.75);transition:color var(--tr)}
+.nav-link:hover{color:var(--primary)}
+.btn-nav{display:none;padding:.6rem 1.4rem;background:var(--primary);color:#fff;border-radius:var(--radius);font-size:.82rem;font-weight:600;transition:transform var(--tr);box-shadow:var(--shadow-glow)}
+.btn-nav:hover{transform:translateY(-1px)}
+@media(min-width:1024px){.btn-nav{display:inline-flex}}
+
+/* ——— HERO ——— */
+.hero{position:relative;overflow:hidden;min-height:88vh;display:flex;align-items:center}
+.hero-bg{position:absolute;inset:0;overflow:hidden}
+.hero-bg img{width:100%;height:100%;object-fit:cover}
+.hero-bg-init,.hero-bg .hero-initials{width:100%;height:100%;background:linear-gradient(135deg,#111827 0%,#1f2a40 100%);display:flex;align-items:center;justify-content:center;font-family:var(--font);font-size:min(22rem,32vw);color:rgba(255,255,255,.04);font-weight:800;letter-spacing:-.05em}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(30,34,41,.93) 0%,rgba(17,24,39,.72) 60%,color-mix(in srgb,var(--primary) 45%,transparent) 100%)}
+.hero-content{position:relative;z-index:1;max-width:1280px;width:100%;margin:0 auto;padding:7rem 2.5rem 5rem}
+.hero h1{margin-top:1.25rem;font-size:clamp(2.5rem,6vw,4.5rem);font-weight:900;line-height:1.03;color:#fff;max-width:900px}
+.hero h1 span{color:var(--secondary)}
+.hero-subtitle{margin-top:1.5rem;font-size:clamp(1rem,1.5vw,1.25rem);font-weight:500;color:rgba(255,255,255,.95);max-width:600px}
+.hero-desc{margin-top:.75rem;font-size:.95rem;color:rgba(255,255,255,.72);max-width:580px;line-height:1.75}
+.hero-actions{margin-top:2.5rem;display:flex;flex-wrap:wrap;gap:1rem}
+.btn-primary{display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 1.75rem;background:var(--primary);color:#fff;border-radius:var(--radius);font-size:.85rem;font-weight:600;box-shadow:var(--shadow-glow);transition:transform var(--tr)}
+.btn-primary:hover{transform:translateY(-2px)}
+.btn-ghost-white{display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 1.75rem;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.06);color:#fff;border-radius:var(--radius);font-size:.85rem;font-weight:600;backdrop-filter:blur(4px);transition:background var(--tr)}
+.btn-ghost-white:hover{background:rgba(255,255,255,.14)}
+
+/* ——— TRUST BAR ——— */
+.trust-bar{background:var(--ink);padding:1.5rem 2.5rem}
+.trust-inner{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem}
+@media(min-width:768px){.trust-inner{grid-template-columns:repeat(4,1fr)}}
+.trust-item{display:flex;align-items:center;gap:.75rem;color:#fff}
+.trust-item svg{width:22px;height:22px;flex-shrink:0;color:var(--secondary)}
+.trust-item span{font-size:.82rem;font-weight:600;letter-spacing:.03em}
+
+/* ——— SECTION CONTAINERS ——— */
+.section-wrap{max-width:1280px;margin:0 auto;padding:0 2.5rem}
+.py-section{padding:5rem 0}
+@media(min-width:768px){.py-section{padding:7rem 0}}
+.section-heading{margin-bottom:3.5rem}
+.section-heading h2{margin-top:1rem;font-size:clamp(1.75rem,3vw,2.75rem);font-weight:700}
+.section-heading p{margin-top:1rem;font-size:.95rem;color:var(--muted);line-height:1.75;max-width:580px}
+
+/* ——— SERVICES ——— */
+.services-bg{background:color-mix(in srgb,var(--surface) 50%,white)}
+.services-grid{display:grid;gap:1.5rem}
+@media(min-width:768px){.services-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.services-grid{grid-template-columns:repeat(3,1fr)}}
+.svc-card{border:1px solid var(--border);border-radius:calc(var(--radius)+4px);background:var(--card);padding:1.75rem;transition:transform var(--tr),border-color var(--tr),box-shadow var(--tr)}
+.svc-card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--primary) 40%,transparent);box-shadow:var(--shadow-elegant)}
+.svc-icon{width:48px;height:48px;border-radius:var(--radius);background:var(--ink);color:var(--primary);display:flex;align-items:center;justify-content:center}
+.svc-icon svg{width:24px;height:24px}
+.svc-card h3{margin-top:1.25rem;font-size:1rem;font-weight:700}
+.svc-card p{margin-top:.5rem;font-size:.82rem;color:var(--muted);line-height:1.7}
+.svc-more{margin-top:1.25rem;display:inline-flex;align-items:center;gap:.25rem;font-size:.82rem;font-weight:600;color:var(--primary);opacity:0;transition:opacity var(--tr)}
+.svc-card:hover .svc-more{opacity:1}
+
+/* ——— PROJECTS GRID ——— */
+.projects-grid{display:grid;gap:2rem}
+@media(min-width:768px){.projects-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.projects-grid{grid-template-columns:repeat(3,1fr)}}
+.proj-card{border:1px solid var(--border);border-radius:calc(var(--radius)+4px);background:var(--card);overflow:hidden;transition:transform var(--tr),box-shadow var(--tr)}
+.proj-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-elegant)}
+.proj-img{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--surface)}
+.proj-img img{width:100%;height:100%;object-fit:cover;transition:transform 700ms}
+.proj-card:hover .proj-img img{transform:scale(1.04)}
+.proj-badge{position:absolute;top:1rem;left:1rem;background:var(--primary);color:#fff;font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.3rem .7rem;border-radius:30px}
+.proj-body{padding:1.5rem}
+.proj-meta{font-size:.75rem;font-weight:600;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.proj-body h3{margin-top:.4rem;font-size:1rem;font-weight:700}
+.proj-body p{margin-top:.4rem;font-size:.82rem;color:var(--muted);line-height:1.6}
+.illustrative-note{font-size:.72rem;color:var(--muted);margin-bottom:1.5rem;display:flex;align-items:center;gap:.35rem}
+
+/* ——— WHY CHOOSE US ——— */
+.why-section{background:var(--ink);padding:5rem 0;color:#fff}
+@media(min-width:768px){.why-section{padding:7rem 0}}
+.why-section .eyebrow{color:var(--primary)}
+.why-section h2{margin-top:1rem;font-size:clamp(1.75rem,3vw,2.75rem);font-weight:700;color:#fff;max-width:700px}
+.why-section h2 span{color:var(--primary)}
+.advantages{display:grid;gap:2rem;margin-top:3.5rem}
+@media(min-width:640px){.advantages{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.advantages{grid-template-columns:repeat(3,1fr)}}
+.adv{display:flex;flex-direction:column;gap:.6rem}
+.adv-icon{width:44px;height:44px;border-radius:var(--radius);background:color-mix(in srgb,var(--primary) 15%,transparent);color:var(--primary);display:flex;align-items:center;justify-content:center}
+.adv-icon svg{width:22px;height:22px}
+.adv h3{font-size:.95rem;font-weight:700;color:#fff}
+.adv p{font-size:.82rem;color:rgba(255,255,255,.65);line-height:1.7}
+
+/* ——— PROCESS ——— */
+.process-steps{display:grid;gap:2rem;margin-top:2.5rem}
+@media(min-width:768px){.process-steps{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.process-steps{grid-template-columns:repeat(4,1fr);position:relative}}
+.process-step{position:relative;padding:2rem;border:1px solid var(--border);border-radius:calc(var(--radius)+4px);background:var(--card);transition:transform var(--tr),box-shadow var(--tr)}
+.process-step:hover{transform:translateY(-4px);box-shadow:var(--shadow-elegant)}
+.process-num{font-size:3.5rem;font-weight:900;color:color-mix(in srgb,var(--primary) 12%,transparent);line-height:1;margin-bottom:1rem}
+.process-content h3{font-size:1rem;font-weight:700}
+.process-content p{margin-top:.5rem;font-size:.82rem;color:var(--muted);line-height:1.7}
+.process-connector{display:none}
+@media(min-width:1024px){
+  .process-connector{display:block;position:absolute;top:50%;right:-1.1rem;width:2.2rem;height:2px;background:var(--border);z-index:1}
+  .process-step:last-child .process-connector{display:none}
+}
+
+/* ——— GOOGLE RATING ——— */
+.rating-section{padding:4rem 0;background:color-mix(in srgb,var(--primary) 6%,white)}
+.rating-inner{max-width:1280px;margin:0 auto;padding:0 2.5rem;display:flex;flex-wrap:wrap;align-items:center;gap:3rem}
+.rating-badge{flex-shrink:0;text-align:center;padding:2rem 2.5rem;background:var(--card);border-radius:calc(var(--radius)+4px);border:1px solid var(--border);box-shadow:var(--shadow-elegant)}
+.rating-score{font-size:4rem;font-weight:900;color:var(--primary);line-height:1}
+.rating-stars{font-size:1.5rem;color:#f59e0b;margin:.4rem 0}
+.rating-source{font-size:.75rem;color:var(--muted);font-weight:600}
+.rating-text{flex:1;min-width:220px}
+.rating-text h2{font-size:clamp(1.5rem,2.5vw,2rem);font-weight:700;margin-top:.75rem}
+.rating-text p{margin-top:.75rem;font-size:.95rem;color:var(--muted);line-height:1.75}
+
+/* ——— SERVICE AREAS ——— */
+.service-areas{background:var(--surface)}
+
+/* ——— FAQ ——— */
+.faq-list{display:flex;flex-direction:column;gap:.75rem;max-width:800px;margin:0 auto}
+.faq-item{border:1px solid var(--border);border-radius:calc(var(--radius)+4px);background:var(--card);overflow:hidden;transition:border-color var(--tr)}
+.faq-item[open]{border-color:color-mix(in srgb,var(--primary) 40%,transparent)}
+.faq-q{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.25rem 1.5rem;cursor:pointer;font-size:.95rem;font-weight:600;list-style:none;user-select:none}
+.faq-q::-webkit-details-marker{display:none}
+.faq-icon{width:18px;height:18px;flex-shrink:0;color:var(--muted);transition:transform var(--tr)}
+.faq-item[open] .faq-icon{transform:rotate(180deg)}
+.faq-a{padding:0 1.5rem 1.25rem}
+.faq-a p{font-size:.88rem;color:var(--muted);line-height:1.75}
+
+/* ——— ESTIMATE FORM ——— */
+.estimate-section{padding:5rem 0;background:color-mix(in srgb,var(--primary) 4%,white)}
+@media(min-width:768px){.estimate-section{padding:7rem 0}}
+.estimate-inner{max-width:720px;margin:0 auto;padding:0 2.5rem}
+.estimate-heading{text-align:center;margin-bottom:3rem}
+.estimate-heading h2{margin-top:.75rem;font-size:clamp(1.75rem,3vw,2.5rem);font-weight:700}
+.estimate-heading p{margin-top:.75rem;font-size:.95rem;color:var(--muted)}
+.estimate-card{background:var(--card);border:1px solid var(--border);border-radius:calc(var(--radius)+8px);padding:2.5rem;box-shadow:var(--shadow-elegant)}
+.form-progress{display:flex;align-items:center;gap:.5rem;margin-bottom:2rem}
+.prog-step{flex:1;height:4px;border-radius:2px;background:var(--border);transition:background var(--tr)}
+.prog-step.active{background:var(--primary)}
+.form-step-label{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:1.5rem}
+.form-step{display:none}
+.form-step.active{display:block}
+.form-fields{display:grid;gap:1.25rem}
+.form-row{display:grid;gap:1.25rem}
+@media(min-width:600px){.form-row.two{grid-template-columns:1fr 1fr}}
+.form-group{display:flex;flex-direction:column;gap:.5rem}
+.form-label{font-size:.82rem;font-weight:600;color:var(--fg)}
+.form-input,.form-select,.form-textarea{padding:.75rem 1rem;border:1px solid var(--border);border-radius:var(--radius);font-family:var(--font);font-size:.88rem;color:var(--fg);background:var(--bg);transition:border-color var(--tr)}
+.form-input:focus,.form-select:focus,.form-textarea:focus{outline:none;border-color:var(--primary)}
+.form-textarea{resize:vertical;min-height:100px}
+.form-nav{display:flex;justify-content:space-between;align-items:center;margin-top:2rem;gap:1rem}
+.btn-form-next{flex:1;padding:.85rem 1.5rem;background:var(--primary);color:#fff;border:none;border-radius:var(--radius);font-family:var(--font);font-size:.88rem;font-weight:600;cursor:pointer;box-shadow:var(--shadow-glow);transition:transform var(--tr)}
+.btn-form-next:hover{transform:translateY(-1px)}
+.btn-form-back{padding:.85rem 1.5rem;background:transparent;color:var(--muted);border:1px solid var(--border);border-radius:var(--radius);font-family:var(--font);font-size:.88rem;font-weight:600;cursor:pointer;transition:border-color var(--tr)}
+.btn-form-back:hover{border-color:var(--fg);color:var(--fg)}
+.form-thanks{display:none;text-align:center;padding:1rem 0}
+.form-thanks-icon{font-size:3rem;margin-bottom:1rem}
+.form-thanks h3{font-size:1.4rem;font-weight:700}
+.form-thanks p{margin-top:.75rem;font-size:.88rem;color:var(--muted)}
+.btn-thanks-wa{display:inline-flex;align-items:center;gap:.5rem;margin-top:1.5rem;padding:.9rem 1.75rem;background:var(--primary);color:#fff;border-radius:var(--radius);font-size:.85rem;font-weight:600;box-shadow:var(--shadow-glow);transition:transform var(--tr)}
+.btn-thanks-wa:hover{transform:translateY(-2px)}
+
+/* ——— CTA BAND ——— */
+.cta-band{position:relative;overflow:hidden;padding:5rem 2.5rem;background:var(--ink);text-align:center}
+.cta-glow{position:absolute;width:600px;height:600px;border-radius:50%;background:color-mix(in srgb,var(--primary) 18%,transparent);filter:blur(80px);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+.cta-band h2{position:relative;font-size:clamp(1.75rem,3.5vw,2.75rem);font-weight:700;color:#fff;max-width:700px;margin:0 auto}
+.cta-band p{position:relative;margin-top:1rem;font-size:.95rem;color:rgba(255,255,255,.75);max-width:500px;margin-left:auto;margin-right:auto}
+.btn-contact{position:relative;display:inline-flex;align-items:center;gap:.5rem;margin-top:2rem;padding:1rem 2rem;background:var(--primary);color:#fff;border-radius:var(--radius);font-size:.9rem;font-weight:600;box-shadow:var(--shadow-glow);transition:transform var(--tr)}
+.btn-contact:hover{transform:translateY(-2px)}
+
+/* ——— CONTACT ——— */
+.contact-section{padding:5rem 0}
+@media(min-width:768px){.contact-section{padding:7rem 0}}
+.contact-inner{max-width:680px;margin:0 auto;padding:0 2.5rem;text-align:center}
+.contact-inner h2{margin-top:.75rem;font-size:clamp(1.75rem,3vw,2.5rem);font-weight:700}
+.contact-inner p{margin-top:1rem;font-size:.95rem;color:var(--muted);line-height:1.75}
+.contact-meta-row{margin-top:2rem;display:flex;flex-wrap:wrap;justify-content:center;gap:1.25rem}
+.contact-meta-row span{font-size:.88rem;font-weight:500;color:var(--muted)}
+
+/* ——— FOOTER ——— */
+.site-footer{background:var(--ink);color:rgba(255,255,255,.75);padding:5rem 2.5rem 2rem}
+.footer-grid{max-width:1280px;margin:0 auto;display:grid;gap:3rem}
+@media(min-width:768px){.footer-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.footer-grid{grid-template-columns:1.5fr 1fr 1fr 1.2fr}}
+.footer-brand-name{font-size:1.1rem;font-weight:700;color:#fff;letter-spacing:.02em}
+.footer-brand-desc{margin-top:.75rem;font-size:.82rem;line-height:1.75;max-width:260px}
+.site-footer h4{font-size:.78rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:1.25rem}
+.footer-links{display:flex;flex-direction:column;gap:.6rem}
+.footer-link{font-size:.85rem;transition:color var(--tr)}
+.footer-link:hover{color:#fff}
+.footer-contact-list{display:flex;flex-direction:column;gap:.75rem}
+.footer-contact-item{display:flex;align-items:center;gap:.6rem;font-size:.82rem}
+.footer-contact-item svg{width:14px;height:14px;flex-shrink:0;color:var(--primary)}
+.footer-cta-col p{font-size:.82rem;line-height:1.75;margin-bottom:1.25rem}
+.btn-footer-cta{display:inline-flex;padding:.75rem 1.5rem;background:var(--primary);color:#fff;border-radius:var(--radius);font-size:.82rem;font-weight:600;transition:transform var(--tr)}
+.btn-footer-cta:hover{transform:translateY(-1px)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.08);margin-top:3rem;padding-top:2rem}
+.footer-bottom-inner{max-width:1280px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;font-size:.78rem;color:rgba(255,255,255,.4)}
+.footer-bottom-inner a{color:rgba(255,255,255,.4);transition:color var(--tr)}
+.footer-bottom-inner a:hover{color:rgba(255,255,255,.8)}
+.soc-btn{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:var(--radius);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.65);transition:border-color var(--tr),color var(--tr)}
+.soc-btn:hover{border-color:var(--primary);color:var(--primary)}
+
+/* ——— GALLERY ——— */
+.gallery{padding:5rem 0;background:var(--surface)}
+.gallery-inner{max-width:1280px;margin:0 auto;padding:0 2.5rem}
+.gallery-grid{display:grid;gap:1rem;margin-top:2.5rem;grid-template-columns:repeat(2,1fr)}
+@media(min-width:768px){.gallery-grid{grid-template-columns:repeat(3,1fr)}}
+.gallery-item{border-radius:calc(var(--radius)+2px);overflow:hidden;aspect-ratio:1;background:var(--border)}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform 600ms}
+.gallery-item:hover img{transform:scale(1.05)}
+.gallery-item.item{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+
+/* ——— MAPS ——— */
+.maps-section{background:var(--surface);border-top:1px solid var(--border)}
+.maps-inner{max-width:1280px;margin:0 auto;padding:3rem 2.5rem;display:grid;gap:2rem}
+@media(min-width:768px){.maps-inner{grid-template-columns:1fr 2fr;align-items:center}}
+.maps-eyebrow{font-size:.7rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--primary);margin-bottom:.5rem}
+.maps-address{font-size:.9rem;color:var(--muted)}
+.maps-embed-wrap{height:300px;border-radius:calc(var(--radius)+4px);overflow:hidden;border:1px solid var(--border)}
+
+/* ——— FAB ——— */
+.fab{position:fixed;bottom:1.75rem;right:1.75rem;z-index:999;width:52px;height:52px;border-radius:50%;background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,.45);transition:transform var(--tr)}
+.fab:hover{transform:scale(1.1)}
+.fab svg{width:26px;height:26px}
+
+/* ——— REVEAL ——— */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity 600ms ease,transform 600ms ease}
+.reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<!-- ——— NAVBAR ——— -->
+<nav class="navbar">
+  <div class="navbar-inner">
+    <div class="nav-brand">
+      <div class="nav-brand-icon"><img src="data:image/png;base64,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" class="nav-logo-img" alt="CMR Construction Group"></div>
+      <div class="nav-brand-text">
+        <span class="nav-brand-name">CMR Construction Group</span>
+        <span class="nav-brand-tagline">Professional Construction</span>
+      </div>
+    </div>
+    <div class="nav-links">
+      <a href="#home" class="nav-link">Home</a>
+      <a href="#services" class="nav-link">Services</a>
+      <a href="#projects" class="nav-link">Projects</a>
+      <a href="#about" class="nav-link">About</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </div>
+    <a href="#estimate" class="btn-nav">Get a Free Estimate</a>
+  </div>
+</nav>
+
+<!-- ——— HERO ——— -->
+<section class="hero" id="home">
+  <div class="hero-bg"><img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=800&photo_reference=Af18TIpbQ5HAAA1df_0CHDSoF5Huk6H-QkScJPuFRft4F7KvDFtPknAhsVlgoOSZMvt7OxiY353xvTCfZoXD-yirjrAstrrFqkrPXEE4S1br6d0IxI8xQsXj7efSmqyNsCCChwlllulcKINr6xa7BaTqXN_mKYuSfj3vL7JwYsHmomsO5nJHgTE3Y4JGGs13p0WDYhTbG90NDQ6jkLaaMq-IGNfw7EhSw5EaNONhQcfnzKi3FsQf9NyKMKyuyq_19FfglsDvRPFhhb5pUFP8KJ9SEeXyhDBGIlqxxBozTIu3QcUOxzJlyVNS_4z4SGInyJN-EfWtLY16v9fqf5wvOpPxOTaJRTTWHQ-QWbq3dISYKYhefUbk_IfOY2KvvrA-y8OqdEhkAlAIoDoRcBxAGflLMnjT_dhajfWorvUEek_YEci_Tw&key=AIzaSyD3j_Hiu79CXK7Y2WOScaclx05wFy0dpp0" alt="" loading="lazy"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <span class="eyebrow" style="color:rgba(255,255,255,.75)">Miami · Professional Contractors</span>
+    <h1>Premier Home and Office Renovations in Miami</h1>
+    <p class="hero-subtitle">At CMR Construction Group, we deliver dependable residential and commercial remodeling services across the greater Miami area. We work closely with homeowners and business owners to transform their properties with custom renovations, practical design consulting, and dedicated craftsmanship. Our hands-on approach ensures every home improvement or office buildout is completed to the highest standards of quality and professionalism.</p>
+    <div class="hero-actions">
+      <a href="#estimate" class="btn-primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="2"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/></svg>
+        Get a Free Estimate
+      </a>
+      <a href="#projects" class="btn-ghost-white">
+        View Our Work
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ——— TRUST BAR ——— -->
+<div class="trust-bar"><div class="trust-inner">
+<div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>Licensed & Insured</span></div>
+<div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span>5.0 Rated Customer Satisfaction</span></div>
+<div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>Hands-On Owner Supervision</span></div>
+<div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Residential & Commercial Expertise</span></div>
+</div></div>
+
+<!-- ——— SERVICES ——— -->
+<section class="services-bg py-section" id="services">
+  <div class="section-wrap">
+    <div class="section-heading" style="text-align:center;margin-left:auto;margin-right:auto;max-width:600px">
+      <span class="eyebrow">Our Services</span>
+      <h2>What We Build</h2>
+      <p>From new construction to full renovations, we bring skill and care to every project.</p>
+    </div>
+    <div class="services-grid">
+      <div class="svc-card"><div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div><h3>Full Home Renovations</h3><p>Expert service delivered with quality craftsmanship and clear communication from start to finish.</p><span class="svc-more">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></div>
+<div class="svc-card"><div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-4 0v2"/><path d="M8 7V5a2 2 0 0 0-4 0v2"/></svg></div><h3>Office & Commercial Remodeling</h3><p>Expert service delivered with quality craftsmanship and clear communication from start to finish.</p><span class="svc-more">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></div>
+<div class="svc-card"><div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div><h3>Kitchen Remodeling</h3><p>Expert service delivered with quality craftsmanship and clear communication from start to finish.</p><span class="svc-more">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></div>
+<div class="svc-card"><div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></div><h3>Bathroom Renovations</h3><p>Expert service delivered with quality craftsmanship and clear communication from start to finish.</p><span class="svc-more">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></div>
+<div class="svc-card"><div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 20h.01M7 20v-4"/><path d="M12 20v-8"/><path d="M17 20V8"/><path d="M22 4v16"/></svg></div><h3>Remodeling Advisory & Space Planning</h3><p>Expert service delivered with quality craftsmanship and clear communication from start to finish.</p><span class="svc-more">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ——— PROJECTS / PORTFOLIO ——— -->
+<section class="py-section" id="projects">
+  <div class="section-wrap">
+    <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1rem;margin-bottom:3rem">
+      <div>
+        <span class="eyebrow">Our Work</span>
+        <h2 style="margin-top:.75rem">Projects That Speak <span style="color:var(--primary)">for Themselves</span></h2>
+      </div>
+      <a href="https://wa.me/17863056289" target="_blank" rel="noopener" class="btn-prim"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M20.5 3.5A11.9 11.9 0 0 0 12 .02C5.4.02.04 5.38.04 11.98c0 2.1.55 4.15 1.6 5.96L0 24l6.2-1.63a11.98 11.98 0 0 0 5.8 1.48h.01c6.6 0 11.97-5.36 11.98-11.96a11.9 11.9 0 0 0-3.5-8.4Z"/></svg> Contact us on WhatsApp</a>
+    </div>
+    <div class="projects-grid">
+      <div class="proj-card"><div class="proj-img"><img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=800&photo_reference=Af18TIpbQ5HAAA1df_0CHDSoF5Huk6H-QkScJPuFRft4F7KvDFtPknAhsVlgoOSZMvt7OxiY353xvTCfZoXD-yirjrAstrrFqkrPXEE4S1br6d0IxI8xQsXj7efSmqyNsCCChwlllulcKINr6xa7BaTqXN_mKYuSfj3vL7JwYsHmomsO5nJHgTE3Y4JGGs13p0WDYhTbG90NDQ6jkLaaMq-IGNfw7EhSw5EaNONhQcfnzKi3FsQf9NyKMKyuyq_19FfglsDvRPFhhb5pUFP8KJ9SEeXyhDBGIlqxxBozTIu3QcUOxzJlyVNS_4z4SGInyJN-EfWtLY16v9fqf5wvOpPxOTaJRTTWHQ-QWbq3dISYKYhefUbk_IfOY2KvvrA-y8OqdEhkAlAIoDoRcBxAGflLMnjT_dhajfWorvUEek_YEci_Tw&key=AIzaSyD3j_Hiu79CXK7Y2WOScaclx05wFy0dpp0" alt="Completed Project" loading="lazy"><span class="proj-badge">Completed Project</span></div><div class="proj-body"><p class="proj-meta">Miami</p></div></div><div class="proj-card"><div class="proj-img"><img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=800&photo_reference=Af18TIr3C5qtvB6jy2kQz1dzaR3qr1-_Uvv7e7UbGLCufqBbLHGmhVZCaSYjziCiXK-NnUqfRPbHwN1Z-qfVestIxH5cJaeG2HHHUQKtsbj33IxkJr9X_mL15Nz17nC4IGA_NG_1fWPSatiz2fm4dZDeZOGqUgimwSTbilEp-YiCtnbUoDh_uly1lHAvMzlQNMZdrIOAwq8GkwwWth1US-jYB3H41uDxKu76nzibpkh2ybzsqLW7U8Vr6tBXlFnbnd225qXhlllAWwTydMwsPTowlIh1ygN3rCWNsOKELd2ISg-VmrW63DLrvdXh_zkc6tRtJNYeK9WrY0Lda6-M9kdZY_3hW24-JSZ7aUhSkfV9Ps46azd_Fftk_Es8F5BqmPEw28tKlaU665qFClF4mrv100eKTCEsdZpHz_bXmzL1ofRvxA&key=AIzaSyD3j_Hiu79CXK7Y2WOScaclx05wFy0dpp0" alt="Recent Work" loading="lazy"><span class="proj-badge">Recent Work</span></div><div class="proj-body"><p class="proj-meta">Miami</p></div></div><div class="proj-card"><div class="proj-img"><img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=800&photo_reference=Af18TIoiplAFFy_UEQ29FwiEgkqThJ_Dg8bX6s8yy0TRlw2T3io4s_VNCY3m7GB2ZmQEPuE6Pst1bRz0XIvWjZvFMNArtaiW46IzR-X4jfHINdk_LxHenODobcPw7TzUrZ8Fr4mtif6GbTGElze0B9ffrmGgX_MioiGo6ZcLVvBfDKDI7CKGVN4h9xkC144bG5J2CuBMwf5I3-g4C2bd8sQTQeoGABUlud8vyecftqSBsd5s9dlsEZKBq4nXSnpHmbUblZ8Ti6L7ghqvOFcuaEsNhOr20H4Sw9aY84aIrBtn7T2ek1c5xb3Abh9sLdoKzcIgpjY7-1FlDX-sZySgfgUSArXOySl8Bg19bdppBqiRh7WnYf0cxRMhGbPvMcaFecQZkXRgArW7sxtrOIdZTksZ_Xnp5WC3Rw_0uKXx6vUlOOODaQ&key=AIzaSyD3j_Hiu79CXK7Y2WOScaclx05wFy0dpp0" alt="Portfolio" loading="lazy"><span class="proj-badge">Portfolio</span></div><div class="proj-body"><p class="proj-meta">Miami</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ——— WHY CHOOSE US ——— -->
+<section class="why-section" id="about">
+  <div class="section-wrap">
+    <span class="eyebrow">Why Choose CMR Construction Group</span>
+    <h2>A Project Well-Built Starts with <span>How It's Planned.</span></h2>
+    <div class="advantages">
+      <div class="adv"><div class="adv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="2"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/></svg></div><h3>Hands-On Leadership</h3><p>Our leadership takes a personal interest in every build, providing attentive management and direct communication from start to finish.</p></div>
+<div class="adv"><div class="adv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 12h6M9 15h4"/></svg></div><h3>Dual Residential & Commercial Focus</h3><p>We bring specialized experience to both private residences and corporate workspaces, tailoring our methods to fit your specific needs.</p></div>
+<div class="adv"><div class="adv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><h3>Professional Renovation Advisory</h3><p>We act as your trusted advisors, guiding you through material choices, structural layout changes, and design solutions.</p></div>
+<div class="adv"><div class="adv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div><h3>Superior Workmanship</h3><p>We emphasize durable construction techniques and premium finishes that add lasting aesthetic and monetary value to your property.</p></div>
+<div class="adv"><div class="adv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><h3>Transparent Project Management</h3><p>We maintain open lines of communication, keeping you updated on timelines and project milestones without unexpected surprises.</p></div>
+<div class="adv"><div class="adv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><h3>Local Miami Knowledge</h3><p>We understand local South Florida building standards, permitting procedures, and regional architectural requirements.</p></div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ——— OUR PROCESS ——— -->
+<section class="py-section" id="process">
+  <div class="section-wrap">
+    <div class="section-heading" style="text-align:center;margin-left:auto;margin-right:auto;max-width:600px">
+      <span class="eyebrow">Our Process</span>
+      <h2>Simple. Transparent. Delivered.</h2>
+      <p>Four clear steps from first call to final handover — no surprises along the way.</p>
+    </div>
+    <div class="process-steps"><div class="process-step reveal"><div class="process-num">01</div><div class="process-content"><h3>Initial Consultation & Advisory</h3><p>We meet with you to review your property, understand your vision, and offer practical recommendations tailored to your goals.</p></div><div class="process-connector"></div></div><div class="process-step reveal"><div class="process-num">02</div><div class="process-content"><h3>Planning & Scope Alignment</h3><p>Our team outlines a comprehensive plan, detailing project specifications, budget expectations, and targeted timelines.</p></div><div class="process-connector"></div></div><div class="process-step reveal"><div class="process-num">03</div><div class="process-content"><h3>Expert Construction</h3><p>We carry out the renovation with careful attention to detail, maintaining clean and organized work environments on site.</p></div><div class="process-connector"></div></div><div class="process-step reveal"><div class="process-num">04</div><div class="process-content"><h3>Final Walkthrough & Review</h3><p>We inspect the completed work together to verify that every detail aligns with our quality benchmarks and your satisfaction.</p></div></div></div>
+  </div>
+</section>
+
+<!-- ——— GOOGLE RATING ——— -->
+<section class="rating-section"><div class="rating-inner"><div class="rating-badge"><div class="rating-score">5.0</div><div class="rating-stars">★★★★★</div><div class="rating-source">Google reviews on Google</div></div><div class="rating-text"><span class="eyebrow">Customer Rating</span><h2>CMR Construction Group is highly rated by our customers on Google.</h2><p>We're proud of the trust our clients place in us. Quality work and clear communication keep our customers coming back.</p></div></div></section>
+
+<!-- ——— SERVICE AREAS ——— -->
+<section class="service-areas py-section"><div class="section-wrap" style="text-align:center"><span class="eyebrow">Service Areas</span><h2 style="margin-top:1rem">Proudly Serving <span style="color:var(--primary)">Miami</span></h2><p style="margin-top:1rem;color:var(--muted);max-width:560px;margin-left:auto;margin-right:auto;font-size:.95rem">We serve Miami and the surrounding communities. Contact us to confirm coverage in your area.</p></div></section>
+
+<!-- ——— FAQ ——— -->
+<section class="py-section faq-section" id="faq">
+  <div class="section-wrap">
+    <div class="section-heading" style="text-align:center;margin-left:auto;margin-right:auto;max-width:600px;margin-bottom:2.5rem">
+      <span class="eyebrow">FAQ</span>
+      <h2>Common Questions</h2>
+    </div>
+    <div class="faq-list"><details class="faq-item" open><summary class="faq-q">What types of renovation projects do you handle?<svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="faq-a"><p>We handle both residential and commercial projects throughout Miami. This includes full home remodels, kitchen and bath updates, and commercial office improvements.</p></div></details><details class="faq-item"><summary class="faq-q">Can you help me plan and design my remodeling project?<svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="faq-a"><p>Yes, we provide hands-on remodeling advisory services. We assist clients in evaluating structural possibilities, selecting finishes, and optimizing spaces for both comfort and functionality.</p></div></details><details class="faq-item"><summary class="faq-q">Do you assist with local permits and building codes?<svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="faq-a"><p>Yes, we coordinate the necessary permitting requirements for projects subject to municipal approval. We ensure all construction work adheres strictly to Miami building regulations.</p></div></details><details class="faq-item"><summary class="faq-q">Who will oversee the work on my property?<svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="faq-a"><p>Your project is monitored through attentive leadership and active site management. We believe in direct oversight so you always have reliable points of contact.</p></div></details><details class="faq-item"><summary class="faq-q">How can I get started on a project with CMR Construction Group?<svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="faq-a"><p>You can reach out through our contact form or by phone to discuss your project. We will schedule an initial site visit to assess your space and review your remodeling requirements.</p></div></details></div>
+  </div>
+</section>
+
+<!-- ——— ESTIMATE FORM ——— -->
+<section class="estimate-section" id="estimate">
+  <div class="estimate-inner">
+    <div class="estimate-heading">
+      <span class="eyebrow" style="justify-content:center">Free Estimate</span>
+      <h2>Tell Us About Your Project</h2>
+      <p>Fill in a few details and we'll get back to you with a free, no-obligation quote.</p>
+    </div>
+    <div class="estimate-card">
+      <div class="form-progress">
+        <div class="prog-step active" id="prog-1"></div>
+        <div class="prog-step" id="prog-2"></div>
+        <div class="prog-step" id="prog-3"></div>
+      </div>
+
+      <!-- Step 1: Project Info -->
+      <div class="form-step active" id="step-1">
+        <div class="form-step-label">Step 1 of 3 — Project Details</div>
+        <div class="form-fields">
+          <div class="form-group">
+            <label class="form-label" for="f-type">Project Type</label>
+            <select id="f-type" class="form-select">
+              <option value="">Select a project type...</option>
+              <option>New Home Construction</option>
+              <option>Home Addition</option>
+              <option>Kitchen Remodel</option>
+              <option>Bathroom Remodel</option>
+              <option>Commercial Build</option>
+              <option>Roofing</option>
+              <option>Basement Finishing</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="f-desc">Describe your project</label>
+            <textarea id="f-desc" class="form-textarea" placeholder="Tell us what you have in mind..."></textarea>
+          </div>
+        </div>
+        <div class="form-nav">
+          <div></div>
+          <button class="btn-form-next" onclick="formNext(1)">Next Step →</button>
+        </div>
+      </div>
+
+      <!-- Step 2: Budget & Timeline -->
+      <div class="form-step" id="step-2">
+        <div class="form-step-label">Step 2 of 3 — Budget &amp; Timeline</div>
+        <div class="form-fields">
+          <div class="form-group">
+            <label class="form-label" for="f-budget">Approximate Budget</label>
+            <select id="f-budget" class="form-select">
+              <option value="">Select a range...</option>
+              <option>Under $10,000</option>
+              <option>$10,000 – $50,000</option>
+              <option>$50,000 – $150,000</option>
+              <option>$150,000 – $500,000</option>
+              <option>$500,000+</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="f-timeline">Preferred Start Date</label>
+            <select id="f-timeline" class="form-select">
+              <option value="">Select a timeframe...</option>
+              <option>As soon as possible</option>
+              <option>1 – 3 months</option>
+              <option>3 – 6 months</option>
+              <option>6+ months</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-nav">
+          <button class="btn-form-back" onclick="formBack(2)">← Back</button>
+          <button class="btn-form-next" onclick="formNext(2)">Next Step →</button>
+        </div>
+      </div>
+
+      <!-- Step 3: Contact Info -->
+      <div class="form-step" id="step-3">
+        <div class="form-step-label">Step 3 of 3 — Your Contact Info</div>
+        <div class="form-fields">
+          <div class="form-row two">
+            <div class="form-group">
+              <label class="form-label" for="f-name">Full Name</label>
+              <input id="f-name" type="text" class="form-input" placeholder="John Smith">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="f-phone">Phone Number</label>
+              <input id="f-phone" type="tel" class="form-input" placeholder="(555) 000-0000">
+            </div>
+          </div>
+          <div class="form-row two">
+            <div class="form-group">
+              <label class="form-label" for="f-email">Email Address</label>
+              <input id="f-email" type="email" class="form-input" placeholder="john@example.com">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="f-zip">Zip Code</label>
+              <input id="f-zip" type="text" class="form-input" placeholder="90210">
+            </div>
+          </div>
+        </div>
+        <div class="form-nav">
+          <button class="btn-form-back" onclick="formBack(3)">← Back</button>
+          <button class="btn-form-next" onclick="formSubmit()">Get My Free Estimate →</button>
+        </div>
+      </div>
+
+      <!-- Thanks -->
+      <div class="form-thanks" id="form-thanks">
+        <div class="form-thanks-icon">✅</div>
+        <h3>We've Got Your Request!</h3>
+        <p>Thank you for reaching out. We'll be in touch within 1 business day to discuss your project and schedule a free on-site consultation.</p>
+        <a href="https://wa.me/17863056289" target="_blank" rel="noopener" class="btn-contact"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M20.5 3.5A11.9 11.9 0 0 0 12 .02C5.4.02.04 5.38.04 11.98c0 2.1.55 4.15 1.6 5.96L0 24l6.2-1.63a11.98 11.98 0 0 0 5.8 1.48h.01c6.6 0 11.97-5.36 11.98-11.96a11.9 11.9 0 0 0-3.5-8.4Z"/></svg> Contact us on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ——— CTA BAND ——— -->
+<section class="cta-band">
+  <div class="cta-glow"></div>
+  <h2>Ready to Start Your Project?</h2>
+  <p>Get a free, no-obligation estimate from our team today.</p>
+  <a href="https://wa.me/17863056289" target="_blank" rel="noopener" class="btn-contact"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M20.5 3.5A11.9 11.9 0 0 0 12 .02C5.4.02.04 5.38.04 11.98c0 2.1.55 4.15 1.6 5.96L0 24l6.2-1.63a11.98 11.98 0 0 0 5.8 1.48h.01c6.6 0 11.97-5.36 11.98-11.96a11.9 11.9 0 0 0-3.5-8.4Z"/></svg> Contact us on WhatsApp</a>
+</section>
+
+<!-- ——— CONTACT ——— -->
+<section class="contact-section" id="contact">
+  <div class="contact-inner">
+    <span class="eyebrow" style="display:flex;justify-content:center">Contact</span>
+    <h2>Let's Talk About Your Project</h2>
+    <p>Reach out to schedule a site visit, ask a question, or request a free quote.</p>
+    <div class="contact-meta-row"><span>📞 (786) 305-6289</span>
+<span>📍 Miami</span></div>
+  </div>
+</section>
+
+<!-- ——— GALLERY ——— -->
+
+<section class="gallery" id="galeria">
+  <div class="gallery-inner">
+    <div style="text-align:center;margin-bottom:0">
+      <div class="section-eyebrow" style="display:block;font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:.6rem">Our Gallery</div>
+      <h2 style="font-family:inherit;font-size:clamp(1.5rem,2.5vw,2.3rem);font-weight:700;color:var(--text,var(--white,#111))">More of Our Work</h2>
+    </div>
+    <div class="gallery-grid">
+<div class="gallery-item item"><img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=800&photo_reference=Af18TIpbQ5HAAA1df_0CHDSoF5Huk6H-QkScJPuFRft4F7KvDFtPknAhsVlgoOSZMvt7OxiY353xvTCfZoXD-yirjrAstrrFqkrPXEE4S1br6d0IxI8xQsXj7efSmqyNsCCChwlllulcKINr6xa7BaTqXN_mKYuSfj3vL7JwYsHmomsO5nJHgTE3Y4JGGs13p0WDYhTbG90NDQ6jkLaaMq-IGNfw7EhSw5EaNONhQcfnzKi3FsQf9NyKMKyuyq_19FfglsDvRPFhhb5pUFP8KJ9SEeXyhDBGIlqxxBozTIu3QcUOxzJlyVNS_4z4SGInyJN-EfWtLY16v9fqf5wvOpPxOTaJRTTWHQ-QWbq3dISYKYhefUbk_IfOY2KvvrA-y8OqdEhkAlAIoDoRcBxAGflLMnjT_dhajfWorvUEek_YEci_Tw&key=AIzaSyD3j_Hiu79CXK7Y2WOScaclx05wFy0dpp0" alt="" loading="lazy"></div>
+<div class="gallery-item"><img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=800&photo_reference=Af18TIr3C5qtvB6jy2kQz1dzaR3qr1-_Uvv7e7UbGLCufqBbLHGmhVZCaSYjziCiXK-NnUqfRPbHwN1Z-qfVestIxH5cJaeG2HHHUQKtsbj33IxkJr9X_mL15Nz17nC4IGA_NG_1fWPSatiz2fm4dZDeZOGqUgimwSTbilEp-YiCtnbUoDh_uly1lHAvMzlQNMZdrIOAwq8GkwwWth1US-jYB3H41uDxKu76nzibpkh2ybzsqLW7U8Vr6tBXlFnbnd225qXhlllAWwTydMwsPTowlIh1ygN3rCWNsOKELd2ISg-VmrW63DLrvdXh_zkc6tRtJNYeK9WrY0Lda6-M9kdZY_3hW24-JSZ7aUhSkfV9Ps46azd_Fftk_Es8F5BqmPEw28tKlaU665qFClF4mrv100eKTCEsdZpHz_bXmzL1ofRvxA&key=AIzaSyD3j_Hiu79CXK7Y2WOScaclx05wFy0dpp0" alt="" loading="lazy"></div>
+<div class="gallery-item"><img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=800&photo_reference=Af18TIoiplAFFy_UEQ29FwiEgkqThJ_Dg8bX6s8yy0TRlw2T3io4s_VNCY3m7GB2ZmQEPuE6Pst1bRz0XIvWjZvFMNArtaiW46IzR-X4jfHINdk_LxHenODobcPw7TzUrZ8Fr4mtif6GbTGElze0B9ffrmGgX_MioiGo6ZcLVvBfDKDI7CKGVN4h9xkC144bG5J2CuBMwf5I3-g4C2bd8sQTQeoGABUlud8vyecftqSBsd5s9dlsEZKBq4nXSnpHmbUblZ8Ti6L7ghqvOFcuaEsNhOr20H4Sw9aY84aIrBtn7T2ek1c5xb3Abh9sLdoKzcIgpjY7-1FlDX-sZySgfgUSArXOySl8Bg19bdppBqiRh7WnYf0cxRMhGbPvMcaFecQZkXRgArW7sxtrOIdZTksZ_Xnp5WC3Rw_0uKXx6vUlOOODaQ&key=AIzaSyD3j_Hiu79CXK7Y2WOScaclx05wFy0dpp0" alt="" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ——— MAPS ——— -->
+<section class="maps-section">
+  <div class="maps-inner">
+    <div>
+      <div class="maps-eyebrow">Find Us</div>
+      <p class="maps-address">75 Valencia Ave Ste 703, Coral Gables, FL 33134, USA</p>
+    </div>
+    <div class="maps-embed-wrap">
+      <iframe src="https://www.google.com/maps?q=75%20Valencia%20Ave%20Ste%20703%2C%20Coral%20Gables%2C%20FL%2033134%2C%20USA&output=embed" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ——— FOOTER ——— -->
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand-name">CMR Construction Group</div>
+      <p class="footer-brand-desc">At CMR Construction Group, we deliver dependable residential and commercial remodeling services across the greater Miami area. We work closely with homeowners and business owners to transform their properties with custom renovations, practical design consulting, and dedicated craftsmanship. Our hands-on approach ensures every home improvement or office buildout is completed to the highest standards of quality and professionalism.</p>
+      <div style="display:flex;gap:.5rem;margin-top:1rem"><a href="https://wa.me/17863056289" target="_blank" rel="noopener" class="soc soc-btn"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M20.5 3.5A11.9 11.9 0 0 0 12 .02C5.4.02.04 5.38.04 11.98c0 2.1.55 4.15 1.6 5.96L0 24l6.2-1.63a11.98 11.98 0 0 0 5.8 1.48h.01c6.6 0 11.97-5.36 11.98-11.96a11.9 11.9 0 0 0-3.5-8.4Z"/></svg></a></div>
+    </div>
+    <div>
+      <h4>Navigation</h4>
+      <div class="footer-links">
+        <a href="#home" class="footer-link">Home</a>
+        <a href="#services" class="footer-link">Services</a>
+        <a href="#projects" class="footer-link">Projects</a>
+        <a href="#about" class="footer-link">About</a>
+        <a href="#contact" class="footer-link">Contact</a>
+      </div>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <div class="footer-contact-list">
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5A11.9 11.9 0 0 0 12 .02C5.4.02.04 5.38.04 11.98c0 2.1.55 4.15 1.6 5.96L0 24l6.2-1.63a11.98 11.98 0 0 0 5.8 1.48h.01c6.6 0 11.97-5.36 11.98-11.96a11.9 11.9 0 0 0-3.5-8.4Z"/></svg>
+          <a href="https://wa.me/17863056289" target="_blank">+1 (786) 305-6289</a>
+        </div>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>75 Valencia Ave Ste 703, Coral Gables, FL 33134, USA</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-cta-col">
+      <h4>Free Estimate</h4>
+      <p>Get a detailed, no-obligation quote for your construction or remodeling project.</p>
+      <a href="#estimate" class="btn-footer-cta">Request a Quote</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-bottom-inner">
+      <span>© 2025 CMR Construction Group. All rights reserved.</span>
+      <a href="https://nexoarg.com" target="_blank" rel="noopener">Website by NEXO-ARG</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ——— FAB WhatsApp ——— -->
+<a href="https://wa.me/17863056289" target="_blank" rel="noopener" class="fab" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5A11.9 11.9 0 0 0 12 .02C5.4.02.04 5.38.04 11.98c0 2.1.55 4.15 1.6 5.96L0 24l6.2-1.63a11.98 11.98 0 0 0 5.8 1.48h.01c6.6 0 11.97-5.36 11.98-11.96a11.9 11.9 0 0 0-3.5-8.4Z"/></svg>
+</a>
+
+<script>
+/* Reveal on scroll */
+(function(){
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})
+  },{threshold:.08,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.svc-card,.proj-card,.adv,.process-step,.faq-item,.section-heading,.trust-item').forEach(function(el){
+    el.classList.add('reveal');io.observe(el)
+  });
+})();
+
+/* Multi-step estimate form */
+function formNext(step) {
+  document.getElementById('step-'+step).classList.remove('active');
+  document.getElementById('step-'+(step+1)).classList.add('active');
+  document.getElementById('prog-'+(step+1)).classList.add('active');
+}
+function formBack(step) {
+  document.getElementById('step-'+step).classList.remove('active');
+  document.getElementById('step-'+(step-1)).classList.add('active');
+}
+function formSubmit() {
+  document.getElementById('step-3').classList.remove('active');
+  document.getElementById('form-thanks').style.display='block';
+}
+</script>
+
+</body>
+</html>
