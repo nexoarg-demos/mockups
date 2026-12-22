@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rocky Mountain Roofing and Exteriors — Professional Construction</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+/* ——— Design tokens ——— */
+:root{
+  --primary:#658bc3;
+  --bg:#fafafa;
+  --ink:#1e2229;
+  --surface:#f4f4f6;
+  --card:#ffffff;
+  --border:#e5e7eb;
+  --muted:#6b7280;
+  --fg:#1e2229;
+  --radius:8px;
+  --tr:220ms ease;
+  --shadow-elegant:0 20px 60px -20px rgba(30,34,41,.25);
+  --shadow-glow:0 0 0 1px color-mix(in srgb,var(--primary) 15%,transparent),0 20px 50px -15px color-mix(in srgb,var(--primary) 35%,transparent);
+  --font:'Plus Jakarta Sans',system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--fg);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+h1,h2,h3,h4{font-family:var(--font);letter-spacing:-.02em}
+
+/* ——— EYEBROW ——— */
+.eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-size:.7rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--primary)}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor;display:inline-block;flex-shrink:0}
+
+/* ——— NAVBAR ——— */
+.navbar{position:sticky;top:0;z-index:100;border-bottom:1px solid rgba(229,231,235,.7);background:rgba(250,250,250,.88);backdrop-filter:blur(12px)}
+.navbar-inner{max-width:1280px;margin:0 auto;padding:0 2.5rem;height:80px;display:flex;align-items:center;justify-content:space-between}
+.nav-brand{display:flex;align-items:center;gap:.75rem}
+.nav-brand-icon{width:40px;height:40px;border-radius:var(--radius);background:var(--ink);display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden}
+.nav-brand-icon img{width:100%;height:100%;object-fit:cover;border-radius:4px}
+.nav-brand-icon-init{color:#fff;font-size:.85rem;font-weight:900}
+.nav-brand-text{display:flex;flex-direction:column;line-height:1}
+.nav-brand-name{font-size:.9rem;font-weight:700;letter-spacing:.04em}
+.nav-brand-tagline{font-size:.6rem;font-weight:600;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+.nav-links{display:none;align-items:center;gap:2rem}
+@media(min-width:1024px){.nav-links{display:flex}}
+.nav-link{font-size:.85rem;font-weight:500;color:rgba(30,34,41,.75);transition:color var(--tr)}
+.nav-link:hover{color:var(--primary)}
+.btn-nav{display:none;padding:.6rem 1.4rem;background:var(--primary);color:#fff;border-radius:var(--radius);font-size:.82rem;font-weight:600;transition:transform var(--tr);box-shadow:var(--shadow-glow)}
+.btn-nav:hover{transform:translateY(-1px)}
+@media(min-width:1024px){.btn-nav{display:inline-flex}}
+
+/* ——— HERO ——— */
+.hero{position:relative;overflow:hidden;min-height:88vh;display:flex;align-items:center}
+.hero-bg{position:absolute;inset:0;overflow:hidden}
+.hero-bg img{width:100%;height:100%;object-fit:cover}
+.hero-bg-init,.hero-bg .hero-initials{width:100%;height:100%;background:linear-gradient(135deg,#111827 0%,#1f2a40 100%);display:flex;align-items:center;justify-content:center;font-family:var(--font);font-size:min(22rem,32vw);color:rgba(255,255,255,.04);font-weight:800;letter-spacing:-.05em}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(30,34,41,.93) 0%,rgba(17,24,39,.72) 60%,color-mix(in srgb,var(--primary) 45%,transparent) 100%)}
+.hero-content{position:relative;z-index:1;max-width:1280px;width:100%;margin:0 auto;padding:7rem 2.5rem 5rem}
+.hero h1{margin-top:1.25rem;font-size:clamp(2.5rem,6vw,4.5rem);font-weight:900;line-height:1.03;color:#fff;max-width:900px}
+.hero h1 span{color:var(--secondary)}
+.hero-subtitle{margin-top:1.5rem;font-size:clamp(1rem,1.5vw,1.25rem);font-weight:500;color:rgba(255,255,255,.95);max-width:600px}
+.hero-desc{margin-top:.75rem;font-size:.95rem;color:rgba(255,255,255,.72);max-width:580px;line-height:1.75}
+.hero-actions{margin-top:2.5rem;display:flex;flex-wrap:wrap;gap:1rem}
+.btn-primary{display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 1.75rem;background:var(--primary);color:#fff;border-radius:var(--radius);font-size:.85rem;font-weight:600;box-shadow:var(--shadow-glow);transition:transform var(--tr)}
+.btn-primary:hover{transform:translateY(-2px)}
+.btn-ghost-white{display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 1.75rem;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.06);color:#fff;border-radius:var(--radius);font-size:.85rem;font-weight:600;backdrop-filter:blur(4px);transition:background var(--tr)}
+.btn-ghost-white:hover{background:rgba(255,255,255,.14)}
+
+/* ——— TRUST BAR ——— */
+.trust-bar{background:var(--ink);padding:1.5rem 2.5rem}
+.trust-inner{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem}
+@media(min-width:768px){.trust-inner{grid-template-columns:repeat(4,1fr)}}
+.trust-item{display:flex;align-items:center;gap:.75rem;color:#fff}
+.trust-item svg{width:22px;height:22px;flex-shrink:0;color:var(--secondary)}
+.trust-item span{font-size:.82rem;font-weight:600;letter-spacing:.03em}
+
+/* ——— SECTION CONTAINERS ——— */
+.section-wrap{max-width:1280px;margin:0 auto;padding:0 2.5rem}
+.py-section{padding:5rem 0}
+@media(min-width:768px){.py-section{padding:7rem 0}}
+.section-heading{margin-bottom:3.5rem}
+.section-heading h2{margin-top:1rem;font-size:clamp(1.75rem,3vw,2.75rem);font-weight:700}
+.section-heading p{margin-top:1rem;font-size:.95rem;color:var(--muted);line-height:1.75;max-width:580px}
+
+/* ——— SERVICES ——— */
+.services-bg{background:color-mix(in srgb,var(--surface) 50%,white)}
+.services-grid{display:grid;gap:1.5rem}
+@media(min-width:768px){.services-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.services-grid{grid-template-columns:repeat(3,1fr)}}
+.svc-card{border:1px solid var(--border);border-radius:calc(var(--radius)+4px);background:var(--card);padding:1.75rem;transition:transform var(--tr),border-color var(--tr),box-shadow var(--tr)}
+.svc-card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--primary) 40%,transparent);box-shadow:var(--shadow-elegant)}
+.svc-icon{width:48px;height:48px;border-radius:var(--radius);background:var(--ink);color:var(--primary);display:flex;align-items:center;justify-content:center}
+.svc-icon svg{width:24px;height:24px}
+.svc-card h3{margin-top:1.25rem;font-size:1rem;font-weight:700}
+.svc-card p{margin-top:.5rem;font-size:.82rem;color:var(--muted);line-height:1.7}
+.svc-more{margin-top:1.25rem;display:inline-flex;align-items:center;gap:.25rem;font-size:.82rem;font-weight:600;color:var(--primary);opacity:0;transition:opacity var(--tr)}
+.svc-card:hover .svc-more{opacity:1}
+
+/* ——— PROJECTS GRID ——— */
+.projects-grid{display:grid;gap:2rem}
+@media(min-width:768px){.projects-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.projects-grid{grid-template-columns:repeat(3,1fr)}}
+.proj-card{border:1px solid var(--border);border-radius:calc(var(--radius)+4px);background:var(--card);overflow:hidden;transition:transform var(--tr),box-shadow var(--tr)}
+.proj-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-elegant)}
+.proj-img{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--surface)}
+.proj-img img{width:100%;height:100%;object-fit:cover;transition:transform 700ms}
+.proj-card:hover .proj-img img{transform:scale(1.04)}
+.proj-badge{position:absolute;top:1rem;left:1rem;background:var(--primary);color:#fff;font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.3rem .7rem;border-radius:30px}
+.proj-body{padding:1.5rem}
+.proj-meta{font-size:.75rem;font-weight:600;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.proj-body h3{margin-top:.4rem;font-size:1rem;font-weight:700}
+.proj-body p{margin-top:.4rem;font-size:.82rem;color:var(--muted);line-height:1.6}
+.illustrative-note{font-size:.72rem;color:var(--muted);margin-bottom:1.5rem;display:flex;align-items:center;gap:.35rem}
+
+/* ——— WHY CHOOSE US ——— */
+.why-section{background:var(--ink);padding:5rem 0;color:#fff}
+@media(min-width:768px){.why-section{padding:7rem 0}}
+.why-section .eyebrow{color:var(--primary)}
+.why-section h2{margin-top:1rem;font-size:clamp(1.75rem,3vw,2.75rem);font-weight:700;color:#fff;max-width:700px}
+.why-section h2 span{color:var(--primary)}
+.advantages{display:grid;gap:2rem;margin-top:3.5rem}
+@media(min-width:640px){.advantages{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.advantages{grid-template-columns:repeat(3,1fr)}}
+.adv{display:flex;flex-direction:column;gap:.6rem}
+.adv-icon{width:44px;height:44px;border-radius:var(--radius);background:color-mix(in srgb,var(--primary) 15%,transparent);color:var(--primary);display:flex;align-items:center;justify-content:center}
+.adv-icon svg{width:22px;height:22px}
+.adv h3{font-size:.95rem;font-weight:700;color:#fff}
+.adv p{font-size:.82rem;color:rgba(255,255,255,.65);line-height:1.7}
+
+/* ——— PROCESS ——— */
+.process-steps{display:grid;gap:2rem;margin-top:2.5rem}
+@media(min-width:768px){.process-steps{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.process-steps{grid-template-columns:repeat(4,1fr);position:relative}}
+.process-step{position:relative;padding:2rem;border:1px solid var(--border);border-radius:calc(var(--radius)+4px);background:var(--card);transition:transform var(--tr),box-shadow var(--tr)}
+.process-step:hover{transform:translateY(-4px);box-shadow:var(--shadow-elegant)}
+.process-num{font-size:3.5rem;font-weight:900;color:color-mix(in srgb,var(--primary) 12%,transparent);line-height:1;margin-bottom:1rem}
+.process-content h3{font-size:1rem;font-weight:700}
+.process-content p{margin-top:.5rem;font-size:.82rem;color:var(--muted);line-height:1.7}
+.process-connector{display:none}
+@media(min-width:1024px){
+  .process-connector{display:block;position:absolute;top:50%;right:-1.1rem;width:2.2rem;height:2px;background:var(--border);z-index:1}
+  .process-step:last-child .process-connector{display:none}
+}
+
+/* ——— GOOGLE RATING ——— */
+.rating-section{padding:4rem 0;background:color-mix(in srgb,var(--primary) 6%,white)}
+.rating-inner{max-width:1280px;margin:0 auto;padding:0 2.5rem;display:flex;flex-wrap:wrap;align-items:center;gap:3rem}
+.rating-badge{flex-shrink:0;text-align:center;padding:2rem 2.5rem;background:var(--card);border-radius:calc(var(--radius)+4px);border:1px solid var(--border);box-shadow:var(--shadow-elegant)}
+.rating-score{font-size:4rem;font-weight:900;color:var(--primary);line-height:1}
+.rating-stars{font-size:1.5rem;color:#f59e0b;margin:.4rem 0}
+.rating-source{font-size:.75rem;color:var(--muted);font-weight:600}
+.rating-text{flex:1;min-width:220px}
+.rating-text h2{font-size:clamp(1.5rem,2.5vw,2rem);font-weight:700;margin-top:.75rem}
+.rating-text p{margin-top:.75rem;font-size:.95rem;color:var(--muted);line-height:1.75}
+
+/* ——— SERVICE AREAS ——— */
+.service-areas{background:var(--surface)}
+
+/* ——— FAQ ——— */
+.faq-list{display:flex;flex-direction:column;gap:.75rem;max-width:800px;margin:0 auto}
+.faq-item{border:1px solid var(--border);border-radius:calc(var(--radius)+4px);background:var(--card);overflow:hidden;transition:border-color var(--tr)}
+.faq-item[open]{border-color:color-mix(in srgb,var(--primary) 40%,transparent)}
+.faq-q{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.25rem 1.5rem;cursor:pointer;font-size:.95rem;font-weight:600;list-style:none;user-select:none}
+.faq-q::-webkit-details-marker{display:none}
+.faq-icon{width:18px;height:18px;flex-shrink:0;color:var(--muted);transition:transform var(--tr)}
+.faq-item[open] .faq-icon{transform:rotate(180deg)}
+.faq-a{padding:0 1.5rem 1.25rem}
+.faq-a p{font-size:.88rem;color:var(--muted);line-height:1.75}
+
+/* ——— ESTIMATE FORM ——— */
+.estimate-section{padding:5rem 0;background:color-mix(in srgb,var(--primary) 4%,white)}
+@media(min-width:768px){.estimate-section{padding:7rem 0}}
+.estimate-inner{max-width:720px;margin:0 auto;padding:0 2.5rem}
+.estimate-heading{text-align:center;margin-bottom:3rem}
+.estimate-heading h2{margin-top:.75rem;font-size:clamp(1.75rem,3vw,2.5rem);font-weight:700}
+.estimate-heading p{margin-top:.75rem;font-size:.95rem;color:var(--muted)}
+.estimate-card{background:var(--card);border:1px solid var(--border);border-radius:calc(var(--radius)+8px);padding:2.5rem;box-shadow:var(--shadow-elegant)}
+.form-progress{display:flex;align-items:center;gap:.5rem;margin-bottom:2rem}
+.prog-step{flex:1;height:4px;border-radius:2px;background:var(--border);transition:background var(--tr)}
+.prog-step.active{background:var(--primary)}
+.form-step-label{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:1.5rem}
+.form-step{display:none}
+.form-step.active{display:block}
+.form-fields{display:grid;gap:1.25rem}
+.form-row{display:grid;gap:1.25rem}
+@media(min-width:600px){.form-row.two{grid-template-columns:1fr 1fr}}
+.form-group{display:flex;flex-direction:column;gap:.5rem}
+.form-label{font-size:.82rem;font-weight:600;color:var(--fg)}
+.form-input,.form-select,.form-textarea{padding:.75rem 1rem;border:1px solid var(--border);border-radius:var(--radius);font-family:var(--font);font-size:.88rem;color:var(--fg);background:var(--bg);transition:border-color var(--tr)}
+.form-input:focus,.form-select:focus,.form-textarea:focus{outline:none;border-color:var(--primary)}
+.form-textarea{resize:vertical;min-height:100px}
+.form-nav{display:flex;justify-content:space-between;align-items:center;margin-top:2rem;gap:1rem}
+.btn-form-next{flex:1;padding:.85rem 1.5rem;background:var(--primary);color:#fff;border:none;border-radius:var(--radius);font-family:var(--font);font-size:.88rem;font-weight:600;cursor:pointer;box-shadow:var(--shadow-glow);transition:transform var(--tr)}
+.btn-form-next:hover{transform:translateY(-1px)}
+.btn-form-back{padding:.85rem 1.5rem;background:transparent;color:var(--muted);border:1px solid var(--border);border-radius:var(--radius);font-family:var(--font);font-size:.88rem;font-weight:600;cursor:pointer;transition:border-color var(--tr)}
+.btn-form-back:hover{border-color:var(--fg);color:var(--fg)}
+.form-thanks{display:none;text-align:center;padding:1rem 0}
+.form-thanks-icon{font-size:3rem;margin-bottom:1rem}
+.form-thanks h3{font-size:1.4rem;font-weight:700}
+.form-thanks p{margin-top:.75rem;font-size:.88rem;color:var(--muted)}
+.btn-thanks-wa{display:inline-flex;align-items:center;gap:.5rem;margin-top:1.5rem;padding:.9rem 1.75rem;background:var(--primary);color:#fff;border-radius:var(--radius);font-size:.85rem;font-weight:600;box-shadow:var(--shadow-glow);transition:transform var(--tr)}
+.btn-thanks-wa:hover{transform:translateY(-2px)}
+
+/* ——— CTA BAND ——— */
+.cta-band{position:relative;overflow:hidden;padding:5rem 2.5rem;background:var(--ink);text-align:center}
+.cta-glow{position:absolute;width:600px;height:600px;border-radius:50%;background:color-mix(in srgb,var(--primary) 18%,transparent);filter:blur(80px);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+.cta-band h2{position:relative;font-size:clamp(1.75rem,3.5vw,2.75rem);font-weight:700;color:#fff;max-width:700px;margin:0 auto}
+.cta-band p{position:relative;margin-top:1rem;font-size:.95rem;color:rgba(255,255,255,.75);max-width:500px;margin-left:auto;margin-right:auto}
+.btn-contact{position:relative;display:inline-flex;align-items:center;gap:.5rem;margin-top:2rem;padding:1rem 2rem;background:var(--primary);color:#fff;border-radius:var(--radius);font-size:.9rem;font-weight:600;box-shadow:var(--shadow-glow);transition:transform var(--tr)}
+.btn-contact:hover{transform:translateY(-2px)}
+
+/* ——— CONTACT ——— */
+.contact-section{padding:5rem 0}
+@media(min-width:768px){.contact-section{padding:7rem 0}}
+.contact-inner{max-width:680px;margin:0 auto;padding:0 2.5rem;text-align:center}
+.contact-inner h2{margin-top:.75rem;font-size:clamp(1.75rem,3vw,2.5rem);font-weight:700}
+.contact-inner p{margin-top:1rem;font-size:.95rem;color:var(--muted);line-height:1.75}
+.contact-meta-row{margin-top:2rem;display:flex;flex-wrap:wrap;justify-content:center;gap:1.25rem}
+.contact-meta-row span{font-size:.88rem;font-weight:500;color:var(--muted)}
+
+/* ——— FOOTER ——— */
+.site-footer{background:var(--ink);color:rgba(255,255,255,.75);padding:5rem 2.5rem 2rem}
+.footer-grid{max-width:1280px;margin:0 auto;display:grid;gap:3rem}
+@media(min-width:768px){.footer-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.footer-grid{grid-template-columns:1.5fr 1fr 1fr 1.2fr}}
+.footer-brand-name{font-size:1.1rem;font-weight:700;color:#fff;letter-spacing:.02em}
+.footer-brand-desc{margin-top:.75rem;font-size:.82rem;line-height:1.75;max-width:260px}
+.site-footer h4{font-size:.78rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:1.25rem}
+.footer-links{display:flex;flex-direction:column;gap:.6rem}
+.footer-link{font-size:.85rem;transition:color var(--tr)}
+.footer-link:hover{color:#fff}
+.footer-contact-list{display:flex;flex-direction:column;gap:.75rem}
+.footer-contact-item{display:flex;align-items:center;gap:.6rem;font-size:.82rem}
+.footer-contact-item svg{width:14px;height:14px;flex-shrink:0;color:var(--primary)}
+.footer-cta-col p{font-size:.82rem;line-height:1.75;margin-bottom:1.25rem}
+.btn-footer-cta{display:inline-flex;padding:.75rem 1.5rem;background:var(--primary);color:#fff;border-radius:var(--radius);font-size:.82rem;font-weight:600;transition:transform var(--tr)}
+.btn-footer-cta:hover{transform:translateY(-1px)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.08);margin-top:3rem;padding-top:2rem}
+.footer-bottom-inner{max-width:1280px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;font-size:.78rem;color:rgba(255,255,255,.4)}
+.footer-bottom-inner a{color:rgba(255,255,255,.4);transition:color var(--tr)}
+.footer-bottom-inner a:hover{color:rgba(255,255,255,.8)}
+.soc-btn{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:var(--radius);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.65);transition:border-color var(--tr),color var(--tr)}
+.soc-btn:hover{border-color:var(--primary);color:var(--primary)}
+
+/* ——— GALLERY ——— */
+.gallery{padding:5rem 0;background:var(--surface)}
+.gallery-inner{max-width:1280px;margin:0 auto;padding:0 2.5rem}
+.gallery-grid{display:grid;gap:1rem;margin-top:2.5rem;grid-template-columns:repeat(2,1fr)}
+@media(min-width:768px){.gallery-grid{grid-template-columns:repeat(3,1fr)}}
+.gallery-item{border-radius:calc(var(--radius)+2px);overflow:hidden;aspect-ratio:1;background:var(--border)}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform 600ms}
+.gallery-item:hover img{transform:scale(1.05)}
+.gallery-item.item{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+
+/* ——— MAPS ——— */
+.maps-section{background:var(--surface);border-top:1px solid var(--border)}
+.maps-inner{max-width:1280px;margin:0 auto;padding:3rem 2.5rem;display:grid;gap:2rem}
+@media(min-width:768px){.maps-inner{grid-template-columns:1fr 2fr;align-items:center}}
+.maps-eyebrow{font-size:.7rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--primary);margin-bottom:.5rem}
+.maps-address{font-size:.9rem;color:var(--muted)}
+.maps-embed-wrap{height:300px;border-radius:calc(var(--radius)+4px);overflow:hidden;border:1px solid var(--border)}
+
+/* ——— FAB ——— */
+.fab{position:fixed;bottom:1.75rem;right:1.75rem;z-index:999;width:52px;height:52px;border-radius:50%;background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,.45);transition:transform var(--tr)}
+.fab:hover{transform:scale(1.1)}
+.fab svg{width:26px;height:26px}
+
+/* ——— REVEAL ——— */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity 600ms ease,transform 600ms ease}
+.reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<!-- ——— NAVBAR ——— -->
+<nav class="navbar">
+  <div class="navbar-inner">
+    <div class="nav-brand">
+      <div class="nav-brand-icon"><img src="data:image/png;base64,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" class="nav-logo-img" alt="Rocky Mountain Roofing and Exteriors"></div>
+      <div class="nav-brand-text">
+        <span class="nav-brand-name">Rocky Mountain Roofing and Exteriors</span>
+        <span class="nav-brand-tagline">Professional Construction</span>
+      </div>
+    </div>
+    <div class="nav-links">
+      <a href="#home" class="nav-link">Home</a>
+      <a href="#services" class="nav-link">Services</a>
+      <a href="#projects" class="nav-link">Projects</a>
+      <a href="#about" class="nav-link">About</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </div>
+    <a href="#estimate" class="btn-nav">Get a Free Estimate</a>
+  </div>
+</nav>
+
+<!-- ——— HERO ——— -->
+<section class="hero" id="home">
+  <div class="hero-bg"><img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=800&photo_reference=Af18TIrtqA3Sejmctb0ycix49gOLcQgYibUg1fjL1DR-ShJ7cZEZlawJaak4SkEjjC3YmtEM7M4uZYOVoHOlYh9Tc684yS4U-WAn3g02SFCm2FDGpTC-J2tYlOMVinIwRIfphYxCag0uEn-o8crns4HhobjeQ4lkr8fvX8M1MZAvtftpzSQPyeTMYJ0pXmmQDFgvTRGilh1Ijzxmx6FJ3hlAEZuosSbR6DbXoVL_jTZWMtTwFPpXaraOwBsYapcWXy-M0u44d4BGSTMa0JGe0Sw7qhkK7Ta88qp3YjwIGAh7dbfv00MZ3zkzp-hLSj0tAi0dLz7L_eG2JWz35Mk02LiIMJfVRp1zCQt-p4lCggWSNRLQ6LMsRl-FhriDa4v8mzlWzeoIVu1Mzvf8Uf80ORO-PElb1OCjgV8rcP71rio9Leji1g&key=AIzaSyD3j_Hiu79CXK7Y2WOScaclx05wFy0dpp0" alt="" loading="lazy"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <span class="eyebrow" style="color:rgba(255,255,255,.75)">colorado · Professional Contractors</span>
+    <h1>Colorado's Trusted Roofing and Exterior Renovation Specialists</h1>
+    <p class="hero-subtitle">At Rocky Mountain Roofing and Exteriors, we deliver high-quality roofing and exterior solutions designed to protect and enhance Colorado homes and businesses. Our team is dedicated to providing dependable craftsmanship, honest guidance, and competitive pricing from start to finish. Whether you need a roof replacement or exterior upgrades, we are here to safeguard your investment.</p>
+    <div class="hero-actions">
+      <a href="#estimate" class="btn-primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="2"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/></svg>
+        Get a Free Estimate
+      </a>
+      <a href="#projects" class="btn-ghost-white">
+        View Our Work
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ——— TRUST BAR ——— -->
+<div class="trust-bar"><div class="trust-inner">
+<div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>Fully Licensed & Insured</span></div>
+<div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span>Transparent, Competitive Estimates</span></div>
+<div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>High-Performance Materials</span></div>
+<div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Dedicated Customer Support</span></div>
+</div></div>
+
+<!-- ——— SERVICES ——— -->
+<section class="services-bg py-section" id="services">
+  <div class="section-wrap">
+    <div class="section-heading" style="text-align:center;margin-left:auto;margin-right:auto;max-width:600px">
+      <span class="eyebrow">Our Services</span>
+      <h2>What We Build</h2>
+      <p>From new construction to full renovations, we bring skill and care to every project.</p>
+    </div>
+    <div class="services-grid">
+      <div class="svc-card"><div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div><h3>Residential Roof Replacement</h3><p>Expert service delivered with quality craftsmanship and clear communication from start to finish.</p><span class="svc-more">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></div>
+<div class="svc-card"><div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-4 0v2"/><path d="M8 7V5a2 2 0 0 0-4 0v2"/></svg></div><h3>Roof Repair and Maintenance</h3><p>Expert service delivered with quality craftsmanship and clear communication from start to finish.</p><span class="svc-more">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></div>
+<div class="svc-card"><div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div><h3>Commercial Roofing Systems</h3><p>Expert service delivered with quality craftsmanship and clear communication from start to finish.</p><span class="svc-more">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></div>
+<div class="svc-card"><div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></div><h3>Hail and Storm Damage Restoration</h3><p>Expert service delivered with quality craftsmanship and clear communication from start to finish.</p><span class="svc-more">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></div>
+<div class="svc-card"><div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 20h.01M7 20v-4"/><path d="M12 20v-8"/><path d="M17 20V8"/><path d="M22 4v16"/></svg></div><h3>Siding and Exterior Cladding</h3><p>Expert service delivered with quality craftsmanship and clear communication from start to finish.</p><span class="svc-more">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></div>
+<div class="svc-card"><div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="2"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/></svg></div><h3>Gutter Installation and Replacement</h3><p>Expert service delivered with quality craftsmanship and clear communication from start to finish.</p><span class="svc-more">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ——— PROJECTS / PORTFOLIO ——— -->
+<section class="py-section" id="projects">
+  <div class="section-wrap">
+    <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1rem;margin-bottom:3rem">
+      <div>
+        <span class="eyebrow">Our Work</span>
+        <h2 style="margin-top:.75rem">Projects That Speak <span style="color:var(--primary)">for Themselves</span></h2>
+      </div>
+      <a href="https://wa.me/17207833257" target="_blank" rel="noopener" class="btn-prim"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M20.5 3.5A11.9 11.9 0 0 0 12 .02C5.4.02.04 5.38.04 11.98c0 2.1.55 4.15 1.6 5.96L0 24l6.2-1.63a11.98 11.98 0 0 0 5.8 1.48h.01c6.6 0 11.97-5.36 11.98-11.96a11.9 11.9 0 0 0-3.5-8.4Z"/></svg> Contact us on WhatsApp</a>
+    </div>
+    <div class="projects-grid">
+      <div class="proj-card"><div class="proj-img"><img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=800&photo_reference=Af18TIrtqA3Sejmctb0ycix49gOLcQgYibUg1fjL1DR-ShJ7cZEZlawJaak4SkEjjC3YmtEM7M4uZYOVoHOlYh9Tc684yS4U-WAn3g02SFCm2FDGpTC-J2tYlOMVinIwRIfphYxCag0uEn-o8crns4HhobjeQ4lkr8fvX8M1MZAvtftpzSQPyeTMYJ0pXmmQDFgvTRGilh1Ijzxmx6FJ3hlAEZuosSbR6DbXoVL_jTZWMtTwFPpXaraOwBsYapcWXy-M0u44d4BGSTMa0JGe0Sw7qhkK7Ta88qp3YjwIGAh7dbfv00MZ3zkzp-hLSj0tAi0dLz7L_eG2JWz35Mk02LiIMJfVRp1zCQt-p4lCggWSNRLQ6LMsRl-FhriDa4v8mzlWzeoIVu1Mzvf8Uf80ORO-PElb1OCjgV8rcP71rio9Leji1g&key=AIzaSyD3j_Hiu79CXK7Y2WOScaclx05wFy0dpp0" alt="Completed Project" loading="lazy"><span class="proj-badge">Completed Project</span></div><div class="proj-body"><p class="proj-meta">colorado</p></div></div><div class="proj-card"><div class="proj-img"><img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=800&photo_reference=Af18TIpFggmHGi6Xb8ZNPh5B8_SYtWySHLQBfLtbF6ride-PwlimuwaJ3ozV5LfbfPZ54KwNedcCwjeVK-11F45-cMgkkW7_Q2IX8AqJq6iUeqerrsSE4XrLcBbfCxD9685LBHH3dXjXLFiwjPk0AHVppEZz_0JXJSKdjN5O_Izmq6U_aGgP4AORoM47xIEYql4-xcJOZ_y4Uz0DkAvqZdqS71A2CpkXLrVcZlVZuc866M188iaXs4nrL9nZ4qE97DF9w-maFOKF-Q5jAWe5qti15YED3JljgkQyYygnwxdOQoR13YNvoUp7uaPHKtZ9hN6xgNEy_9e5jD3IPWayVh0Pcu0QDuq4-axNReo_niKHnOycrIrUkT405eSihwx7Qz9Ph4V_wO66UP8gyiNlhdTLoR9Nv6-fxSxqGQfhDTZW_8LlMQ&key=AIzaSyD3j_Hiu79CXK7Y2WOScaclx05wFy0dpp0" alt="Recent Work" loading="lazy"><span class="proj-badge">Recent Work</span></div><div class="proj-body"><p class="proj-meta">colorado</p></div></div><div class="proj-card"><div class="proj-img"><img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=800&photo_reference=Af18TIqOlcdrSKscRSS5NyD9OMXNUzRTphWTbuQsXS8_T-lUvjwZL03dRJj1Kk48VQWhbNjdzMlipy_rLfvfxzxmLh58aUMzc52ZRcO4wLpdTWOfRPHEsn-VIZmoyhWFgMwDehL9zui8yAHbKgYib2ksYz0SNiO6bXzBOZX4rEWt7tZ0-bs0H9NRZb-wtRfyvbO-O2kMtP2PW6A6Imt5JKuvJnHCrGSfHtoQsn-Zgru6qFipw_s6VNRUzroHPW6K_8ksf1P97KS2FfGhOTOta3rlk_c08-IPn5XCLYJ9pJHpr6l2VBiQdmys80kJJDDVKi5JqY3A-0S-pt4Rf7IvdGaLEOB_4UbA56RX3YTCFS9NSGUWud4t1xLC3hyMOTSaugEPZklrowN3EGpoui30dlhiNgENBo4&key=AIzaSyD3j_Hiu79CXK7Y2WOScaclx05wFy0dpp0" alt="Portfolio" loading="lazy"><span class="proj-badge">Portfolio</span></div><div class="proj-body"><p class="proj-meta">colorado</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ——— WHY CHOOSE US ——— -->
+<section class="why-section" id="about">
+  <div class="section-wrap">
+    <span class="eyebrow">Why Choose Rocky Mountain Roofing and Exteriors</span>
+    <h2>A Project Well-Built Starts with <span>How It's Planned.</span></h2>
+    <div class="advantages">
+      <div class="adv"><div class="adv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="2"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/></svg></div><h3>Fair, Upfront Pricing</h3><p>We provide clear, detailed estimates so you know exactly what to expect with no hidden costs or surprises.</p></div>
+<div class="adv"><div class="adv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 12h6M9 15h4"/></svg></div><h3>Built for Colorado Weather</h3><p>We install robust roofing and exterior systems engineered to endure heavy snow, high winds, and severe hail.</p></div>
+<div class="adv"><div class="adv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><h3>Complete Exterior Solutions</h3><p>From roofs to siding and gutters, we coordinate complete exterior protection under one reliable team.</p></div>
+<div class="adv"><div class="adv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div><h3>Reliable Workmanship</h3><p>Our skilled installers follow strict industry standards to ensure lasting durability and peak structural integrity.</p></div>
+<div class="adv"><div class="adv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><h3>Clear Communication</h3><p>We keep you informed at every phase of your project, answering questions and providing regular progress updates.</p></div>
+<div class="adv"><div class="adv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><h3>Clean and Respectful Job Sites</h3><p>We treat your property with care, conducting thorough daily cleanups and magnetic nail sweeps to keep your grounds safe.</p></div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ——— OUR PROCESS ——— -->
+<section class="py-section" id="process">
+  <div class="section-wrap">
+    <div class="section-heading" style="text-align:center;margin-left:auto;margin-right:auto;max-width:600px">
+      <span class="eyebrow">Our Process</span>
+      <h2>Simple. Transparent. Delivered.</h2>
+      <p>Four clear steps from first call to final handover — no surprises along the way.</p>
+    </div>
+    <div class="process-steps"><div class="process-step reveal"><div class="process-num">01</div><div class="process-content"><h3>On-Site Inspection</h3><p>We thoroughly examine your roof and exteriors to identify wear, storm damage, or areas requiring repair.</p></div><div class="process-connector"></div></div><div class="process-step reveal"><div class="process-num">02</div><div class="process-content"><h3>Transparent Proposal</h3><p>You receive a comprehensive, itemized estimate outlining materials, project scope, and clear pricing options.</p></div><div class="process-connector"></div></div><div class="process-step reveal"><div class="process-num">03</div><div class="process-content"><h3>Professional Build</h3><p>Our crew executes the installation efficiently while adhering to manufacturer specifications and local building codes.</p></div><div class="process-connector"></div></div><div class="process-step reveal"><div class="process-num">04</div><div class="process-content"><h3>Final Inspection & Cleanup</h3><p>We perform a detailed walkthrough with you to ensure complete satisfaction and leave your property immaculate.</p></div></div></div>
+  </div>
+</section>
+
+<!-- ——— GOOGLE RATING ——— -->
+<section class="rating-section"><div class="rating-inner"><div class="rating-badge"><div class="rating-score">4.0</div><div class="rating-stars">★★★★☆</div><div class="rating-source">Google reviews on Google</div></div><div class="rating-text"><span class="eyebrow">Customer Rating</span><h2>Rocky Mountain Roofing and Exteriors is highly rated by our customers on Google.</h2><p>We're proud of the trust our clients place in us. Quality work and clear communication keep our customers coming back.</p></div></div></section>
+
+<!-- ——— SERVICE AREAS ——— -->
+<section class="service-areas py-section"><div class="section-wrap" style="text-align:center"><span class="eyebrow">Service Areas</span><h2 style="margin-top:1rem">Proudly Serving <span style="color:var(--primary)">colorado</span></h2><p style="margin-top:1rem;color:var(--muted);max-width:560px;margin-left:auto;margin-right:auto;font-size:.95rem">We serve colorado and the surrounding communities. Contact us to confirm coverage in your area.</p></div></section>
+
+<!-- ——— FAQ ——— -->
+<section class="py-section faq-section" id="faq">
+  <div class="section-wrap">
+    <div class="section-heading" style="text-align:center;margin-left:auto;margin-right:auto;max-width:600px;margin-bottom:2.5rem">
+      <span class="eyebrow">FAQ</span>
+      <h2>Common Questions</h2>
+    </div>
+    <div class="faq-list"><details class="faq-item" open><summary class="faq-q">How do I know if my roof needs a full replacement or just a repair?<svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="faq-a"><p>Minor issues like a few missing shingles or small localized leaks can often be repaired. However, widespread shingle deterioration, persistent leaks in multiple areas, or extensive hail damage typically indicate that a full replacement is the most cost-effective long-term solution.</p></div></details><details class="faq-item"><summary class="faq-q">How does Colorado weather impact my roof and exteriors?<svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="faq-a"><p>Colorado experiences extreme temperature swings, intense UV exposure, heavy snowfall, and frequent hailstorms. These factors can quickly degrade roofing granules, crack siding, and loosen gutters, making regular inspections essential.</p></div></details><details class="faq-item"><summary class="faq-q">Can you assist with storm and hail damage assessments?<svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="faq-a"><p>Yes, we provide thorough storm damage assessments to document roof and exterior impact. We supply comprehensive reports and detailed documentation to help you navigate the repair and replacement process smoothly.</p></div></details><details class="faq-item"><summary class="faq-q">How long does a typical roof replacement take?<svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="faq-a"><p>Most residential roof replacements take between one to three days, depending on the size of the home, the pitch of the roof, and weather conditions. We work efficiently to minimize any disruption to your daily routine.</p></div></details><details class="faq-item"><summary class="faq-q">Do you provide written estimates before starting work?<svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="faq-a"><p>Yes, we provide written, itemized estimates following an initial inspection. We review the scope of work and pricing with you directly so you can make an informed decision with complete confidence.</p></div></details></div>
+  </div>
+</section>
+
+<!-- ——— ESTIMATE FORM ——— -->
+<section class="estimate-section" id="estimate">
+  <div class="estimate-inner">
+    <div class="estimate-heading">
+      <span class="eyebrow" style="justify-content:center">Free Estimate</span>
+      <h2>Tell Us About Your Project</h2>
+      <p>Fill in a few details and we'll get back to you with a free, no-obligation quote.</p>
+    </div>
+    <div class="estimate-card">
+      <div class="form-progress">
+        <div class="prog-step active" id="prog-1"></div>
+        <div class="prog-step" id="prog-2"></div>
+        <div class="prog-step" id="prog-3"></div>
+      </div>
+
+      <!-- Step 1: Project Info -->
+      <div class="form-step active" id="step-1">
+        <div class="form-step-label">Step 1 of 3 — Project Details</div>
+        <div class="form-fields">
+          <div class="form-group">
+            <label class="form-label" for="f-type">Project Type</label>
+            <select id="f-type" class="form-select">
+              <option value="">Select a project type...</option>
+              <option>New Home Construction</option>
+              <option>Home Addition</option>
+              <option>Kitchen Remodel</option>
+              <option>Bathroom Remodel</option>
+              <option>Commercial Build</option>
+              <option>Roofing</option>
+              <option>Basement Finishing</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="f-desc">Describe your project</label>
+            <textarea id="f-desc" class="form-textarea" placeholder="Tell us what you have in mind..."></textarea>
+          </div>
+        </div>
+        <div class="form-nav">
+          <div></div>
+          <button class="btn-form-next" onclick="formNext(1)">Next Step →</button>
+        </div>
+      </div>
+
+      <!-- Step 2: Budget & Timeline -->
+      <div class="form-step" id="step-2">
+        <div class="form-step-label">Step 2 of 3 — Budget &amp; Timeline</div>
+        <div class="form-fields">
+          <div class="form-group">
+            <label class="form-label" for="f-budget">Approximate Budget</label>
+            <select id="f-budget" class="form-select">
+              <option value="">Select a range...</option>
+              <option>Under $10,000</option>
+              <option>$10,000 – $50,000</option>
+              <option>$50,000 – $150,000</option>
+              <option>$150,000 – $500,000</option>
+              <option>$500,000+</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="f-timeline">Preferred Start Date</label>
+            <select id="f-timeline" class="form-select">
+              <option value="">Select a timeframe...</option>
+              <option>As soon as possible</option>
+              <option>1 – 3 months</option>
+              <option>3 – 6 months</option>
+              <option>6+ months</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-nav">
+          <button class="btn-form-back" onclick="formBack(2)">← Back</button>
+          <button class="btn-form-next" onclick="formNext(2)">Next Step →</button>
+        </div>
+      </div>
+
+      <!-- Step 3: Contact Info -->
+      <div class="form-step" id="step-3">
+        <div class="form-step-label">Step 3 of 3 — Your Contact Info</div>
+        <div class="form-fields">
+          <div class="form-row two">
+            <div class="form-group">
+              <label class="form-label" for="f-name">Full Name</label>
+              <input id="f-name" type="text" class="form-input" placeholder="John Smith">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="f-phone">Phone Number</label>
+              <input id="f-phone" type="tel" class="form-input" placeholder="(555) 000-0000">
+            </div>
+          </div>
+          <div class="form-row two">
+            <div class="form-group">
+              <label class="form-label" for="f-email">Email Address</label>
+              <input id="f-email" type="email" class="form-input" placeholder="john@example.com">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="f-zip">Zip Code</label>
+              <input id="f-zip" type="text" class="form-input" placeholder="90210">
+            </div>
+          </div>
+        </div>
+        <div class="form-nav">
+          <button class="btn-form-back" onclick="formBack(3)">← Back</button>
+          <button class="btn-form-next" onclick="formSubmit()">Get My Free Estimate →</button>
+        </div>
+      </div>
+
+      <!-- Thanks -->
+      <div class="form-thanks" id="form-thanks">
+        <div class="form-thanks-icon">✅</div>
+        <h3>We've Got Your Request!</h3>
+        <p>Thank you for reaching out. We'll be in touch within 1 business day to discuss your project and schedule a free on-site consultation.</p>
+        <a href="https://wa.me/17207833257" target="_blank" rel="noopener" class="btn-contact"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M20.5 3.5A11.9 11.9 0 0 0 12 .02C5.4.02.04 5.38.04 11.98c0 2.1.55 4.15 1.6 5.96L0 24l6.2-1.63a11.98 11.98 0 0 0 5.8 1.48h.01c6.6 0 11.97-5.36 11.98-11.96a11.9 11.9 0 0 0-3.5-8.4Z"/></svg> Contact us on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ——— CTA BAND ——— -->
+<section class="cta-band">
+  <div class="cta-glow"></div>
+  <h2>Ready to Start Your Project?</h2>
+  <p>Get a free, no-obligation estimate from our team today.</p>
+  <a href="https://wa.me/17207833257" target="_blank" rel="noopener" class="btn-contact"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M20.5 3.5A11.9 11.9 0 0 0 12 .02C5.4.02.04 5.38.04 11.98c0 2.1.55 4.15 1.6 5.96L0 24l6.2-1.63a11.98 11.98 0 0 0 5.8 1.48h.01c6.6 0 11.97-5.36 11.98-11.96a11.9 11.9 0 0 0-3.5-8.4Z"/></svg> Contact us on WhatsApp</a>
+</section>
+
+<!-- ——— CONTACT ——— -->
+<section class="contact-section" id="contact">
+  <div class="contact-inner">
+    <span class="eyebrow" style="display:flex;justify-content:center">Contact</span>
+    <h2>Let's Talk About Your Project</h2>
+    <p>Reach out to schedule a site visit, ask a question, or request a free quote.</p>
+    <div class="contact-meta-row"><span>📞 (720) 783-3257</span>
+<span>📍 colorado</span></div>
+  </div>
+</section>
+
+<!-- ——— GALLERY ——— -->
+
+<section class="gallery" id="galeria">
+  <div class="gallery-inner">
+    <div style="text-align:center;margin-bottom:0">
+      <div class="section-eyebrow" style="display:block;font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:.6rem">Our Gallery</div>
+      <h2 style="font-family:inherit;font-size:clamp(1.5rem,2.5vw,2.3rem);font-weight:700;color:var(--text,var(--white,#111))">More of Our Work</h2>
+    </div>
+    <div class="gallery-grid">
+<div class="gallery-item item"><img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=800&photo_reference=Af18TIrtqA3Sejmctb0ycix49gOLcQgYibUg1fjL1DR-ShJ7cZEZlawJaak4SkEjjC3YmtEM7M4uZYOVoHOlYh9Tc684yS4U-WAn3g02SFCm2FDGpTC-J2tYlOMVinIwRIfphYxCag0uEn-o8crns4HhobjeQ4lkr8fvX8M1MZAvtftpzSQPyeTMYJ0pXmmQDFgvTRGilh1Ijzxmx6FJ3hlAEZuosSbR6DbXoVL_jTZWMtTwFPpXaraOwBsYapcWXy-M0u44d4BGSTMa0JGe0Sw7qhkK7Ta88qp3YjwIGAh7dbfv00MZ3zkzp-hLSj0tAi0dLz7L_eG2JWz35Mk02LiIMJfVRp1zCQt-p4lCggWSNRLQ6LMsRl-FhriDa4v8mzlWzeoIVu1Mzvf8Uf80ORO-PElb1OCjgV8rcP71rio9Leji1g&key=AIzaSyD3j_Hiu79CXK7Y2WOScaclx05wFy0dpp0" alt="" loading="lazy"></div>
+<div class="gallery-item"><img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=800&photo_reference=Af18TIpFggmHGi6Xb8ZNPh5B8_SYtWySHLQBfLtbF6ride-PwlimuwaJ3ozV5LfbfPZ54KwNedcCwjeVK-11F45-cMgkkW7_Q2IX8AqJq6iUeqerrsSE4XrLcBbfCxD9685LBHH3dXjXLFiwjPk0AHVppEZz_0JXJSKdjN5O_Izmq6U_aGgP4AORoM47xIEYql4-xcJOZ_y4Uz0DkAvqZdqS71A2CpkXLrVcZlVZuc866M188iaXs4nrL9nZ4qE97DF9w-maFOKF-Q5jAWe5qti15YED3JljgkQyYygnwxdOQoR13YNvoUp7uaPHKtZ9hN6xgNEy_9e5jD3IPWayVh0Pcu0QDuq4-axNReo_niKHnOycrIrUkT405eSihwx7Qz9Ph4V_wO66UP8gyiNlhdTLoR9Nv6-fxSxqGQfhDTZW_8LlMQ&key=AIzaSyD3j_Hiu79CXK7Y2WOScaclx05wFy0dpp0" alt="" loading="lazy"></div>
+<div class="gallery-item"><img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=800&photo_reference=Af18TIqOlcdrSKscRSS5NyD9OMXNUzRTphWTbuQsXS8_T-lUvjwZL03dRJj1Kk48VQWhbNjdzMlipy_rLfvfxzxmLh58aUMzc52ZRcO4wLpdTWOfRPHEsn-VIZmoyhWFgMwDehL9zui8yAHbKgYib2ksYz0SNiO6bXzBOZX4rEWt7tZ0-bs0H9NRZb-wtRfyvbO-O2kMtP2PW6A6Imt5JKuvJnHCrGSfHtoQsn-Zgru6qFipw_s6VNRUzroHPW6K_8ksf1P97KS2FfGhOTOta3rlk_c08-IPn5XCLYJ9pJHpr6l2VBiQdmys80kJJDDVKi5JqY3A-0S-pt4Rf7IvdGaLEOB_4UbA56RX3YTCFS9NSGUWud4t1xLC3hyMOTSaugEPZklrowN3EGpoui30dlhiNgENBo4&key=AIzaSyD3j_Hiu79CXK7Y2WOScaclx05wFy0dpp0" alt="" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ——— MAPS ——— -->
+<section class="maps-section">
+  <div class="maps-inner">
+    <div>
+      <div class="maps-eyebrow">Find Us</div>
+      <p class="maps-address">895 N Laredo St C, Aurora, CO 80011, USA</p>
+    </div>
+    <div class="maps-embed-wrap">
+      <iframe src="https://www.google.com/maps?q=895%20N%20Laredo%20St%20C%2C%20Aurora%2C%20CO%2080011%2C%20USA&output=embed" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ——— FOOTER ——— -->
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand-name">Rocky Mountain Roofing and Exteriors</div>
+      <p class="footer-brand-desc">At Rocky Mountain Roofing and Exteriors, we deliver high-quality roofing and exterior solutions designed to protect and enhance Colorado homes and businesses. Our team is dedicated to providing dependable craftsmanship, honest guidance, and competitive pricing from start to finish. Whether you need a roof replacement or exterior upgrades, we are here to safeguard your investment.</p>
+      <div style="display:flex;gap:.5rem;margin-top:1rem"><a href="https://wa.me/17207833257" target="_blank" rel="noopener" class="soc soc-btn"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M20.5 3.5A11.9 11.9 0 0 0 12 .02C5.4.02.04 5.38.04 11.98c0 2.1.55 4.15 1.6 5.96L0 24l6.2-1.63a11.98 11.98 0 0 0 5.8 1.48h.01c6.6 0 11.97-5.36 11.98-11.96a11.9 11.9 0 0 0-3.5-8.4Z"/></svg></a></div>
+    </div>
+    <div>
+      <h4>Navigation</h4>
+      <div class="footer-links">
+        <a href="#home" class="footer-link">Home</a>
+        <a href="#services" class="footer-link">Services</a>
+        <a href="#projects" class="footer-link">Projects</a>
+        <a href="#about" class="footer-link">About</a>
+        <a href="#contact" class="footer-link">Contact</a>
+      </div>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <div class="footer-contact-list">
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5A11.9 11.9 0 0 0 12 .02C5.4.02.04 5.38.04 11.98c0 2.1.55 4.15 1.6 5.96L0 24l6.2-1.63a11.98 11.98 0 0 0 5.8 1.48h.01c6.6 0 11.97-5.36 11.98-11.96a11.9 11.9 0 0 0-3.5-8.4Z"/></svg>
+          <a href="https://wa.me/17207833257" target="_blank">+1 (720) 783-3257</a>
+        </div>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>895 N Laredo St C, Aurora, CO 80011, USA</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-cta-col">
+      <h4>Free Estimate</h4>
+      <p>Get a detailed, no-obligation quote for your construction or remodeling project.</p>
+      <a href="#estimate" class="btn-footer-cta">Request a Quote</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-bottom-inner">
+      <span>© 2025 Rocky Mountain Roofing and Exteriors. All rights reserved.</span>
+      <a href="https://nexoarg.com" target="_blank" rel="noopener">Website by NEXO-ARG</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ——— FAB WhatsApp ——— -->
+<a href="https://wa.me/17207833257" target="_blank" rel="noopener" class="fab" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5A11.9 11.9 0 0 0 12 .02C5.4.02.04 5.38.04 11.98c0 2.1.55 4.15 1.6 5.96L0 24l6.2-1.63a11.98 11.98 0 0 0 5.8 1.48h.01c6.6 0 11.97-5.36 11.98-11.96a11.9 11.9 0 0 0-3.5-8.4Z"/></svg>
+</a>
+
+<script>
+/* Reveal on scroll */
+(function(){
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})
+  },{threshold:.08,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.svc-card,.proj-card,.adv,.process-step,.faq-item,.section-heading,.trust-item').forEach(function(el){
+    el.classList.add('reveal');io.observe(el)
+  });
+})();
+
+/* Multi-step estimate form */
+function formNext(step) {
+  document.getElementById('step-'+step).classList.remove('active');
+  document.getElementById('step-'+(step+1)).classList.add('active');
+  document.getElementById('prog-'+(step+1)).classList.add('active');
+}
+function formBack(step) {
+  document.getElementById('step-'+step).classList.remove('active');
+  document.getElementById('step-'+(step-1)).classList.add('active');
+}
+function formSubmit() {
+  document.getElementById('step-3').classList.remove('active');
+  document.getElementById('form-thanks').style.display='block';
+}
+</script>
+
+</body>
+</html>
