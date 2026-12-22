@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Michael & Son Services — Professional Construction</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+/* ——— Design tokens ——— */
+:root{
+  --primary:#4e341e;
+  --bg:#fafafa;
+  --ink:#1e2229;
+  --surface:#f4f4f6;
+  --card:#ffffff;
+  --border:#e5e7eb;
+  --muted:#6b7280;
+  --fg:#1e2229;
+  --radius:8px;
+  --tr:220ms ease;
+  --shadow-elegant:0 20px 60px -20px rgba(30,34,41,.25);
+  --shadow-glow:0 0 0 1px color-mix(in srgb,var(--primary) 15%,transparent),0 20px 50px -15px color-mix(in srgb,var(--primary) 35%,transparent);
+  --font:'Plus Jakarta Sans',system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--fg);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+h1,h2,h3,h4{font-family:var(--font);letter-spacing:-.02em}
+
+/* ——— EYEBROW ——— */
+.eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-size:.7rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--primary)}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor;display:inline-block;flex-shrink:0}
+
+/* ——— NAVBAR ——— */
+.navbar{position:sticky;top:0;z-index:100;border-bottom:1px solid rgba(229,231,235,.7);background:rgba(250,250,250,.88);backdrop-filter:blur(12px)}
+.navbar-inner{max-width:1280px;margin:0 auto;padding:0 2.5rem;height:80px;display:flex;align-items:center;justify-content:space-between}
+.nav-brand{display:flex;align-items:center;gap:.75rem}
+.nav-brand-icon{width:40px;height:40px;border-radius:var(--radius);background:var(--ink);display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden}
+.nav-brand-icon img{width:100%;height:100%;object-fit:cover;border-radius:4px}
+.nav-brand-icon-init{color:#fff;font-size:.85rem;font-weight:900}
+.nav-brand-text{display:flex;flex-direction:column;line-height:1}
+.nav-brand-name{font-size:.9rem;font-weight:700;letter-spacing:.04em}
+.nav-brand-tagline{font-size:.6rem;font-weight:600;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+.nav-links{display:none;align-items:center;gap:2rem}
+@media(min-width:1024px){.nav-links{display:flex}}
+.nav-link{font-size:.85rem;font-weight:500;color:rgba(30,34,41,.75);transition:color var(--tr)}
+.nav-link:hover{color:var(--primary)}
+.btn-nav{display:none;padding:.6rem 1.4rem;background:var(--primary);color:#fff;border-radius:var(--radius);font-size:.82rem;font-weight:600;transition:transform var(--tr);box-shadow:var(--shadow-glow)}
+.btn-nav:hover{transform:translateY(-1px)}
+@media(min-width:1024px){.btn-nav{display:inline-flex}}
+
+/* ——— HERO ——— */
+.hero{position:relative;overflow:hidden;min-height:88vh;display:flex;align-items:center}
+.hero-bg{position:absolute;inset:0;overflow:hidden}
+.hero-bg img{width:100%;height:100%;object-fit:cover}
+.hero-bg-init,.hero-bg .hero-initials{width:100%;height:100%;background:linear-gradient(135deg,#111827 0%,#1f2a40 100%);display:flex;align-items:center;justify-content:center;font-family:var(--font);font-size:min(22rem,32vw);color:rgba(255,255,255,.04);font-weight:800;letter-spacing:-.05em}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(30,34,41,.93) 0%,rgba(17,24,39,.72) 60%,color-mix(in srgb,var(--primary) 45%,transparent) 100%)}
+.hero-content{position:relative;z-index:1;max-width:1280px;width:100%;margin:0 auto;padding:7rem 2.5rem 5rem}
+.hero h1{margin-top:1.25rem;font-size:clamp(2.5rem,6vw,4.5rem);font-weight:900;line-height:1.03;color:#fff;max-width:900px}
+.hero h1 span{color:var(--secondary)}
+.hero-subtitle{margin-top:1.5rem;font-size:clamp(1rem,1.5vw,1.25rem);font-weight:500;color:rgba(255,255,255,.95);max-width:600px}
+.hero-desc{margin-top:.75rem;font-size:.95rem;color:rgba(255,255,255,.72);max-width:580px;line-height:1.75}
+.hero-actions{margin-top:2.5rem;display:flex;flex-wrap:wrap;gap:1rem}
+.btn-primary{display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 1.75rem;background:var(--primary);color:#fff;border-radius:var(--radius);font-size:.85rem;font-weight:600;box-shadow:var(--shadow-glow);transition:transform var(--tr)}
+.btn-primary:hover{transform:translateY(-2px)}
+.btn-ghost-white{display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 1.75rem;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.06);color:#fff;border-radius:var(--radius);font-size:.85rem;font-weight:600;backdrop-filter:blur(4px);transition:background var(--tr)}
+.btn-ghost-white:hover{background:rgba(255,255,255,.14)}
+
+/* ——— TRUST BAR ——— */
+.trust-bar{background:var(--ink);padding:1.5rem 2.5rem}
+.trust-inner{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem}
+@media(min-width:768px){.trust-inner{grid-template-columns:repeat(4,1fr)}}
+.trust-item{display:flex;align-items:center;gap:.75rem;color:#fff}
+.trust-item svg{width:22px;height:22px;flex-shrink:0;color:var(--secondary)}
+.trust-item span{font-size:.82rem;font-weight:600;letter-spacing:.03em}
+
+/* ——— SECTION CONTAINERS ——— */
+.section-wrap{max-width:1280px;margin:0 auto;padding:0 2.5rem}
+.py-section{padding:5rem 0}
+@media(min-width:768px){.py-section{padding:7rem 0}}
+.section-heading{margin-bottom:3.5rem}
+.section-heading h2{margin-top:1rem;font-size:clamp(1.75rem,3vw,2.75rem);font-weight:700}
+.section-heading p{margin-top:1rem;font-size:.95rem;color:var(--muted);line-height:1.75;max-width:580px}
+
+/* ——— SERVICES ——— */
+.services-bg{background:color-mix(in srgb,var(--surface) 50%,white)}
+.services-grid{display:grid;gap:1.5rem}
+@media(min-width:768px){.services-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.services-grid{grid-template-columns:repeat(3,1fr)}}
+.svc-card{border:1px solid var(--border);border-radius:calc(var(--radius)+4px);background:var(--card);padding:1.75rem;transition:transform var(--tr),border-color var(--tr),box-shadow var(--tr)}
+.svc-card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--primary) 40%,transparent);box-shadow:var(--shadow-elegant)}
+.svc-icon{width:48px;height:48px;border-radius:var(--radius);background:var(--ink);color:var(--primary);display:flex;align-items:center;justify-content:center}
+.svc-icon svg{width:24px;height:24px}
+.svc-card h3{margin-top:1.25rem;font-size:1rem;font-weight:700}
+.svc-card p{margin-top:.5rem;font-size:.82rem;color:var(--muted);line-height:1.7}
+.svc-more{margin-top:1.25rem;display:inline-flex;align-items:center;gap:.25rem;font-size:.82rem;font-weight:600;color:var(--primary);opacity:0;transition:opacity var(--tr)}
+.svc-card:hover .svc-more{opacity:1}
+
+/* ——— PROJECTS GRID ——— */
+.projects-grid{display:grid;gap:2rem}
+@media(min-width:768px){.projects-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.projects-grid{grid-template-columns:repeat(3,1fr)}}
+.proj-card{border:1px solid var(--border);border-radius:calc(var(--radius)+4px);background:var(--card);overflow:hidden;transition:transform var(--tr),box-shadow var(--tr)}
+.proj-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-elegant)}
+.proj-img{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--surface)}
+.proj-img img{width:100%;height:100%;object-fit:cover;transition:transform 700ms}
+.proj-card:hover .proj-img img{transform:scale(1.04)}
+.proj-badge{position:absolute;top:1rem;left:1rem;background:var(--primary);color:#fff;font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.3rem .7rem;border-radius:30px}
+.proj-body{padding:1.5rem}
+.proj-meta{font-size:.75rem;font-weight:600;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.proj-body h3{margin-top:.4rem;font-size:1rem;font-weight:700}
+.proj-body p{margin-top:.4rem;font-size:.82rem;color:var(--muted);line-height:1.6}
+.illustrative-note{font-size:.72rem;color:var(--muted);margin-bottom:1.5rem;display:flex;align-items:center;gap:.35rem}
+
+/* ——— WHY CHOOSE US ——— */
+.why-section{background:var(--ink);padding:5rem 0;color:#fff}
+@media(min-width:768px){.why-section{padding:7rem 0}}
+.why-section .eyebrow{color:var(--primary)}
+.why-section h2{margin-top:1rem;font-size:clamp(1.75rem,3vw,2.75rem);font-weight:700;color:#fff;max-width:700px}
+.why-section h2 span{color:var(--primary)}
+.advantages{display:grid;gap:2rem;margin-top:3.5rem}
+@media(min-width:640px){.advantages{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.advantages{grid-template-columns:repeat(3,1fr)}}
+.adv{display:flex;flex-direction:column;gap:.6rem}
+.adv-icon{width:44px;height:44px;border-radius:var(--radius);background:color-mix(in srgb,var(--primary) 15%,transparent);color:var(--primary);display:flex;align-items:center;justify-content:center}
+.adv-icon svg{width:22px;height:22px}
+.adv h3{font-size:.95rem;font-weight:700;color:#fff}
+.adv p{font-size:.82rem;color:rgba(255,255,255,.65);line-height:1.7}
+
+/* ——— PROCESS ——— */
+.process-steps{display:grid;gap:2rem;margin-top:2.5rem}
+@media(min-width:768px){.process-steps{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.process-steps{grid-template-columns:repeat(4,1fr);position:relative}}
+.process-step{position:relative;padding:2rem;border:1px solid var(--border);border-radius:calc(var(--radius)+4px);background:var(--card);transition:transform var(--tr),box-shadow var(--tr)}
+.process-step:hover{transform:translateY(-4px);box-shadow:var(--shadow-elegant)}
+.process-num{font-size:3.5rem;font-weight:900;color:color-mix(in srgb,var(--primary) 12%,transparent);line-height:1;margin-bottom:1rem}
+.process-content h3{font-size:1rem;font-weight:700}
+.process-content p{margin-top:.5rem;font-size:.82rem;color:var(--muted);line-height:1.7}
+.process-connector{display:none}
+@media(min-width:1024px){
+  .process-connector{display:block;position:absolute;top:50%;right:-1.1rem;width:2.2rem;height:2px;background:var(--border);z-index:1}
+  .process-step:last-child .process-connector{display:none}
+}
+
+/* ——— GOOGLE RATING ——— */
+.rating-section{padding:4rem 0;background:color-mix(in srgb,var(--primary) 6%,white)}
+.rating-inner{max-width:1280px;margin:0 auto;padding:0 2.5rem;display:flex;flex-wrap:wrap;align-items:center;gap:3rem}
+.rating-badge{flex-shrink:0;text-align:center;padding:2rem 2.5rem;background:var(--card);border-radius:calc(var(--radius)+4px);border:1px solid var(--border);box-shadow:var(--shadow-elegant)}
+.rating-score{font-size:4rem;font-weight:900;color:var(--primary);line-height:1}
+.rating-stars{font-size:1.5rem;color:#f59e0b;margin:.4rem 0}
+.rating-source{font-size:.75rem;color:var(--muted);font-weight:600}
+.rating-text{flex:1;min-width:220px}
+.rating-text h2{font-size:clamp(1.5rem,2.5vw,2rem);font-weight:700;margin-top:.75rem}
+.rating-text p{margin-top:.75rem;font-size:.95rem;color:var(--muted);line-height:1.75}
+
+/* ——— SERVICE AREAS ——— */
+.service-areas{background:var(--surface)}
+
+/* ——— FAQ ——— */
+.faq-list{display:flex;flex-direction:column;gap:.75rem;max-width:800px;margin:0 auto}
+.faq-item{border:1px solid var(--border);border-radius:calc(var(--radius)+4px);background:var(--card);overflow:hidden;transition:border-color var(--tr)}
+.faq-item[open]{border-color:color-mix(in srgb,var(--primary) 40%,transparent)}
+.faq-q{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.25rem 1.5rem;cursor:pointer;font-size:.95rem;font-weight:600;list-style:none;user-select:none}
+.faq-q::-webkit-details-marker{display:none}
+.faq-icon{width:18px;height:18px;flex-shrink:0;color:var(--muted);transition:transform var(--tr)}
+.faq-item[open] .faq-icon{transform:rotate(180deg)}
+.faq-a{padding:0 1.5rem 1.25rem}
+.faq-a p{font-size:.88rem;color:var(--muted);line-height:1.75}
+
+/* ——— ESTIMATE FORM ——— */
+.estimate-section{padding:5rem 0;background:color-mix(in srgb,var(--primary) 4%,white)}
+@media(min-width:768px){.estimate-section{padding:7rem 0}}
+.estimate-inner{max-width:720px;margin:0 auto;padding:0 2.5rem}
+.estimate-heading{text-align:center;margin-bottom:3rem}
+.estimate-heading h2{margin-top:.75rem;font-size:clamp(1.75rem,3vw,2.5rem);font-weight:700}
+.estimate-heading p{margin-top:.75rem;font-size:.95rem;color:var(--muted)}
+.estimate-card{background:var(--card);border:1px solid var(--border);border-radius:calc(var(--radius)+8px);padding:2.5rem;box-shadow:var(--shadow-elegant)}
+.form-progress{display:flex;align-items:center;gap:.5rem;margin-bottom:2rem}
+.prog-step{flex:1;height:4px;border-radius:2px;background:var(--border);transition:background var(--tr)}
+.prog-step.active{background:var(--primary)}
+.form-step-label{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:1.5rem}
+.form-step{display:none}
+.form-step.active{display:block}
+.form-fields{display:grid;gap:1.25rem}
+.form-row{display:grid;gap:1.25rem}
+@media(min-width:600px){.form-row.two{grid-template-columns:1fr 1fr}}
+.form-group{display:flex;flex-direction:column;gap:.5rem}
+.form-label{font-size:.82rem;font-weight:600;color:var(--fg)}
+.form-input,.form-select,.form-textarea{padding:.75rem 1rem;border:1px solid var(--border);border-radius:var(--radius);font-family:var(--font);font-size:.88rem;color:var(--fg);background:var(--bg);transition:border-color var(--tr)}
+.form-input:focus,.form-select:focus,.form-textarea:focus{outline:none;border-color:var(--primary)}
+.form-textarea{resize:vertical;min-height:100px}
+.form-nav{display:flex;justify-content:space-between;align-items:center;margin-top:2rem;gap:1rem}
+.btn-form-next{flex:1;padding:.85rem 1.5rem;background:var(--primary);color:#fff;border:none;border-radius:var(--radius);font-family:var(--font);font-size:.88rem;font-weight:600;cursor:pointer;box-shadow:var(--shadow-glow);transition:transform var(--tr)}
+.btn-form-next:hover{transform:translateY(-1px)}
+.btn-form-back{padding:.85rem 1.5rem;background:transparent;color:var(--muted);border:1px solid var(--border);border-radius:var(--radius);font-family:var(--font);font-size:.88rem;font-weight:600;cursor:pointer;transition:border-color var(--tr)}
+.btn-form-back:hover{border-color:var(--fg);color:var(--fg)}
+.form-thanks{display:none;text-align:center;padding:1rem 0}
+.form-thanks-icon{font-size:3rem;margin-bottom:1rem}
+.form-thanks h3{font-size:1.4rem;font-weight:700}
+.form-thanks p{margin-top:.75rem;font-size:.88rem;color:var(--muted)}
+.btn-thanks-wa{display:inline-flex;align-items:center;gap:.5rem;margin-top:1.5rem;padding:.9rem 1.75rem;background:var(--primary);color:#fff;border-radius:var(--radius);font-size:.85rem;font-weight:600;box-shadow:var(--shadow-glow);transition:transform var(--tr)}
+.btn-thanks-wa:hover{transform:translateY(-2px)}
+
+/* ——— CTA BAND ——— */
+.cta-band{position:relative;overflow:hidden;padding:5rem 2.5rem;background:var(--ink);text-align:center}
+.cta-glow{position:absolute;width:600px;height:600px;border-radius:50%;background:color-mix(in srgb,var(--primary) 18%,transparent);filter:blur(80px);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+.cta-band h2{position:relative;font-size:clamp(1.75rem,3.5vw,2.75rem);font-weight:700;color:#fff;max-width:700px;margin:0 auto}
+.cta-band p{position:relative;margin-top:1rem;font-size:.95rem;color:rgba(255,255,255,.75);max-width:500px;margin-left:auto;margin-right:auto}
+.btn-contact{position:relative;display:inline-flex;align-items:center;gap:.5rem;margin-top:2rem;padding:1rem 2rem;background:var(--primary);color:#fff;border-radius:var(--radius);font-size:.9rem;font-weight:600;box-shadow:var(--shadow-glow);transition:transform var(--tr)}
+.btn-contact:hover{transform:translateY(-2px)}
+
+/* ——— CONTACT ——— */
+.contact-section{padding:5rem 0}
+@media(min-width:768px){.contact-section{padding:7rem 0}}
+.contact-inner{max-width:680px;margin:0 auto;padding:0 2.5rem;text-align:center}
+.contact-inner h2{margin-top:.75rem;font-size:clamp(1.75rem,3vw,2.5rem);font-weight:700}
+.contact-inner p{margin-top:1rem;font-size:.95rem;color:var(--muted);line-height:1.75}
+.contact-meta-row{margin-top:2rem;display:flex;flex-wrap:wrap;justify-content:center;gap:1.25rem}
+.contact-meta-row span{font-size:.88rem;font-weight:500;color:var(--muted)}
+
+/* ——— FOOTER ——— */
+.site-footer{background:var(--ink);color:rgba(255,255,255,.75);padding:5rem 2.5rem 2rem}
+.footer-grid{max-width:1280px;margin:0 auto;display:grid;gap:3rem}
+@media(min-width:768px){.footer-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.footer-grid{grid-template-columns:1.5fr 1fr 1fr 1.2fr}}
+.footer-brand-name{font-size:1.1rem;font-weight:700;color:#fff;letter-spacing:.02em}
+.footer-brand-desc{margin-top:.75rem;font-size:.82rem;line-height:1.75;max-width:260px}
+.site-footer h4{font-size:.78rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:1.25rem}
+.footer-links{display:flex;flex-direction:column;gap:.6rem}
+.footer-link{font-size:.85rem;transition:color var(--tr)}
+.footer-link:hover{color:#fff}
+.footer-contact-list{display:flex;flex-direction:column;gap:.75rem}
+.footer-contact-item{display:flex;align-items:center;gap:.6rem;font-size:.82rem}
+.footer-contact-item svg{width:14px;height:14px;flex-shrink:0;color:var(--primary)}
+.footer-cta-col p{font-size:.82rem;line-height:1.75;margin-bottom:1.25rem}
+.btn-footer-cta{display:inline-flex;padding:.75rem 1.5rem;background:var(--primary);color:#fff;border-radius:var(--radius);font-size:.82rem;font-weight:600;transition:transform var(--tr)}
+.btn-footer-cta:hover{transform:translateY(-1px)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.08);margin-top:3rem;padding-top:2rem}
+.footer-bottom-inner{max-width:1280px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;font-size:.78rem;color:rgba(255,255,255,.4)}
+.footer-bottom-inner a{color:rgba(255,255,255,.4);transition:color var(--tr)}
+.footer-bottom-inner a:hover{color:rgba(255,255,255,.8)}
+.soc-btn{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:var(--radius);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.65);transition:border-color var(--tr),color var(--tr)}
+.soc-btn:hover{border-color:var(--primary);color:var(--primary)}
+
+/* ——— GALLERY ——— */
+.gallery{padding:5rem 0;background:var(--surface)}
+.gallery-inner{max-width:1280px;margin:0 auto;padding:0 2.5rem}
+.gallery-grid{display:grid;gap:1rem;margin-top:2.5rem;grid-template-columns:repeat(2,1fr)}
+@media(min-width:768px){.gallery-grid{grid-template-columns:repeat(3,1fr)}}
+.gallery-item{border-radius:calc(var(--radius)+2px);overflow:hidden;aspect-ratio:1;background:var(--border)}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform 600ms}
+.gallery-item:hover img{transform:scale(1.05)}
+.gallery-item.item{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+
+/* ——— MAPS ——— */
+.maps-section{background:var(--surface);border-top:1px solid var(--border)}
+.maps-inner{max-width:1280px;margin:0 auto;padding:3rem 2.5rem;display:grid;gap:2rem}
+@media(min-width:768px){.maps-inner{grid-template-columns:1fr 2fr;align-items:center}}
+.maps-eyebrow{font-size:.7rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--primary);margin-bottom:.5rem}
+.maps-address{font-size:.9rem;color:var(--muted)}
+.maps-embed-wrap{height:300px;border-radius:calc(var(--radius)+4px);overflow:hidden;border:1px solid var(--border)}
+
+/* ——— FAB ——— */
+.fab{position:fixed;bottom:1.75rem;right:1.75rem;z-index:999;width:52px;height:52px;border-radius:50%;background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,.45);transition:transform var(--tr)}
+.fab:hover{transform:scale(1.1)}
+.fab svg{width:26px;height:26px}
+
+/* ——— REVEAL ——— */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity 600ms ease,transform 600ms ease}
+.reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<!-- ——— NAVBAR ——— -->
+<nav class="navbar">
+  <div class="navbar-inner">
+    <div class="nav-brand">
+      <div class="nav-brand-icon"><img src="data:image/png;base64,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" class="nav-logo-img" alt="Michael & Son Services"></div>
+      <div class="nav-brand-text">
+        <span class="nav-brand-name">Michael & Son Services</span>
+        <span class="nav-brand-tagline">Professional Construction</span>
+      </div>
+    </div>
+    <div class="nav-links">
+      <a href="#home" class="nav-link">Home</a>
+      <a href="#services" class="nav-link">Services</a>
+      <a href="#projects" class="nav-link">Projects</a>
+      <a href="#about" class="nav-link">About</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </div>
+    <a href="#estimate" class="btn-nav">Get a Free Estimate</a>
+  </div>
+</nav>
+
+<!-- ——— HERO ——— -->
+<section class="hero" id="home">
+  <div class="hero-bg"><img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=800&photo_reference=Af18TIomDVni3GBW5oleOMIMOeJ9w_l4P89eF7mE9eObrW-Edi5K-4PWLkE6sF2u3b_onZ6PqgYREy-N7SVrBOF1ETLjbDdr9kZE8F091lBaoyRRgaRoh9Y26uLcwhaZBbK4NC-CDMsdNpqWZB3x-2Qqtq4I3ceyhuUAgX54P_4ifh0ZU7gn0UMpcuDP9u0K7D8r8Y0aqUBuC5sWWAo5a5oq05NOLi7au06zAuO8N4AnBiWWRttYSDNqTOzb4YoM3u98E43z-fAYYgKoUcRovSOSbPqZq_1KPxEKEuIXkIAiXO-h_HWS5NfrXC0qeLLciwYoapCDptT37HK25e_OauthHBdNmNd1JHpT1gb97XPp5H5BkWcz6WZYlWKE4LYYxExp9BY_nVEFOJNooAOxt_1L247aSyZVT4GKbwqbwl4fviNItQ&key=AIzaSyD3j_Hiu79CXK7Y2WOScaclx05wFy0dpp0" alt="" loading="lazy"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <span class="eyebrow" style="color:rgba(255,255,255,.75)">Washington dc · Professional Contractors</span>
+    <h1>Reliable plumbing solutions for your Washington DC home.</h1>
+    <p class="hero-subtitle">At Michael & Son Services, we provide expert plumbing solutions to homeowners throughout the Washington DC area. We are committed to maintaining your home's infrastructure with professional care and efficient service. Our team prioritizes clear communication and technical expertise on every job we perform.</p>
+    <div class="hero-actions">
+      <a href="#estimate" class="btn-primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="2"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/></svg>
+        Get a Free Estimate
+      </a>
+      <a href="#projects" class="btn-ghost-white">
+        View Our Work
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ——— TRUST BAR ——— -->
+<div class="trust-bar"><div class="trust-inner">
+<div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>Licensed and Insured Professionals</span></div>
+<div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span>Clean and Respectful Technicians</span></div>
+<div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>Transparent Communication</span></div>
+<div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Prompt Response Times</span></div>
+</div></div>
+
+<!-- ——— SERVICES ——— -->
+<section class="services-bg py-section" id="services">
+  <div class="section-wrap">
+    <div class="section-heading" style="text-align:center;margin-left:auto;margin-right:auto;max-width:600px">
+      <span class="eyebrow">Our Services</span>
+      <h2>What We Build</h2>
+      <p>From new construction to full renovations, we bring skill and care to every project.</p>
+    </div>
+    <div class="services-grid">
+      <div class="svc-card"><div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div><h3>Emergency Leak Repair</h3><p>Expert service delivered with quality craftsmanship and clear communication from start to finish.</p><span class="svc-more">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></div>
+<div class="svc-card"><div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-4 0v2"/><path d="M8 7V5a2 2 0 0 0-4 0v2"/></svg></div><h3>Drain Cleaning Services</h3><p>Expert service delivered with quality craftsmanship and clear communication from start to finish.</p><span class="svc-more">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></div>
+<div class="svc-card"><div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div><h3>Water Heater Installation</h3><p>Expert service delivered with quality craftsmanship and clear communication from start to finish.</p><span class="svc-more">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></div>
+<div class="svc-card"><div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></div><h3>Pipe Inspection and Maintenance</h3><p>Expert service delivered with quality craftsmanship and clear communication from start to finish.</p><span class="svc-more">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></div>
+<div class="svc-card"><div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 20h.01M7 20v-4"/><path d="M12 20v-8"/><path d="M17 20V8"/><path d="M22 4v16"/></svg></div><h3>Fixture Replacement and Upgrades</h3><p>Expert service delivered with quality craftsmanship and clear communication from start to finish.</p><span class="svc-more">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ——— PROJECTS / PORTFOLIO ——— -->
+<section class="py-section" id="projects">
+  <div class="section-wrap">
+    <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1rem;margin-bottom:3rem">
+      <div>
+        <span class="eyebrow">Our Work</span>
+        <h2 style="margin-top:.75rem">Projects That Speak <span style="color:var(--primary)">for Themselves</span></h2>
+      </div>
+      <a href="https://wa.me/17036357606" target="_blank" rel="noopener" class="btn-prim"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M20.5 3.5A11.9 11.9 0 0 0 12 .02C5.4.02.04 5.38.04 11.98c0 2.1.55 4.15 1.6 5.96L0 24l6.2-1.63a11.98 11.98 0 0 0 5.8 1.48h.01c6.6 0 11.97-5.36 11.98-11.96a11.9 11.9 0 0 0-3.5-8.4Z"/></svg> Contact us on WhatsApp</a>
+    </div>
+    <div class="projects-grid">
+      <div class="proj-card"><div class="proj-img"><img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=800&photo_reference=Af18TIomDVni3GBW5oleOMIMOeJ9w_l4P89eF7mE9eObrW-Edi5K-4PWLkE6sF2u3b_onZ6PqgYREy-N7SVrBOF1ETLjbDdr9kZE8F091lBaoyRRgaRoh9Y26uLcwhaZBbK4NC-CDMsdNpqWZB3x-2Qqtq4I3ceyhuUAgX54P_4ifh0ZU7gn0UMpcuDP9u0K7D8r8Y0aqUBuC5sWWAo5a5oq05NOLi7au06zAuO8N4AnBiWWRttYSDNqTOzb4YoM3u98E43z-fAYYgKoUcRovSOSbPqZq_1KPxEKEuIXkIAiXO-h_HWS5NfrXC0qeLLciwYoapCDptT37HK25e_OauthHBdNmNd1JHpT1gb97XPp5H5BkWcz6WZYlWKE4LYYxExp9BY_nVEFOJNooAOxt_1L247aSyZVT4GKbwqbwl4fviNItQ&key=AIzaSyD3j_Hiu79CXK7Y2WOScaclx05wFy0dpp0" alt="Completed Project" loading="lazy"><span class="proj-badge">Completed Project</span></div><div class="proj-body"><p class="proj-meta">Washington dc</p></div></div><div class="proj-card"><div class="proj-img"><img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=800&photo_reference=Af18TIrC2UYgOFAGtk1wgdTkORvOW8u5IwgYtAd5Ze2nO0mbo1n-YJ9CZ6LXct--oBEKHIxrNmJxSMRKDMW9FVIZTDcO95wOdIDReGO_WLrvGZRtlmHmmrDea1EFz7k6sTeOtREMDr78wm-KPE8ynvTzdjMiFOCt0BHf6zBGB5rMyziKSIKKuhEOHClt1sxdQdYTzT2WoeOcZCUUfHSqKU8dbEWUIDEAYIq3x4rTe7ovR1jfnySwlw1Ggk-BUsx1Xr-LaRU3Ualkt30IKjS64x9gxvx_V1A1MJlz1P0P8Cq0NG8Xwrq7U_RqjE8_E-YVlWsNZjSMnbWojDg8aJJhG_sj0ZtHEmkK4Gz6mdTe7gTKIBdzc-dI183wbcneYoC5-h03d4qwper9ldNljGTPWglL9ibMQ0c&key=AIzaSyD3j_Hiu79CXK7Y2WOScaclx05wFy0dpp0" alt="Recent Work" loading="lazy"><span class="proj-badge">Recent Work</span></div><div class="proj-body"><p class="proj-meta">Washington dc</p></div></div><div class="proj-card"><div class="proj-img"><img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=800&photo_reference=Af18TIpZS8FAHroyevzSVr61dKHa_tpqZburnRDn-24ZiOhfAICae9X0_TaUJWhD6FiwNBliJ-g0T0yiZ8cYjFQahKt4Semn6M4BaYSvxiyLA0GLJZaQZIEWXli33wzaum5w8Ulv1g8itGw8UkAkDCBRCY-AqF3tPPzbij5wQ60ZFbiWv_J4VTxysUG0_rHcXmvOemOOUGinnabKH3UGqy8OjzjnUiIK5UnNkXp8hyaZY1GCXWMpFUJbsz2OGFIyAyXiTUSwXjLswoT6xcIbDpKPUm_503ULvRO7V9hX2b7Daxm6ITOIMV-vAjOWXhw9Dob1dwtO8PVPevM_Q4kTkseS-_xnZdSw-MKhKAE0sxIrEUs7JILkuCFkiUJY6LiIYkP3ARHU63QuwIVB57bDqAC_fQjxDKVq-Pm-YfkwK0e5QvNp&key=AIzaSyD3j_Hiu79CXK7Y2WOScaclx05wFy0dpp0" alt="Portfolio" loading="lazy"><span class="proj-badge">Portfolio</span></div><div class="proj-body"><p class="proj-meta">Washington dc</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ——— WHY CHOOSE US ——— -->
+<section class="why-section" id="about">
+  <div class="section-wrap">
+    <span class="eyebrow">Why Choose Michael & Son Services</span>
+    <h2>A Project Well-Built Starts with <span>How It's Planned.</span></h2>
+    <div class="advantages">
+      <div class="adv"><div class="adv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="2"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/></svg></div><h3>Professional Conduct</h3><p>Our technicians maintain a polite and respectful demeanor while working in your home.</p></div>
+<div class="adv"><div class="adv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 12h6M9 15h4"/></svg></div><h3>Efficiency</h3><p>We strive to complete your plumbing repairs quickly to minimize disruption to your daily routine.</p></div>
+<div class="adv"><div class="adv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><h3>Expertise</h3><p>Our team possesses the technical knowledge to diagnose and resolve a wide range of plumbing issues.</p></div>
+<div class="adv"><div class="adv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div><h3>Locally Focused</h3><p>We understand the specific plumbing needs of Washington DC residents and serve the area with dedication.</p></div>
+<div class="adv"><div class="adv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><h3>Clear Communication</h3><p>We keep you informed about the status of your repair and any necessary steps required to fix the issue.</p></div>
+<div class="adv"><div class="adv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><h3>Reliable Service</h3><p>Our goal is to provide quality workmanship that meets the plumbing standards of your household.</p></div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ——— OUR PROCESS ——— -->
+<section class="py-section" id="process">
+  <div class="section-wrap">
+    <div class="section-heading" style="text-align:center;margin-left:auto;margin-right:auto;max-width:600px">
+      <span class="eyebrow">Our Process</span>
+      <h2>Simple. Transparent. Delivered.</h2>
+      <p>Four clear steps from first call to final handover — no surprises along the way.</p>
+    </div>
+    <div class="process-steps"><div class="process-step reveal"><div class="process-num">01</div><div class="process-content"><h3>Schedule Appointment</h3><p>Contact our office to arrange a time that works best for your schedule.</p></div><div class="process-connector"></div></div><div class="process-step reveal"><div class="process-num">02</div><div class="process-content"><h3>On-Site Assessment</h3><p>A professional technician will arrive to evaluate your plumbing system and identify the root cause of the problem.</p></div><div class="process-connector"></div></div><div class="process-step reveal"><div class="process-num">03</div><div class="process-content"><h3>Repair Execution</h3><p>Once we review the findings with you, we perform the necessary repairs using industry-standard tools.</p></div><div class="process-connector"></div></div><div class="process-step reveal"><div class="process-num">04</div><div class="process-content"><h3>Final Walkthrough</h3><p>We ensure the work area is clean and verify that your plumbing system is functioning correctly before we leave.</p></div></div></div>
+  </div>
+</section>
+
+<!-- ——— GOOGLE RATING ——— -->
+<section class="rating-section"><div class="rating-inner"><div class="rating-badge"><div class="rating-score">4.0</div><div class="rating-stars">★★★★☆</div><div class="rating-source">Google reviews on Google</div></div><div class="rating-text"><span class="eyebrow">Customer Rating</span><h2>Michael & Son Services is highly rated by our customers on Google.</h2><p>We're proud of the trust our clients place in us. Quality work and clear communication keep our customers coming back.</p></div></div></section>
+
+<!-- ——— SERVICE AREAS ——— -->
+<section class="service-areas py-section"><div class="section-wrap" style="text-align:center"><span class="eyebrow">Service Areas</span><h2 style="margin-top:1rem">Proudly Serving <span style="color:var(--primary)">Washington dc</span></h2><p style="margin-top:1rem;color:var(--muted);max-width:560px;margin-left:auto;margin-right:auto;font-size:.95rem">We serve Washington dc and the surrounding communities. Contact us to confirm coverage in your area.</p></div></section>
+
+<!-- ——— FAQ ——— -->
+<section class="py-section faq-section" id="faq">
+  <div class="section-wrap">
+    <div class="section-heading" style="text-align:center;margin-left:auto;margin-right:auto;max-width:600px;margin-bottom:2.5rem">
+      <span class="eyebrow">FAQ</span>
+      <h2>Common Questions</h2>
+    </div>
+    <div class="faq-list"><details class="faq-item" open><summary class="faq-q">How do I schedule a plumbing repair?<svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="faq-a"><p>You can schedule an appointment by contacting our customer service team directly. We will find a convenient time to send a technician to your property.</p></div></details><details class="faq-item"><summary class="faq-q">What areas do you serve?<svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="faq-a"><p>We provide plumbing services to residential customers throughout the Washington DC area.</p></div></details><details class="faq-item"><summary class="faq-q">Are your technicians licensed?<svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="faq-a"><p>Yes, our team consists of trained professionals who are fully licensed and insured to perform plumbing work in your home.</p></div></details><details class="faq-item"><summary class="faq-q">Do you offer emergency services?<svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="faq-a"><p>We understand that plumbing issues can be urgent. Please contact us immediately if you are experiencing a significant plumbing emergency.</p></div></details><details class="faq-item"><summary class="faq-q">How long will my repair take?<svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="faq-a"><p>The duration of the repair depends on the complexity of the issue. After an initial assessment, our technician will provide an estimate of how long the work will take.</p></div></details></div>
+  </div>
+</section>
+
+<!-- ——— ESTIMATE FORM ——— -->
+<section class="estimate-section" id="estimate">
+  <div class="estimate-inner">
+    <div class="estimate-heading">
+      <span class="eyebrow" style="justify-content:center">Free Estimate</span>
+      <h2>Tell Us About Your Project</h2>
+      <p>Fill in a few details and we'll get back to you with a free, no-obligation quote.</p>
+    </div>
+    <div class="estimate-card">
+      <div class="form-progress">
+        <div class="prog-step active" id="prog-1"></div>
+        <div class="prog-step" id="prog-2"></div>
+        <div class="prog-step" id="prog-3"></div>
+      </div>
+
+      <!-- Step 1: Project Info -->
+      <div class="form-step active" id="step-1">
+        <div class="form-step-label">Step 1 of 3 — Project Details</div>
+        <div class="form-fields">
+          <div class="form-group">
+            <label class="form-label" for="f-type">Project Type</label>
+            <select id="f-type" class="form-select">
+              <option value="">Select a project type...</option>
+              <option>New Home Construction</option>
+              <option>Home Addition</option>
+              <option>Kitchen Remodel</option>
+              <option>Bathroom Remodel</option>
+              <option>Commercial Build</option>
+              <option>Roofing</option>
+              <option>Basement Finishing</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="f-desc">Describe your project</label>
+            <textarea id="f-desc" class="form-textarea" placeholder="Tell us what you have in mind..."></textarea>
+          </div>
+        </div>
+        <div class="form-nav">
+          <div></div>
+          <button class="btn-form-next" onclick="formNext(1)">Next Step →</button>
+        </div>
+      </div>
+
+      <!-- Step 2: Budget & Timeline -->
+      <div class="form-step" id="step-2">
+        <div class="form-step-label">Step 2 of 3 — Budget &amp; Timeline</div>
+        <div class="form-fields">
+          <div class="form-group">
+            <label class="form-label" for="f-budget">Approximate Budget</label>
+            <select id="f-budget" class="form-select">
+              <option value="">Select a range...</option>
+              <option>Under $10,000</option>
+              <option>$10,000 – $50,000</option>
+              <option>$50,000 – $150,000</option>
+              <option>$150,000 – $500,000</option>
+              <option>$500,000+</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="f-timeline">Preferred Start Date</label>
+            <select id="f-timeline" class="form-select">
+              <option value="">Select a timeframe...</option>
+              <option>As soon as possible</option>
+              <option>1 – 3 months</option>
+              <option>3 – 6 months</option>
+              <option>6+ months</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-nav">
+          <button class="btn-form-back" onclick="formBack(2)">← Back</button>
+          <button class="btn-form-next" onclick="formNext(2)">Next Step →</button>
+        </div>
+      </div>
+
+      <!-- Step 3: Contact Info -->
+      <div class="form-step" id="step-3">
+        <div class="form-step-label">Step 3 of 3 — Your Contact Info</div>
+        <div class="form-fields">
+          <div class="form-row two">
+            <div class="form-group">
+              <label class="form-label" for="f-name">Full Name</label>
+              <input id="f-name" type="text" class="form-input" placeholder="John Smith">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="f-phone">Phone Number</label>
+              <input id="f-phone" type="tel" class="form-input" placeholder="(555) 000-0000">
+            </div>
+          </div>
+          <div class="form-row two">
+            <div class="form-group">
+              <label class="form-label" for="f-email">Email Address</label>
+              <input id="f-email" type="email" class="form-input" placeholder="john@example.com">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="f-zip">Zip Code</label>
+              <input id="f-zip" type="text" class="form-input" placeholder="90210">
+            </div>
+          </div>
+        </div>
+        <div class="form-nav">
+          <button class="btn-form-back" onclick="formBack(3)">← Back</button>
+          <button class="btn-form-next" onclick="formSubmit()">Get My Free Estimate →</button>
+        </div>
+      </div>
+
+      <!-- Thanks -->
+      <div class="form-thanks" id="form-thanks">
+        <div class="form-thanks-icon">✅</div>
+        <h3>We've Got Your Request!</h3>
+        <p>Thank you for reaching out. We'll be in touch within 1 business day to discuss your project and schedule a free on-site consultation.</p>
+        <a href="https://wa.me/17036357606" target="_blank" rel="noopener" class="btn-contact"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M20.5 3.5A11.9 11.9 0 0 0 12 .02C5.4.02.04 5.38.04 11.98c0 2.1.55 4.15 1.6 5.96L0 24l6.2-1.63a11.98 11.98 0 0 0 5.8 1.48h.01c6.6 0 11.97-5.36 11.98-11.96a11.9 11.9 0 0 0-3.5-8.4Z"/></svg> Contact us on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ——— CTA BAND ——— -->
+<section class="cta-band">
+  <div class="cta-glow"></div>
+  <h2>Ready to Start Your Project?</h2>
+  <p>Get a free, no-obligation estimate from our team today.</p>
+  <a href="https://wa.me/17036357606" target="_blank" rel="noopener" class="btn-contact"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M20.5 3.5A11.9 11.9 0 0 0 12 .02C5.4.02.04 5.38.04 11.98c0 2.1.55 4.15 1.6 5.96L0 24l6.2-1.63a11.98 11.98 0 0 0 5.8 1.48h.01c6.6 0 11.97-5.36 11.98-11.96a11.9 11.9 0 0 0-3.5-8.4Z"/></svg> Contact us on WhatsApp</a>
+</section>
+
+<!-- ——— CONTACT ——— -->
+<section class="contact-section" id="contact">
+  <div class="contact-inner">
+    <span class="eyebrow" style="display:flex;justify-content:center">Contact</span>
+    <h2>Let's Talk About Your Project</h2>
+    <p>Reach out to schedule a site visit, ask a question, or request a free quote.</p>
+    <div class="contact-meta-row"><span>📞 (703) 635-7606</span>
+<span>📍 Washington dc</span></div>
+  </div>
+</section>
+
+<!-- ——— GALLERY ——— -->
+
+<section class="gallery" id="galeria">
+  <div class="gallery-inner">
+    <div style="text-align:center;margin-bottom:0">
+      <div class="section-eyebrow" style="display:block;font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:.6rem">Our Gallery</div>
+      <h2 style="font-family:inherit;font-size:clamp(1.5rem,2.5vw,2.3rem);font-weight:700;color:var(--text,var(--white,#111))">More of Our Work</h2>
+    </div>
+    <div class="gallery-grid">
+<div class="gallery-item item"><img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=800&photo_reference=Af18TIomDVni3GBW5oleOMIMOeJ9w_l4P89eF7mE9eObrW-Edi5K-4PWLkE6sF2u3b_onZ6PqgYREy-N7SVrBOF1ETLjbDdr9kZE8F091lBaoyRRgaRoh9Y26uLcwhaZBbK4NC-CDMsdNpqWZB3x-2Qqtq4I3ceyhuUAgX54P_4ifh0ZU7gn0UMpcuDP9u0K7D8r8Y0aqUBuC5sWWAo5a5oq05NOLi7au06zAuO8N4AnBiWWRttYSDNqTOzb4YoM3u98E43z-fAYYgKoUcRovSOSbPqZq_1KPxEKEuIXkIAiXO-h_HWS5NfrXC0qeLLciwYoapCDptT37HK25e_OauthHBdNmNd1JHpT1gb97XPp5H5BkWcz6WZYlWKE4LYYxExp9BY_nVEFOJNooAOxt_1L247aSyZVT4GKbwqbwl4fviNItQ&key=AIzaSyD3j_Hiu79CXK7Y2WOScaclx05wFy0dpp0" alt="" loading="lazy"></div>
+<div class="gallery-item"><img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=800&photo_reference=Af18TIrC2UYgOFAGtk1wgdTkORvOW8u5IwgYtAd5Ze2nO0mbo1n-YJ9CZ6LXct--oBEKHIxrNmJxSMRKDMW9FVIZTDcO95wOdIDReGO_WLrvGZRtlmHmmrDea1EFz7k6sTeOtREMDr78wm-KPE8ynvTzdjMiFOCt0BHf6zBGB5rMyziKSIKKuhEOHClt1sxdQdYTzT2WoeOcZCUUfHSqKU8dbEWUIDEAYIq3x4rTe7ovR1jfnySwlw1Ggk-BUsx1Xr-LaRU3Ualkt30IKjS64x9gxvx_V1A1MJlz1P0P8Cq0NG8Xwrq7U_RqjE8_E-YVlWsNZjSMnbWojDg8aJJhG_sj0ZtHEmkK4Gz6mdTe7gTKIBdzc-dI183wbcneYoC5-h03d4qwper9ldNljGTPWglL9ibMQ0c&key=AIzaSyD3j_Hiu79CXK7Y2WOScaclx05wFy0dpp0" alt="" loading="lazy"></div>
+<div class="gallery-item"><img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=800&photo_reference=Af18TIpZS8FAHroyevzSVr61dKHa_tpqZburnRDn-24ZiOhfAICae9X0_TaUJWhD6FiwNBliJ-g0T0yiZ8cYjFQahKt4Semn6M4BaYSvxiyLA0GLJZaQZIEWXli33wzaum5w8Ulv1g8itGw8UkAkDCBRCY-AqF3tPPzbij5wQ60ZFbiWv_J4VTxysUG0_rHcXmvOemOOUGinnabKH3UGqy8OjzjnUiIK5UnNkXp8hyaZY1GCXWMpFUJbsz2OGFIyAyXiTUSwXjLswoT6xcIbDpKPUm_503ULvRO7V9hX2b7Daxm6ITOIMV-vAjOWXhw9Dob1dwtO8PVPevM_Q4kTkseS-_xnZdSw-MKhKAE0sxIrEUs7JILkuCFkiUJY6LiIYkP3ARHU63QuwIVB57bDqAC_fQjxDKVq-Pm-YfkwK0e5QvNp&key=AIzaSyD3j_Hiu79CXK7Y2WOScaclx05wFy0dpp0" alt="" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ——— MAPS ——— -->
+<section class="maps-section">
+  <div class="maps-inner">
+    <div>
+      <div class="maps-eyebrow">Find Us</div>
+      <p class="maps-address">5740 General Washington Dr, Alexandria, VA 22312, USA</p>
+    </div>
+    <div class="maps-embed-wrap">
+      <iframe src="https://www.google.com/maps?q=5740%20General%20Washington%20Dr%2C%20Alexandria%2C%20VA%2022312%2C%20USA&output=embed" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ——— FOOTER ——— -->
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand-name">Michael & Son Services</div>
+      <p class="footer-brand-desc">At Michael & Son Services, we provide expert plumbing solutions to homeowners throughout the Washington DC area. We are committed to maintaining your home's infrastructure with professional care and efficient service. Our team prioritizes clear communication and technical expertise on every job we perform.</p>
+      <div style="display:flex;gap:.5rem;margin-top:1rem"><a href="https://wa.me/17036357606" target="_blank" rel="noopener" class="soc soc-btn"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M20.5 3.5A11.9 11.9 0 0 0 12 .02C5.4.02.04 5.38.04 11.98c0 2.1.55 4.15 1.6 5.96L0 24l6.2-1.63a11.98 11.98 0 0 0 5.8 1.48h.01c6.6 0 11.97-5.36 11.98-11.96a11.9 11.9 0 0 0-3.5-8.4Z"/></svg></a></div>
+    </div>
+    <div>
+      <h4>Navigation</h4>
+      <div class="footer-links">
+        <a href="#home" class="footer-link">Home</a>
+        <a href="#services" class="footer-link">Services</a>
+        <a href="#projects" class="footer-link">Projects</a>
+        <a href="#about" class="footer-link">About</a>
+        <a href="#contact" class="footer-link">Contact</a>
+      </div>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <div class="footer-contact-list">
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5A11.9 11.9 0 0 0 12 .02C5.4.02.04 5.38.04 11.98c0 2.1.55 4.15 1.6 5.96L0 24l6.2-1.63a11.98 11.98 0 0 0 5.8 1.48h.01c6.6 0 11.97-5.36 11.98-11.96a11.9 11.9 0 0 0-3.5-8.4Z"/></svg>
+          <a href="https://wa.me/17036357606" target="_blank">+1 (703) 635-7606</a>
+        </div>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>5740 General Washington Dr, Alexandria, VA 22312, USA</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-cta-col">
+      <h4>Free Estimate</h4>
+      <p>Get a detailed, no-obligation quote for your construction or remodeling project.</p>
+      <a href="#estimate" class="btn-footer-cta">Request a Quote</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-bottom-inner">
+      <span>© 2025 Michael & Son Services. All rights reserved.</span>
+      <a href="https://nexoarg.com" target="_blank" rel="noopener">Website by NEXO-ARG</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ——— FAB WhatsApp ——— -->
+<a href="https://wa.me/17036357606" target="_blank" rel="noopener" class="fab" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5A11.9 11.9 0 0 0 12 .02C5.4.02.04 5.38.04 11.98c0 2.1.55 4.15 1.6 5.96L0 24l6.2-1.63a11.98 11.98 0 0 0 5.8 1.48h.01c6.6 0 11.97-5.36 11.98-11.96a11.9 11.9 0 0 0-3.5-8.4Z"/></svg>
+</a>
+
+<script>
+/* Reveal on scroll */
+(function(){
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})
+  },{threshold:.08,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.svc-card,.proj-card,.adv,.process-step,.faq-item,.section-heading,.trust-item').forEach(function(el){
+    el.classList.add('reveal');io.observe(el)
+  });
+})();
+
+/* Multi-step estimate form */
+function formNext(step) {
+  document.getElementById('step-'+step).classList.remove('active');
+  document.getElementById('step-'+(step+1)).classList.add('active');
+  document.getElementById('prog-'+(step+1)).classList.add('active');
+}
+function formBack(step) {
+  document.getElementById('step-'+step).classList.remove('active');
+  document.getElementById('step-'+(step-1)).classList.add('active');
+}
+function formSubmit() {
+  document.getElementById('step-3').classList.remove('active');
+  document.getElementById('form-thanks').style.display='block';
+}
+</script>
+
+</body>
+</html>
